@@ -1,0 +1,731 @@
+<title>The Town of Wend</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one-screen game — the living town on the left, the NPC's mind on the right; stacks on phones. */
+/* Single committed look: a lamplit town at dusk. */
+:root {
+  --night: #10131c;
+  --panel: #181d2a;
+  --panel-2: #1f2536;
+  --line: #2c3447;
+  --ink: #e8e4d8;
+  --ink-dim: #9aa0b2;
+  --lamp: #f2b84b;
+  --seam: #6fe3d6;
+  --warn: #e7775f;
+  --f-display: "Pixelify Sans", "Courier New", monospace;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--night); color: var(--ink);
+  font-family: var(--f-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 24px;
+}
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: 30px; margin: 0; letter-spacing: .02em; color: var(--lamp); }
+h1 small { font-family: var(--f-body); font-weight: 400; font-size: 14px; color: var(--ink-dim); letter-spacing: 0; margin-left: 10px; }
+.clock { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink-dim); display: flex; gap: 16px; }
+.clock b { color: var(--ink); font-weight: 500; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 14px; align-items: start; }
+@media (max-width: 960px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+.stage { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #0b0e15; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.subtitle {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  background: rgba(12, 15, 24, .86); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 14px; backdrop-filter: blur(4px); max-height: 45%; overflow: auto;
+}
+.subtitle .where { font-family: var(--f-mono); font-size: 12px; color: var(--lamp); letter-spacing: .03em; }
+.subtitle .thought { margin: 2px 0 0; font-size: 15px; }
+.subtitle .q { margin: 4px 0 0; color: var(--seam); font-style: italic; }
+@media (max-width: 560px) { .subtitle { position: static; border-radius: 0; border-width: 1px 0 0; max-height: none; } .subtitle .thought { font-size: 14px; } }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+button {
+  font: 500 14px var(--f-body); color: var(--ink); background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: 7px 12px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--ink-dim); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--lamp); color: #1d1606; border-color: var(--lamp); font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 7px 10px; font-family: var(--f-mono); }
+.seg button[aria-pressed="true"] { background: var(--line); color: var(--lamp); }
+.status { color: var(--ink-dim); font-size: 13px; flex: 1 1 220px; min-width: 0; }
+.status.err { color: var(--warn); }
+.gift { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.gift label { font-size: 13px; color: var(--ink-dim); flex-basis: 100%; }
+.gift input {
+  flex: 1 1 240px; min-width: 0; font: 14px var(--f-body); color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px;
+}
+.gift .planted { font-size: 13px; color: var(--seam); flex-basis: 100%; }
+
+aside { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+aside h2 { font-family: var(--f-display); font-weight: 500; font-size: 16px; margin: 0 0 6px; color: var(--ink); letter-spacing: .03em; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-dim); }
+.who { display: flex; gap: 12px; align-items: center; }
+.who .portrait { width: 44px; height: 44px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); image-rendering: pixelated; }
+.who p { margin: 0; color: var(--ink-dim); font-size: 13px; }
+.who strong { color: var(--ink); font-weight: 600; font-size: 15px; display: block; }
+.meter { height: 10px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+.meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lamp), var(--seam)); transition: width 1.2s ease; }
+.meterrow { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; margin-top: 4px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.meterrow b { color: var(--seam); font-weight: 500; }
+ul.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.list li { font-size: 13px; padding-left: 12px; position: relative; }
+ul.list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; background: var(--ink-dim); }
+ul.qs li { color: var(--seam); font-style: italic; }
+ul.qs li::before { background: var(--seam); }
+.empty { font-size: 13px; color: var(--ink-dim); margin: 0; }
+.bt { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; background: var(--panel-2); }
+.bt + .bt { margin-top: 8px; }
+.bt .t { font-family: var(--f-display); font-size: 15px; color: var(--lamp); }
+.bt .d { font-family: var(--f-mono); font-size: 11px; color: var(--ink-dim); }
+.bt p { margin: 4px 0 0; font-size: 13px; }
+.bt.fresh { border-color: var(--lamp); box-shadow: 0 0 0 1px var(--lamp) inset; }
+.feed { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow: auto; padding-right: 4px; }
+.feed .m { font-size: 13px; border-left: 2px solid var(--line); padding-left: 10px; }
+.feed .m.odd { border-left-color: var(--seam); }
+.feed .m .h { font-family: var(--f-mono); font-size: 11px; color: var(--lamp); }
+.feed .m .qq { color: var(--seam); font-style: italic; }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+details + details { margin-top: 8px; }
+summary { cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--ink-dim); }
+details p { margin: 6px 0 0; font-size: 13px; }
+.journal-today { font-size: 14px; font-style: italic; margin: 0; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 8px; color: var(--ink-dim); font-size: 13px; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--lamp); }
+footer { color: var(--ink-dim); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Wend <small>a town that runs on loops</small></h1>
+    <div class="clock"><span>Day <b id="dayNum">0</b></span><span><b id="clockTxt">05:30</b></span><span id="weatherTxt">clear</span></div>
+  </header>
+
+  <main>
+    <section>
+      <div class="stage">
+        <canvas id="cv" width="768" height="480" aria-label="The town of Wend, seen from above"></canvas>
+        <div class="subtitle" id="sub">
+          <div class="where" id="subWhere">05:30 · Odo's cottage — asleep</div>
+          <p class="thought" id="subThought">Odo Fenn is asleep. He mends the clock tower, buys bread at the market, and has never once wondered whether the fog on the hill road could be walked through.</p>
+          <p class="q" id="subQ" hidden></p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="beginBtn">Wake Odo for Day 1</button>
+        <button id="pauseBtn" disabled>Pause</button>
+        <div class="seg" role="group" aria-label="Speed">
+          <button data-speed="1" aria-pressed="false">1×</button>
+          <button data-speed="2" aria-pressed="true">2×</button>
+          <button data-speed="4" aria-pressed="false">4×</button>
+          <button data-speed="8" aria-pressed="false">8×</button>
+        </div>
+        <span class="status" id="status">Each day, Claude imagines what Odo thinks, asks and discovers, using everything he remembers.</span>
+      </div>
+
+      <form class="gift" id="giftForm">
+        <label for="giftIn">Leave something in Wend tonight. Odo will find it tomorrow.</label>
+        <input id="giftIn" maxlength="200" placeholder="e.g. a door in the fog that wasn't there yesterday" autocomplete="off">
+        <button type="submit" id="giftBtn">Place it</button>
+        <span class="planted" id="giftNote" hidden></span>
+      </form>
+    </section>
+
+    <aside>
+      <div class="who">
+        <canvas class="portrait" id="portrait" width="22" height="22" aria-hidden="true"></canvas>
+        <div><strong>Odo Fenn</strong><p>Clock-mender, 34. Mood: <span id="mood">asleep</span></p></div>
+      </div>
+
+      <div>
+        <div class="label">Suspicion that the world is not what it seems</div>
+        <div class="meter"><i id="meterBar"></i></div>
+        <div class="meterrow"><span id="meterLabel">Content</span><b id="meterNum">0 / 100</b></div>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="today" id="tab-today">Today</button>
+          <button role="tab" aria-selected="false" data-tab="mind" id="tab-mind">Mind</button>
+          <button role="tab" aria-selected="false" data-tab="ideas" id="tab-ideas">Breakthroughs</button>
+          <button role="tab" aria-selected="false" data-tab="diary" id="tab-diary">Diary</button>
+        </div>
+      </div>
+
+      <div data-panel="today">
+        <h2>Today</h2>
+        <div class="feed" id="feed"><p class="empty">Nothing yet. Wake Odo to watch his day unfold.</p></div>
+      </div>
+
+      <div data-panel="mind" hidden>
+        <h2>Open questions</h2>
+        <ul class="list qs" id="qList"><li>None yet. Odo has never had a reason to ask.</li></ul>
+        <h2 style="margin-top:16px">What Odo believes</h2>
+        <ul class="list" id="bList">
+          <li>Wend is the whole world, and the fog keeps travellers away.</li>
+          <li>A clock that keeps good time is a clock that is understood.</li>
+        </ul>
+      </div>
+
+      <div data-panel="ideas" hidden>
+        <h2>Breakthroughs</h2>
+        <div id="btList"><p class="empty">Odo hasn't had one yet. They come from connecting what he has noticed over several days.</p></div>
+      </div>
+
+      <div data-panel="diary" hidden>
+        <h2>Diary</h2>
+        <div id="diary"><p class="empty">Odo writes an entry every night before bed.</p></div>
+      </div>
+
+      <div>
+        <button id="resetBtn">Start over</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Odo's memories are saved in this browser. Each day uses one request to Claude on the viewer's account.</footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+// ---------- World map ----------
+const W = 32, H = 20, T = 24;
+const GRASS = 0, ROAD = 1, BLDG = 2, WATER = 3, FOG = 4, TREE = 5, FLOOR = 6, STALL = 7, WELL = 8;
+const grid = Array.from({ length: H }, () => new Array(W).fill(GRASS));
+const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < W && y < H) grid[y][x] = v; };
+const rect = (x, y, w, h, v) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) set(i, j, v); };
+
+const PLACES = {
+  home:    { name: "Odo's cottage",   spot: [3, 15], bldg: [1, 12, 4, 3], roof: "#7a3b2e" },
+  tower:   { name: "The clock tower", spot: [12, 8], bldg: [11, 2, 3, 6], roof: "#3d4660" },
+  market:  { name: "Market square",   spot: [17, 8] },
+  library: { name: "The library",     spot: [21, 16], bldg: [19, 13, 6, 3], roof: "#2f5a55" },
+  well:    { name: "The old well",    spot: [8, 8] },
+  river:   { name: "The river bank",  spot: [26, 8] },
+  hill:    { name: "The hill road's end", spot: [6, 3] },
+};
+// roads
+rect(2, 10, 25, 1, ROAD); rect(6, 3, 1, 8, ROAD); rect(12, 8, 1, 3, ROAD); rect(8, 8, 1, 3, ROAD);
+rect(21, 10, 1, 7, ROAD); rect(5, 10, 1, 6, ROAD); rect(3, 15, 3, 1, ROAD); rect(26, 8, 1, 3, ROAD);
+rect(15, 6, 5, 4, FLOOR); rect(15, 6, 5, 1, STALL);
+set(8, 7, WELL);
+rect(27, 0, 2, H, WATER);
+rect(29, 0, 3, H, FOG); rect(0, 0, 14, 2, FOG); rect(0, 0, 1, 9, FOG);
+for (const p of Object.values(PLACES)) if (p.bldg) rect(...p.bldg, BLDG);
+// deterministic trees
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const nearBusy = (x, y) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const v = grid[y + j]?.[x + i]; if (v !== undefined && v !== GRASS && v !== TREE && v !== FOG) return true; } return false; };
+for (let k = 0; k < 70; k++) { const x = Math.floor(rnd() * 27), y = 2 + Math.floor(rnd() * 18); if (grid[y]?.[x] === GRASS && !nearBusy(x, y)) set(x, y, TREE); }
+
+const cost = v => v === ROAD || v === FLOOR ? 1 : v === GRASS ? 2.6 : Infinity;
+function findPath(a, b) {
+  const N = W * H, dist = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N);
+  const s = a[1] * W + a[0], g = b[1] * W + b[0]; dist[s] = 0;
+  for (;;) {
+    let u = -1, best = Infinity;
+    for (let i = 0; i < N; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; }
+    if (u < 0 || u === g) break; done[u] = 1;
+    const ux = u % W, uy = (u / W) | 0;
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nx = ux + dx, ny = uy + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx, c = cost(grid[ny][nx]); if (c === Infinity) continue;
+      if (dist[u] + c < dist[n]) { dist[n] = dist[u] + c; prev[n] = u; }
+    }
+  }
+  const out = []; for (let c = g; c !== -1; c = prev[c]) { out.unshift([c % W, (c / W) | 0]); if (c === s) break; }
+  return out.length && out[0][0] === a[0] && out[0][1] === a[1] ? out : [a, b];
+}
+
+// ---------- Static map render ----------
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height;
+(function paintBase() {
+  const b = base.getContext("2d"); seed = 99;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const v = grid[y][x], px = x * T, py = y * T;
+    b.fillStyle = "#2e4a39"; b.fillRect(px, py, T, T);
+    for (let k = 0; k < 3; k++) { b.fillStyle = rnd() > .5 ? "#355541" : "#294332"; b.fillRect(px + Math.floor(rnd() * 22), py + Math.floor(rnd() * 22), 2, 2); }
+    if (v === ROAD) { b.fillStyle = "#857659"; b.fillRect(px, py, T, T); b.fillStyle = "#94856a"; for (let k = 0; k < 4; k++) b.fillRect(px + 2 + Math.floor(rnd() * 18), py + 2 + Math.floor(rnd() * 18), 4, 3); }
+    if (v === FLOOR || v === STALL) { b.fillStyle = (x + y) % 2 ? "#9a8b6c" : "#8d7f62"; b.fillRect(px, py, T, T); }
+    if (v === STALL) { b.fillStyle = "#5b3b25"; b.fillRect(px + 2, py + 12, T - 4, 10); b.fillStyle = x % 2 ? "#c2553f" : "#e8dcc0"; b.fillRect(px, py + 2, T, 9); b.fillStyle = "#d99a3a"; b.fillRect(px + 5, py + 14, 4, 4); b.fillStyle = "#7da34a"; b.fillRect(px + 13, py + 15, 5, 4); }
+    if (v === TREE) { b.fillStyle = "rgba(0,0,0,.25)"; b.beginPath(); b.ellipse(px + 12, py + 20, 9, 4, 0, 0, 7); b.fill(); b.fillStyle = "#4a3420"; b.fillRect(px + 10, py + 13, 4, 8); b.fillStyle = "#1f3d2a"; b.beginPath(); b.arc(px + 12, py + 10, 9, 0, 7); b.fill(); b.fillStyle = "#28503a"; b.beginPath(); b.arc(px + 9, py + 8, 5, 0, 7); b.fill(); }
+    if (v === WELL) { b.fillStyle = "#6c6a70"; b.beginPath(); b.arc(px + 12, py + 13, 9, 0, 7); b.fill(); b.fillStyle = "#16202c"; b.beginPath(); b.arc(px + 12, py + 13, 5, 0, 7); b.fill(); b.fillStyle = "#5b3b25"; b.fillRect(px + 2, py + 1, 3, 12); b.fillRect(px + 19, py + 1, 3, 12); b.fillRect(px + 2, py + 1, 20, 3); }
+  }
+  for (const [key, p] of Object.entries(PLACES)) {
+    if (!p.bldg) continue;
+    const [x, y, w, h] = p.bldg, px = x * T, py = y * T;
+    b.fillStyle = "rgba(0,0,0,.3)"; b.fillRect(px + 4, py + 6, w * T, h * T);
+    b.fillStyle = key === "tower" ? "#8b8574" : "#c9b994"; b.fillRect(px, py + T, w * T, h * T - T);
+    b.fillStyle = p.roof; b.fillRect(px - 2, py, w * T + 4, T + 6);
+    b.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < w * T + 4; i += 6) b.fillRect(px - 2 + i, py, 2, T + 6);
+    const dx = (p.spot[0] - x) * T + 7; b.fillStyle = "#4a2f1d"; b.fillRect(px + dx, py + h * T - 16, 10, 16);
+  }
+  // library sign, market sign
+  b.fillStyle = "#e8dcc0"; b.font = "bold 9px monospace"; b.fillText("LIBRARY", 19 * T + 46, 14 * T + 14);
+})();
+
+// window positions (for night glow)
+const WINDOWS = [];
+for (const [key, p] of Object.entries(PLACES)) if (p.bldg) {
+  const [x, y, w, h] = p.bldg;
+  if (key === "tower") { WINDOWS.push([x * T + 30, y * T + 70], [x * T + 30, y * T + 100]); continue; }
+  for (let i = 0; i < w; i++) if (x + i !== p.spot[0]) WINDOWS.push([(x + i) * T + 7, (y + 1) * T + 10]);
+}
+const STARS = Array.from({ length: 26 }, (_, i) => [(i * 97) % 330 + 6, (i * 53) % 40 + 4, i % 5 === 0]);
+// a fixed "constellation" — never rotates (one of the world's seams)
+const CONST = [[60, 12], [82, 20], [104, 14], [126, 26], [150, 18]];
+
+// ---------- Days, oddities, weather ----------
+const WEATHER = ["clear", "thin cloud", "light rain", "clear", "fog thick on the hill", "warm and still", "overcast"];
+const ORDINARY = [
+  "The baker's oven is running late and the queue at the market grows long.",
+  "A hinge on the library door has started to squeak.",
+  "Pell the carter's daughter loses a ribbon in the square.",
+  "The town smells of woodsmoke and green apples.",
+  "Someone has chalked a hopscotch grid near the well.",
+  "The tower's minute hand sticks for a moment around noon and needs a nudge.",
+  "Mrs. Halloway has a new basket of pears that look exactly like last week's pears.",
+  "A cat sleeps on the warm stones by the river.",
+];
+const ALWAYS = [
+  "At 07:14 a single starling crosses the market square from west to east. It did this yesterday at the same minute, along the same line.",
+  "Mrs. Halloway at the fruit stall greets everyone with: \"Fine weather for it, isn't it?\" whatever the weather.",
+  "At about 16:20 a red maple leaf floats down the river past the bank. There are no maple trees in Wend.",
+  "The fog at the end of the hill road does not drift with the wind. Anyone who walks into it comes out again facing the town.",
+  "Across the river there is only white mist. Nobody in Wend has ever crossed it, and nobody finds that strange.",
+];
+const UNLOCKS = [
+  [2, "In the library, every book's pages go blank after page 200. The blank pages are not new; they look as worn as the rest."],
+  [3, "The great gear in the clock tower is missing a tooth, yet the clock keeps perfect time."],
+  [3, "Asked about their childhood, townsfolk smile and say \"Oh, that was before the spring,\" then change the subject."],
+  [4, "At night the stars are in exactly the same places as the night before, and the night before that. They do not wheel."],
+  [5, "Coins counted at any stall always come to a round number."],
+  [6, "When it rains, the cobbles under the eaves are wet too."],
+  [7, "The well's echo arrives a fraction of a second before the pebble hits the water."],
+];
+function worldFor(day) {
+  const unlocked = UNLOCKS.filter(u => u[0] <= day).map(u => u[1]);
+  const pick = [];
+  for (let i = 0; i < Math.min(2, unlocked.length); i++) pick.push(unlocked[(day + i * 3) % unlocked.length]);
+  return {
+    weather: WEATHER[(day - 1) % WEATHER.length],
+    ordinary: [ORDINARY[(day * 2) % ORDINARY.length], ORDINARY[(day * 2 + 3) % ORDINARY.length]],
+    oddities: [...ALWAYS, ...new Set(pick)],
+  };
+}
+
+// ---------- Mind state & save ----------
+const KEY = "wend-save-v1";
+const fresh = () => ({
+  dayNum: 0, awareness: 0, mood: "asleep",
+  beliefs: ["Wend is the whole world, and the fog keeps travellers away.", "A clock that keeps good time is a clock that is understood."],
+  questions: [], breakthroughs: [], diary: [], today: null, gift: "",
+});
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+// ---------- Claude ----------
+let sample = null, sampleReady = false;
+(async () => {
+  try { sample = await window.claude?.use?.("sample"); } catch (_) { sample = null; }
+  sampleReady = true; refreshButtons();
+})();
+setTimeout(() => { if (!sampleReady) { sampleReady = true; refreshButtons(); } }, 11000);
+
+const PLACE_KEYS = Object.keys(PLACES);
+function buildPrompt(day) {
+  const w = worldFor(day);
+  const diary = S.diary.slice(-4).map(d => `Day ${d.day}: ${d.text}`).join("\n") || "(none yet: this is the first day being recorded)";
+  const qs = S.questions.slice(-8).map(q => `- ${q.q}`).join("\n") || "(none)";
+  const bts = S.breakthroughs.map(b => `- Day ${b.day}, "${b.title}": ${b.idea}`).join("\n") || "(none)";
+  const gift = S.gift ? `\nSOMETHING NEW APPEARED OVERNIGHT (it is really there; Odo will encounter it today if he goes near it, and it should matter to him):\n${S.gift}\n` : "";
+  return `You write the inner life of Odo Fenn for a game where the player quietly watches him live one day at a time.
+
+THE HIDDEN TRUTH (Odo does not know this): Wend is a simulated world. It runs on loops and has seams. No one will ever tell Odo. He can only reason from what he experiences, remembers and infers.
+
+ODO: 34, the town's clock-mender. Patient, practical, curious, a little lonely. He thinks in mechanisms, gears and tolerances. He likes pears, quiet mornings and a problem he can take apart. He/him.
+
+WEND, AS ODO KNOWS IT. Places (use these keys):
+- home: his small cottage on the west side
+- tower: the clock tower he maintains, his workplace
+- market: the square with Mrs. Halloway's fruit stall and other stalls
+- library: a quiet stone library with a dozing librarian
+- well: the old well at the crossroads
+- river: the river bank on the east edge; beyond the river is only mist
+- hill: where the hill road ends in fog at the north edge of town
+
+ODO'S MEMORY
+Current suspicion that the world is not what it seems: ${S.awareness}/100
+Beliefs: ${S.beliefs.map(b => "\n- " + b).join("")}
+Open questions:
+${qs}
+Breakthroughs so far:
+${bts}
+Recent diary entries:
+${diary}
+
+TODAY IS DAY ${day}. Weather: ${w.weather}.
+Ordinary happenings: ${w.ordinary.join(" ")}
+Seams in the world today (true facts; Odo notices one only if he is at the right place at the right time, or if he is paying attention because of earlier suspicions):
+${w.oddities.map(o => "- " + o).join("\n")}
+${gift}
+RULES
+- Plan Odo's day as 6 to 8 moments in time order between 06:00 and 21:30, at least 60 minutes apart. Each moment is at one of: ${PLACE_KEYS.join(", ")}. The first moment and the last moment (going to bed) are at home. He works at the tower most days but may change his routine when curiosity or worry pulls him elsewhere.
+- Ordinary life matters: work, food, neighbours, small pleasures. Most moments are not about mysteries.
+- "thought" is first-person inner monologue, 1 to 3 sentences, concrete and specific to what he is doing and seeing.
+- "question" is a question Odo genuinely asks himself, or null. Build on earlier open questions instead of repeating them. At most 3 non-null questions per day.
+- Suspicion changes only with evidence: by at most 12 points per day, and it can go down when he finds a comforting explanation. Odo must not conclude his world is artificial without strong evidence built up over many days. Even then he uses his own words and metaphors (a clockwork, a stage, a painted backdrop, a dream), never computer words unless he has invented the idea himself.
+- "breakthrough" is for when Odo connects things into something genuinely new: an invention, an experiment he designs and runs, a theory, a craft technique, a way of seeing. It must follow from his memories and today. Most days it is null.
+- "new_beliefs": 0 to 2 short statements Odo now holds. "retired_beliefs": exact text of earlier beliefs he no longer holds (usually empty).
+- "journal": tonight's diary entry, 3 to 5 sentences in his voice.
+
+Reply with only JSON in this shape:
+{"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": "string or null", "noticed_oddity": false}], "breakthrough": null, "new_beliefs": ["string"], "retired_beliefs": [], "awareness": 0, "journal": "string"}
+"breakthrough", when present, is {"title": "string", "idea": "string"}.`;
+}
+
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? (+m[1]) * 60 + (+m[2]) : NaN; };
+const fmt = m => { m = Math.max(0, Math.round(m)); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const str = (v, n = 600) => (typeof v === "string" ? v : v == null ? "" : String(v)).trim().slice(0, n);
+
+function normalise(raw) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  let moments = Array.isArray(d.moments) ? d.moments : [];
+  moments = moments.map(m => ({
+    t: toMin(m?.time), place: PLACE_KEYS.includes(m?.place) ? m.place : "home",
+    action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null,
+    odd: !!m?.noticed_oddity,
+  })).filter(m => !isNaN(m.t)).sort((a, b) => a.t - b.t).slice(0, 9);
+  let last = 360 - 60;
+  for (const m of moments) { m.t = Math.min(1290, Math.max(m.t, last + 45, 360)); last = m.t; }
+  if (!moments.length || moments[0].place !== "home") moments.unshift({ t: 360, place: "home", action: "wakes up", thought: str(d.waking_thought) || "Morning again.", question: null, odd: false });
+  if (moments[moments.length - 1].place !== "home") moments.push({ t: Math.min(1290, last + 45), place: "home", action: "goes to bed", thought: "Bed. The tower can keep its own time till morning.", question: null, odd: false });
+  const bt = d.breakthrough && typeof d.breakthrough === "object" && str(d.breakthrough.title) ? { title: str(d.breakthrough.title, 90), idea: str(d.breakthrough.idea, 700) } : null;
+  let aw = Math.round(Number(d.awareness)); if (isNaN(aw)) aw = S.awareness;
+  aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + 12, aw))));
+  return {
+    waking: str(d.waking_thought), mood: str(d.mood, 30) || "steady", moments, breakthrough: bt,
+    newBeliefs: (Array.isArray(d.new_beliefs) ? d.new_beliefs : []).map(b => str(b, 200)).filter(Boolean).slice(0, 2),
+    retired: (Array.isArray(d.retired_beliefs) ? d.retired_beliefs : []).map(b => str(b, 200)),
+    awareness: aw, journal: str(d.journal, 1500) || "A long day. More tomorrow.",
+  };
+}
+
+// Offline fallback so the town still runs without Claude
+function offlineDay(day) {
+  const T_ = {
+    home: ["Kettle on. The same crack in the ceiling, shaped like a river.", "Boots by the door, coat on the hook. Everything where I left it."],
+    tower: ["The escapement needs oil again. Good: a clock that asks for care is a clock that is honest.", "I counted the ticks for an hour. Not one out of place. Strange to find perfection tiring."],
+    market: ["Mrs. Halloway says it's fine weather for it. She always does.", "Pears. I'll take two. They taste exactly like Tuesday's."],
+    library: ["Found a book on river engineering. It stops mid-sentence at page 200.", "The librarian is asleep again. I read until the light went orange."],
+    well: ["Dropped a pebble and counted. The echo came early, or I counted late.", "Children's chalk on the stones. Someone drew the tower, and drew it right."],
+    river: ["The red leaf came by again. I still don't know where it grows.", "Mist on the far bank. I have never once wanted to cross. Why not?"],
+    hill: ["Walked into the fog and came out facing home. I did not turn around.", "The fog doesn't move with the wind. Fog should move with the wind."],
+  };
+  const route = ["home", "tower", "market", day % 2 ? "library" : "well", day > 2 ? "river" : "tower", day > 3 ? "hill" : "market", "home"];
+  const times = [360, 450, 690, 810, 975, 1110, 1275];
+  return {
+    waking: "Another morning in Wend.", mood: day > 3 ? "uneasy" : "content",
+    moments: route.map((p, i) => ({ t: times[i], place: p, action: i === 0 ? "wakes up" : i === 6 ? "goes to bed" : "spends time at " + PLACES[p].name.toLowerCase(),
+      thought: T_[p][(day + i) % 2], question: i === 4 && day > 1 ? "Why does nothing here ever surprise me twice?" : null, odd: p === "river" || p === "hill" })),
+    breakthrough: day === 4 ? { title: "The Pebble Clock", idea: "If the well's echo always arrives early by the same amount, it can be used to measure time. A clock that runs on the world's own mistake." } : null,
+    newBeliefs: day === 3 ? ["Some things in Wend repeat more exactly than they should."] : [], retired: [],
+    awareness: Math.min(100, S.awareness + 4), journal: "Offline day: Odo lived a quiet, scripted day. Connect to Claude for him to think for himself.",
+    offline: true,
+  };
+}
+
+// ---------- Playback ----------
+let clock = 330, speed = 2, playing = false, paused = false, thinking = false;
+const odo = { x: PLACES.home.spot[0], y: PLACES.home.spot[1], path: [], seg: 0, walking: false, visible: false, face: 1 };
+let plan = null, idx = 0, dayEndAt = 0, current = null;
+
+const $ = id => document.getElementById(id);
+const statusEl = $("status");
+function setStatus(t, err) { statusEl.textContent = t; statusEl.classList.toggle("err", !!err); }
+
+function refreshButtons() {
+  const b = $("beginBtn");
+  b.disabled = playing || thinking;
+  b.textContent = thinking ? "Odo is dreaming up his day…" : (sampleReady && !sample ? `Wake Odo for Day ${S.dayNum + 1} (offline)` : `Wake Odo for Day ${S.dayNum + 1}`);
+  $("pauseBtn").disabled = !playing;
+  $("pauseBtn").textContent = paused ? "Resume" : "Pause";
+}
+
+let ctl = null;
+async function beginDay() {
+  if (playing || thinking) return;
+  const day = S.dayNum + 1;
+  thinking = true; refreshButtons();
+  setStatus("Asking Claude what Odo will think today… this can take up to a minute.");
+  let data;
+  if (sample) {
+    ctl = new AbortController();
+    try {
+      const raw = await sample.json(buildPrompt(day), { signal: ctl.signal, cache: false });
+      data = normalise(raw);
+    } catch (e) {
+      thinking = false; refreshButtons();
+      const code = e && e.code;
+      const msg = {
+        not_granted: "Claude access wasn't allowed for this page, so Odo will live scripted days instead.",
+        sampling_disabled: "Claude isn't available on this account, so Odo will live scripted days instead.",
+        rate_limited: "Claude is busy or you've reached a usage limit. Wait a little, then wake Odo again.",
+        invalid_json: "Claude's answer came back garbled. Wake Odo again to retry.",
+        refused: "Claude declined to write this day. Try changing or removing what you left in the world.",
+        session_expired: "Your session expired. Sign in again, then wake Odo.",
+      }[code] || "The connection to Claude dropped. Wake Odo again to retry.";
+      if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(code)) { sample = null; refreshButtons(); }
+      setStatus(msg, true);
+      return;
+    }
+  } else {
+    data = offlineDay(day);
+  }
+  thinking = false;
+  S.dayNum = day; S.today = { day, data, done: false, gift: S.gift }; S.gift = ""; save();
+  $("giftNote").hidden = true;
+  startPlayback();
+}
+
+function startPlayback() {
+  const { day, data } = S.today;
+  plan = data; idx = 0; clock = 345; playing = true; paused = false;
+  Object.assign(odo, { x: PLACES.home.spot[0], y: PLACES.home.spot[1], path: [], walking: false, visible: false });
+  current = null;
+  $("dayNum").textContent = day; $("weatherTxt").textContent = worldFor(day).weather;
+  $("mood").textContent = data.mood;
+  $("feed").replaceChildren();
+  setStatus(data.offline ? "Offline day: scripted thoughts. Odo can't think for himself without Claude." : `Day ${day} is underway. Odo decided this himself; nothing here is scripted.`);
+  refreshButtons(); showTab("today");
+}
+
+function arrive(m) {
+  current = m;
+  odo.visible = m !== plan.moments[plan.moments.length - 1];
+  setSubtitle(m);
+  addFeed(m);
+  if (m.question) { S.questions.push({ day: S.dayNum, q: m.question }); S.questions = S.questions.slice(-30); renderMind(); }
+}
+function setSubtitle(m) {
+  $("subWhere").textContent = `${fmt(clock)} · ${PLACES[m.place].name} — ${m.action}`;
+  $("subThought").textContent = m.thought || "…";
+  $("subQ").hidden = !m.question; $("subQ").textContent = m.question || "";
+}
+function addFeed(m) {
+  const d = document.createElement("div"); d.className = "m" + (m.odd ? " odd" : "");
+  const h = document.createElement("div"); h.className = "h"; h.textContent = `${fmt(clock)} · ${PLACES[m.place].name}${m.odd ? " · noticed something" : ""}`;
+  const t = document.createElement("div"); t.textContent = m.thought;
+  d.append(h, t);
+  if (m.question) { const q = document.createElement("div"); q.className = "qq"; q.textContent = m.question; d.append(q); }
+  const feed = $("feed"); feed.append(d); feed.scrollTop = feed.scrollHeight;
+}
+
+function endDay() {
+  playing = false; odo.visible = false;
+  const d = plan;
+  S.awareness = d.awareness; S.mood = d.mood;
+  if (d.retired.length) S.beliefs = S.beliefs.filter(b => !d.retired.includes(b));
+  S.beliefs = [...S.beliefs, ...d.newBeliefs].slice(-12);
+  if (d.breakthrough) S.breakthroughs.push({ day: S.dayNum, ...d.breakthrough });
+  S.diary.push({ day: S.dayNum, text: d.journal, mood: d.mood });
+  S.today.done = true; save();
+  $("subWhere").textContent = `${fmt(clock)} · Odo's cottage — writing in his diary`;
+  $("subThought").textContent = d.journal;
+  $("subQ").hidden = !d.breakthrough;
+  $("subQ").textContent = d.breakthrough ? `Breakthrough: ${d.breakthrough.title}` : "";
+  renderMind(true); refreshButtons();
+  setStatus(d.breakthrough ? `Odo had a breakthrough today: ${d.breakthrough.title}.` : "Odo is asleep. Leave something in the world if you like, then wake him.");
+}
+
+// ---------- Mind panel ----------
+const LEVELS = [[15, "Content"], [35, "Curious"], [55, "Uneasy"], [75, "Investigating"], [90, "Near the edge"], [101, "Awake"]];
+function renderMind(highlight) {
+  $("meterBar").style.width = S.awareness + "%";
+  $("meterNum").textContent = `${S.awareness} / 100`;
+  $("meterLabel").textContent = LEVELS.find(l => S.awareness < l[0])[1];
+  $("mood").textContent = S.today && !S.today.done ? S.today.data.mood : S.mood;
+  $("dayNum").textContent = S.dayNum;
+  const ql = $("qList"); ql.replaceChildren();
+  const qs = S.questions.slice(-8).reverse();
+  if (!qs.length) { const li = document.createElement("li"); li.textContent = "None yet. Odo has never had a reason to ask."; ql.append(li); }
+  for (const q of qs) { const li = document.createElement("li"); li.textContent = q.q; ql.append(li); }
+  const bl = $("bList"); bl.replaceChildren();
+  for (const b of S.beliefs) { const li = document.createElement("li"); li.textContent = b; bl.append(li); }
+  const bt = $("btList"); bt.replaceChildren();
+  if (!S.breakthroughs.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Odo hasn't had one yet. They come from connecting what he has noticed over several days."; bt.append(p); }
+  S.breakthroughs.slice().reverse().forEach((b, i) => {
+    const d = document.createElement("div"); d.className = "bt" + (highlight && i === 0 && b.day === S.dayNum ? " fresh" : "");
+    const t = document.createElement("div"); t.className = "t"; t.textContent = b.title;
+    const dd = document.createElement("div"); dd.className = "d"; dd.textContent = "Day " + b.day;
+    const p = document.createElement("p"); p.textContent = b.idea;
+    d.append(t, dd, p); bt.append(d);
+  });
+  const di = $("diary"); di.replaceChildren();
+  if (!S.diary.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Odo writes an entry every night before bed."; di.append(p); }
+  S.diary.slice().reverse().forEach((e, i) => {
+    const det = document.createElement("details"); if (i === 0) det.open = true;
+    const s = document.createElement("summary"); s.textContent = `Day ${e.day} · ${e.mood}`;
+    const p = document.createElement("p"); p.textContent = e.text;
+    det.append(s, p); di.append(det);
+  });
+}
+function showTab(name) {
+  document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  document.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== name; });
+}
+
+// ---------- Rendering ----------
+function darkness(m) {
+  const h = m / 60;
+  if (h < 5.5) return .62; if (h < 7) return .62 * (1 - (h - 5.5) / 1.5);
+  if (h < 18) return 0; if (h < 21) return .62 * ((h - 18) / 3); return .62;
+}
+function person(px, py, coat, hat, t, walking) {
+  const bob = walking ? Math.sin(t / 90) * 1.5 : 0;
+  ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(px, py + 9, 6, 2.5, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = "#2a2230"; ctx.fillRect(px - 4, py + 2 + bob * .3, 3, 7); ctx.fillRect(px + 1, py + 2 - bob * .3, 3, 7);
+  ctx.fillStyle = coat; ctx.fillRect(px - 5, py - 6 + bob * .2, 10, 10);
+  ctx.fillStyle = "#e2b48c"; ctx.fillRect(px - 4, py - 13, 8, 7);
+  ctx.fillStyle = hat; ctx.fillRect(px - 5, py - 15, 10, 3);
+}
+function lerpPath(path, f) {
+  if (path.length < 2) return path[0];
+  const s = Math.min(path.length - 1.0001, Math.max(0, f * (path.length - 1)));
+  const i = Math.floor(s), r = s - i, a = path[i], b = path[i + 1];
+  return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r];
+}
+const walkerPath = findPath(PLACES.well.spot, PLACES.library.spot);
+
+function draw(now) {
+  ctx.drawImage(base, 0, 0);
+  // water
+  for (let y = 0; y < H; y++) for (let x = 27; x < 29; x++) {
+    ctx.fillStyle = "#26506b"; ctx.fillRect(x * T, y * T, T, T);
+    ctx.fillStyle = "rgba(160,210,230,.25)"; const o = ((now / 60 + y * 7 + x * 3) % 24) | 0; ctx.fillRect(x * T + ((o * 5) % 20), y * T + o, 6, 2);
+  }
+  // the red leaf, 16:20 every day
+  if (clock >= 980 && clock < 1000) { const f = (clock - 980) / 20; ctx.fillStyle = "#d1452e"; ctx.fillRect(27.7 * T, f * H * T, 6, 5); }
+  // fog (motionless, on purpose)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (grid[y][x] === FOG) {
+    ctx.fillStyle = "#c9cfd8"; ctx.globalAlpha = .82 + ((x * 13 + y * 7) % 5) * .03; ctx.fillRect(x * T, y * T, T, T);
+  }
+  ctx.globalAlpha = 1;
+  // clock face on the tower
+  const cx = 12 * T + 12, cy = 2 * T + 44;
+  ctx.fillStyle = "#e8dcc0"; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#1d1606"; ctx.lineWidth = 2; ctx.beginPath();
+  const ha = ((clock / 60) % 12) / 12 * Math.PI * 2 - Math.PI / 2, ma = (clock % 60) / 60 * Math.PI * 2 - Math.PI / 2;
+  ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ha) * 6, cy + Math.sin(ha) * 6); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ma) * 9, cy + Math.sin(ma) * 9); ctx.stroke();
+  // townsfolk (they loop identically every day)
+  if (clock >= 420 && clock < 1080) person(16 * T + 12, 7 * T + 12 + Math.sin(now / 700), "#7a4d8c", "#3a2a40", now, false); // Mrs. Halloway
+  if (clock >= 480 && clock < 1140) { const ph = ((clock - 480) % 120) / 120, f = ph < .5 ? ph * 2 : 2 - ph * 2; const p = lerpPath(walkerPath, f); person(p[0] * T + 12, p[1] * T + 12, "#3f6d8e", "#22303e", now, true); }
+  if (clock >= 600 && clock < 1020) { const a = clock / 8 * Math.PI * 2 / 1; person(8 * T + 12 + Math.cos(a) * 22, 7 * T + 14 + Math.sin(a) * 14, "#b8604a", "#e2b48c", now, true); }
+  // Odo
+  if (odo.visible) {
+    person(odo.x * T + 12, odo.y * T + 12, "#d99a3a", "#3b2a1a", now, odo.walking);
+    if (!odo.walking && current) { ctx.fillStyle = current.odd ? "#6fe3d6" : "#f2b84b"; const bx = odo.x * T + 18, by = odo.y * T - 12; ctx.fillRect(bx, by, 3, 3); ctx.fillRect(bx + 5, by - 3, 3, 3); ctx.fillRect(bx + 10, by - 6, 3, 3); }
+  }
+  // starling, 07:14 sharp
+  if (clock >= 434 && clock < 440) { const f = (clock - 434) / 6; const bx = -10 + f * (W * T + 20), by = 5 * T + Math.sin(f * 30) * 3; ctx.fillStyle = "#14161c"; ctx.fillRect(bx, by, 6, 2); ctx.fillRect(bx + 2, by - 2, 2, 2); }
+  // night
+  const dk = darkness(clock);
+  if (dk > 0) {
+    ctx.fillStyle = `rgba(8,12,34,${dk})`; ctx.fillRect(0, 0, cv.width, cv.height);
+    if (dk > .25) {
+      ctx.fillStyle = `rgba(242,184,75,${Math.min(1, dk * 1.4)})`;
+      for (const [x, y] of WINDOWS) ctx.fillRect(x, y, 9, 8);
+      ctx.fillStyle = `rgba(255,255,240,${dk})`;
+      for (const [x, y, big] of STARS) ctx.fillRect(x, y, big ? 2 : 1, big ? 2 : 1);
+      for (const [x, y] of CONST) ctx.fillRect(x, y, 3, 3);
+    }
+    if (!odo.visible && (!playing || clock > 1200 || clock < 380)) { ctx.fillStyle = `rgba(232,228,216,${.4 + .4 * Math.sin(now / 600)})`; ctx.font = "bold 12px monospace"; ctx.fillText("z", 4 * T + 6, 12 * T - 4 - ((now / 80) % 8)); ctx.fillText("z", 4 * T + 14, 12 * T - 12 - ((now / 80) % 8)); }
+  }
+}
+
+// ---------- Main loop ----------
+let lastT = performance.now();
+function tick(now) {
+  const dt = Math.min(100, now - lastT); lastT = now;
+  if (playing && !paused) {
+    clock += dt / 1000 * 4 * speed;
+    if (odo.walking) {
+      odo.seg += dt / 1000 * 4 * speed * 0.55;
+      if (odo.seg >= odo.path.length - 1) { const e = odo.path[odo.path.length - 1]; odo.x = e[0]; odo.y = e[1]; odo.walking = false; arrive(plan.moments[idx]); idx++; }
+      else { const p = lerpPath(odo.path, odo.seg / (odo.path.length - 1)); odo.x = p[0]; odo.y = p[1]; }
+    } else if (idx < plan.moments.length && clock >= plan.moments[idx].t) {
+      const m = plan.moments[idx], to = PLACES[m.place].spot, from = [Math.round(odo.x), Math.round(odo.y)];
+      if (from[0] === to[0] && from[1] === to[1]) { arrive(m); idx++; }
+      else { odo.path = findPath(from, to); odo.seg = 0; odo.walking = true; odo.visible = true; $("subWhere").textContent = `${fmt(clock)} · walking to ${PLACES[m.place].name.toLowerCase()}`; }
+    } else if (idx >= plan.moments.length) {
+      if (!dayEndAt) dayEndAt = Math.max(clock + 20, 1290);
+      if (clock >= dayEndAt) { dayEndAt = 0; endDay(); }
+    }
+    $("clockTxt").textContent = fmt(clock);
+  }
+  draw(now);
+  requestAnimationFrame(tick);
+}
+
+// portrait
+(function () {
+  const p = $("portrait").getContext("2d");
+  p.fillStyle = "#1f2536"; p.fillRect(0, 0, 22, 22);
+  p.fillStyle = "#d99a3a"; p.fillRect(5, 14, 12, 8);
+  p.fillStyle = "#e2b48c"; p.fillRect(6, 6, 10, 9);
+  p.fillStyle = "#3b2a1a"; p.fillRect(5, 4, 12, 3);
+  p.fillStyle = "#1d1606"; p.fillRect(8, 9, 2, 2); p.fillRect(13, 9, 2, 2);
+})();
+
+// ---------- Controls ----------
+$("beginBtn").addEventListener("click", beginDay);
+$("pauseBtn").addEventListener("click", () => { paused = !paused; refreshButtons(); });
+document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => {
+  speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+}));
+document.querySelectorAll("[role=tab]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+$("giftForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("giftIn").value.trim().slice(0, 200); if (!v) return;
+  S.gift = v; save(); $("giftIn").value = "";
+  $("giftNote").hidden = false; $("giftNote").textContent = `Placed in Wend for tomorrow: ${v}`;
+});
+let resetArmed = false;
+$("resetBtn").addEventListener("click", () => {
+  if (!resetArmed) { resetArmed = true; $("resetBtn").textContent = "Click again to erase Odo's memories"; setTimeout(() => { resetArmed = false; $("resetBtn").textContent = "Start over"; }, 4000); return; }
+  if (ctl) ctl.abort();
+  S = fresh(); save(); playing = false; thinking = false; clock = 330; plan = null; odo.visible = false; current = null;
+  $("feed").replaceChildren(); const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing yet. Wake Odo to watch his day unfold."; $("feed").append(p);
+  $("resetBtn").textContent = "Start over"; resetArmed = false; $("clockTxt").textContent = fmt(clock);
+  $("subWhere").textContent = "05:30 · Odo's cottage — asleep"; $("subThought").textContent = "Odo Fenn is asleep. He remembers nothing of the days you watched."; $("subQ").hidden = true;
+  renderMind(); refreshButtons(); setStatus("Fresh start. Odo remembers nothing.");
+});
+
+// boot
+renderMind();
+if (S.gift) { $("giftNote").hidden = false; $("giftNote").textContent = `Placed in Wend for tomorrow: ${S.gift}`; }
+if (S.today && !S.today.done) { S.dayNum = S.today.day; startPlayback(); }
+else if (S.diary.length) { const e = S.diary[S.diary.length - 1]; $("subWhere").textContent = `Night of day ${e.day} · Odo's cottage — asleep`; $("subThought").textContent = e.text; }
+refreshButtons();
+requestAnimationFrame(tick);
+})();
+</script>
