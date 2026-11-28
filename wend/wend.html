@@ -379,7 +379,7 @@ const VERBS = ["inspect", "touch", "open", "use", "take", "put_down", "talk_to",
 const fresh = () => ({
   dayNum: 0, awareness: 0, mood: "asleep",
   beliefs: ["Wend is the whole world, and the fog keeps travellers away.", "A clock that keeps good time is a clock that is understood."],
-  questions: [], breakthroughs: [], diary: [], today: null, items: [], routes: [], nextId: 1, experiments: [], answered: [], asked: 0,
+  questions: [], breakthroughs: [], diary: [], today: null, items: [], routes: [], nextId: 1, experiments: [], answered: [], asked: 0, departed: [],
 });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
@@ -387,7 +387,8 @@ if (S.gift) { S.items.push({ text: S.gift, x: PLACES.market.spot[0] + 1, y: PLAC
 for (const it of S.items) {
   if (!it.id) it.id = "obj" + S.nextId++;
   if (!it.kind) it.kind = /\b(prophet|profit|stranger|man|woman|person|figure|child|cat|dog|bird|ghost|visitor|traveller|traveler|priest|monk|oracle|seer|sage|hermit)\b/i.test(it.text) ? "being" : "thing";
-  it.history = it.history || []; it.carried = false; delete it.walk; delete it.goTo;
+  if (it.kind === "being" && it.vanish === undefined) it.vanish = true;
+  it.history = it.history || []; it.carried = false; delete it.walk; delete it.goTo; delete it.fading;
 }
 const nearestPlace = (x, y) => PLACE_KEYS_ALL.reduce((best, k) => { const s = PLACES[k].spot, d = (s[0] - x) ** 2 + (s[1] - y) ** 2; return d < best.d ? { k, d } : best; }, { k: "home", d: Infinity }).k;
 const itemById = id => S.items.find(i => i.id === id);
@@ -405,7 +406,7 @@ const PLACE_KEYS = Object.keys(PLACES);
 function describeItem(i) {
   const hist = (i.history || []).map(h => `day ${h.day}: he chose to ${h.verb.replace("_", " ")}${h.result ? ", and " + h.result : ""}`).join("; ");
   const kind = i.kind === "being" ? "A LIVING BEING (person or creature)" : "an object";
-  return `- id "${i.id}", ${kind}${i.name ? `, known as ${i.name}` : ""}, ${i.kind === "being" ? "now" : "lying"} at ${i.place} (${PLACES[i.place].name}): ${i.text}${i.state ? ` | its state now: ${i.state}` : ""}${hist ? ` | what Odo has done with it: ${hist}` : ""}`;
+  return `- id "${i.id}", ${kind}${i.name ? `, known as ${i.name}` : ""}, ${i.kind === "being" ? "now" : "lying"} at ${i.place} (${PLACES[i.place].name}): ${i.text}${i.state ? ` | its state now: ${i.state}` : ""}${hist ? ` | what Odo has done with it: ${hist}` : ""}${i.kind === "being" && i.vanish ? " | IMPORTANT: the moment this being finishes its conversation with Odo, it vanishes into thin air in front of him. Write the conversation as its one and only chance to speak, and let Odo react to the vanishing in that moment's thought and in the rest of his day." : ""}`;
 }
 function buildPrompt(day) {
   const w = worldFor(day);
@@ -442,6 +443,8 @@ Breakthroughs so far:
 ${bts}
 Experiments he has run (hypothesis → result):
 ${S.experiments.slice(-8).map(x => `- Day ${x.day}: "${x.hypothesis}" → tested by ${x.method} → ${x.result} [${x.verdict}]`).join("\n") || "(none yet)"}
+Visitors who appeared, spoke to him and then vanished in front of him (he remembers every word):
+${S.departed.slice(-4).map(v => `- Day ${v.day}, ${v.name}: "${v.said}"`).join("\n") || "(none)"}
 Questions he has already answered for himself:
 ${S.answered.slice(-6).map(a => `- ${a.question} → ${a.answer}`).join("\n") || "(none yet)"}
 Recent diary entries:
@@ -875,6 +878,20 @@ function draw(now) {
 
 let pending = null; // [x, y] chosen on the map before placing
 let fx = null, talk = null;
+function vanish(it, m) {
+  it.fading = performance.now(); it.carried = false;
+  const who = it.name ? cap(it.name) : "The " + speaker(it);
+  const said = (m.dialogue || []).filter(l => l.who === "them").map(l => l.line).join(" ").slice(0, 500);
+  S.departed.push({ day: S.dayNum, name: who, text: it.text, said });
+  S.departed = S.departed.slice(-10);
+  $("subR").hidden = false; $("subR").textContent = `${who} vanished into thin air. Where they stood there is nothing at all.`;
+  const d = document.createElement("div"); d.className = "m odd";
+  const h = document.createElement("div"); h.className = "h"; h.textContent = `${fmt(clock)} · ${PLACES[it.place].name} · ${who.toLowerCase()} vanished`;
+  const t = document.createElement("div"); t.textContent = `${who} is gone, as if they were never there.`;
+  d.append(h, t); const feed = $("feed"); feed.append(d); feed.scrollTop = feed.scrollHeight;
+  setTimeout(() => { S.items = S.items.filter(x => x !== it); save(); renderItems(); }, 1600);
+  save();
+}
 const walkable = (x, y) => x >= 0 && y >= 0 && x < W && y < H && cost(grid[y][x]) < Infinity;
 const shortName = it => !it ? "thing" : (it.text.length > 30 ? it.text.slice(0, 29) + "…" : it.text);
 function standTile(x, y) {
@@ -936,7 +953,12 @@ function drawItems(now) {
     }
     const px = it.x * T + 12, py = it.y * T + 12, isNew = !it.firstDay || (S.today && !S.today.done && (it.firstDay === S.dayNum || it.touchedDay === S.dayNum));
     ctx.fillStyle = `rgba(111,227,214,${.18 + .22 * pulse})`; ctx.beginPath(); ctx.arc(px, py, 11 + 3 * pulse, 0, 7); ctx.fill();
-    if (it.kind === "being") person(px, py, "#d8d2f0", "#5a4a8a", now, !!it.walk);
+    if (it.kind === "being") {
+      const fa = it.fading ? Math.max(0, 1 - (now - it.fading) / 1500) : 1;
+      if (it.fading) { ctx.strokeStyle = `rgba(232,255,251,${fa})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, 6 + (1 - fa) * 26, 0, 7); ctx.stroke(); }
+      ctx.globalAlpha = fa; person(px, py - (1 - fa) * 10, "#d8d2f0", "#5a4a8a", now, !!it.walk); ctx.globalAlpha = 1;
+      if (it.fading) continue;
+    }
     else {
       ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 8); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 8); ctx.lineTo(px - 6, py); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#e8fffb"; ctx.fillRect(px - 2, py - 3, 3, 3);
@@ -965,10 +987,13 @@ function renderItems() {
     txt.textContent = `${it.text} (${PLACES[it.place].name.toLowerCase()})${it.state ? ` · now: ${it.state}` : ""}${last ? ` · last: ${last.verb.replace("_", " ")}${last.result ? ", " + last.result : ""}` : ""}`;
     const kb = document.createElement("button"); kb.type = "button"; kb.textContent = it.kind === "being" ? "Is a person" : "Is an object";
     kb.title = "Switch between person/creature and object";
-    kb.addEventListener("click", () => { it.kind = it.kind === "being" ? "thing" : "being"; save(); renderItems(); });
+    kb.addEventListener("click", () => { it.kind = it.kind === "being" ? "thing" : "being"; if (it.kind === "being" && it.vanish === undefined) it.vanish = true; save(); renderItems(); });
+    const vb = document.createElement("button"); vb.type = "button"; vb.hidden = it.kind !== "being";
+    vb.textContent = it.vanish ? "Vanishes after speaking" : "Stays after speaking";
+    vb.addEventListener("click", () => { it.vanish = !it.vanish; save(); renderItems(); });
     const rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove";
     rm.addEventListener("click", () => { S.items.splice(n, 1); save(); renderItems(); });
-    li.append(tag, txt, kb, rm); ul.append(li);
+    li.append(tag, txt, kb, vb, rm); ul.append(li);
   });
 }
 
@@ -988,7 +1013,12 @@ function tick(now) {
     if (now >= talk.next) {
       talk.i++;
       const l = talk.m.dialogue[talk.i];
-      if (!l) { setSubtitle(talk.m); talk = null; }
+      if (!l) {
+        setSubtitle(talk.m);
+        const it = itemById(talk.m.item);
+        if (it && it.kind === "being" && it.vanish && !it.fading) vanish(it, talk.m);
+        talk = null;
+      }
       else {
         const who = l.who === "odo" ? "Odo" : cap(speaker(itemById(talk.m.item)));
         const el = $("subThought"); el.replaceChildren(); const b = document.createElement("b"); b.textContent = who + ": "; el.append(b, l.line);
@@ -1058,7 +1088,7 @@ $("giftForm").addEventListener("submit", e => {
   if (!v) { $("giftNote").hidden = false; $("giftNote").textContent = "Describe what you want to leave first."; return; }
   const place = whereSel.value, pos = pending || [PLACES[place].spot[0] + 1, PLACES[place].spot[1]];
   const kind = $("giftKind").value;
-  const item = { id: "obj" + S.nextId++, kind, text: v, x: pos[0], y: pos[1], place, firstDay: null, history: [] };
+  const item = { id: "obj" + S.nextId++, kind, vanish: kind === "being", text: v, x: pos[0], y: pos[1], place, firstDay: null, history: [] };
   S.items.push(item);
   S.items = S.items.slice(-12); save(); $("giftIn").value = ""; pending = null; $("giftKind").value = "thing";
   $("giftNote").hidden = false;
