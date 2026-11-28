@@ -47,6 +47,8 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .subtitle .where { font-family: var(--f-mono); font-size: 12px; color: var(--lamp); letter-spacing: .03em; }
 .subtitle .thought { margin: 2px 0 0; font-size: 15px; }
 .subtitle .q { margin: 4px 0 0; color: var(--seam); font-style: italic; }
+.feed .m .say { font-size: 13px; margin-top: 2px; }
+.feed .m .say b, .subtitle .thought b { color: var(--lamp); font-weight: 600; }
 .subtitle .r, .feed .m .rr { margin: 4px 0 0; color: var(--lamp); font-size: 13px; }
 @media (max-width: 560px) { .subtitle { position: static; border-radius: 0; border-width: 1px 0 0; max-height: none; } .subtitle .thought { font-size: 14px; } }
 
@@ -150,8 +152,12 @@ footer { color: var(--ink-dim); font-size: 12px; }
       </div>
 
       <form class="gift" id="giftForm">
-        <label for="giftIn">Leave something in Wend. Click the map or pick a place. It shows up right away, and Odo finds it the next day he wakes.</label>
+        <label for="giftIn">Leave something in Wend. Click the map or pick a place. It shows up right away. If Odo is awake he goes to it, and people or creatures will talk with him.</label>
         <input id="giftIn" maxlength="200" placeholder="e.g. a door in the fog that wasn't there yesterday" autocomplete="off">
+        <select id="giftKind" aria-label="What kind of thing it is">
+          <option value="thing">An object</option>
+          <option value="being">A person or creature</option>
+        </select>
         <select id="giftWhere" aria-label="Where to place it"></select>
         <button type="submit" id="giftBtn">Place it</button>
         <span class="planted" id="giftNote" hidden></span>
@@ -355,7 +361,11 @@ const fresh = () => ({
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
 if (S.gift) { S.items.push({ text: S.gift, x: PLACES.market.spot[0] + 1, y: PLACES.market.spot[1], place: "market", firstDay: null }); delete S.gift; }
-for (const it of S.items) { if (!it.id) it.id = "obj" + S.nextId++; it.history = it.history || []; it.carried = false; }
+for (const it of S.items) {
+  if (!it.id) it.id = "obj" + S.nextId++;
+  if (!it.kind) it.kind = /\b(prophet|profit|stranger|man|woman|person|figure|child|cat|dog|bird|ghost|visitor|traveller|traveler|priest|monk|oracle|seer|sage|hermit)\b/i.test(it.text) ? "being" : "thing";
+  it.history = it.history || []; it.carried = false; delete it.walk; delete it.goTo;
+}
 const nearestPlace = (x, y) => PLACE_KEYS_ALL.reduce((best, k) => { const s = PLACES[k].spot, d = (s[0] - x) ** 2 + (s[1] - y) ** 2; return d < best.d ? { k, d } : best; }, { k: "home", d: Infinity }).k;
 const itemById = id => S.items.find(i => i.id === id);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
@@ -371,7 +381,8 @@ setTimeout(() => { if (!sampleReady) { sampleReady = true; refreshButtons(); } }
 const PLACE_KEYS = Object.keys(PLACES);
 function describeItem(i) {
   const hist = (i.history || []).map(h => `day ${h.day}: he chose to ${h.verb.replace("_", " ")}${h.result ? ", and " + h.result : ""}`).join("; ");
-  return `- id "${i.id}", lying at ${i.place} (${PLACES[i.place].name}): ${i.text}${i.state ? ` | its state now: ${i.state}` : ""}${hist ? ` | what Odo has done with it: ${hist}` : ""}`;
+  const kind = i.kind === "being" ? "A LIVING BEING (person or creature)" : "an object";
+  return `- id "${i.id}", ${kind}${i.name ? `, known as ${i.name}` : ""}, ${i.kind === "being" ? "now" : "lying"} at ${i.place} (${PLACES[i.place].name}): ${i.text}${i.state ? ` | its state now: ${i.state}` : ""}${hist ? ` | what Odo has done with it: ${hist}` : ""}`;
 }
 function buildPrompt(day) {
   const w = worldFor(day);
@@ -420,6 +431,7 @@ RULES
 - Odo is a person, not a routine. Plan 5 to 9 moments in time order between 06:00 and 21:30, at least 45 minutes apart. Today's route must clearly differ from his recent routes: different order, different places, lingering, skipping or cutting work short, going back to something, following a hunch. Let his mood, the weather, his open questions and the objects drive where he goes. The tower is his job, but how long he spends there varies and some days he barely goes.
 - The first moment and the last moment (going to bed) are at home.
 - OBJECTS: to go to an object, set "item" to its id; he walks right up to it. Then "interaction" says what he physically does: verb is one of ${VERBS.join(", ")}. "result" is what physically happens, one sentence, true to what the object is (a door can be opened, a letter read, a stranger spoken to, a seed planted). "item_now" is a short new description of the object's state if it changed (for example "the door, now standing ajar"), else null. Each NEW object must get at least one moment where he does something hands-on with it, not just looks. He can come back to an object later the same day, take it with him (verb take; it goes wherever he goes and ends up in his cottage at night), or put it down somewhere (verb put_down at a later moment, with the item set and place set to where he puts it). Objects should change his day and his thinking, and he should return to ones that intrigue him on later days.
+- LIVING BEINGS the player placed are alive, with their own personality, voice, wants and knowledge, true to how they were described (a prophet prophesies, a cat ignores him). When Odo meets one he must actually engage: use verb talk_to and write "dialogue", 4 to 8 alternating lines between Odo and the being ({"who": "odo" or "them", "line": "..."}). The being speaks in character; it may hint at truths about Wend, in its own manner, but Odo draws his own conclusions. "name" is what Odo calls it or what it calls itself. A being may go somewhere afterwards ("moves_to": a place key) or come along with Odo (verb take). Odo should seek a being out again on later days if it matters to him.
 - Ordinary life still matters: work, food, neighbours, small pleasures.
 - "thought" is first-person inner monologue, 1 to 3 sentences, concrete and specific to what he is doing and seeing.
 - "question" is a question Odo genuinely asks himself, or null. Build on earlier open questions instead of repeating them. At most 3 non-null questions per day.
@@ -430,7 +442,7 @@ RULES
 
 Reply with only JSON in this shape:
 {"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "item": null, "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": null, "noticed_oddity": false, "interaction": null}], "breakthrough": null, "new_beliefs": [], "retired_beliefs": [], "awareness": 0, "journal": "string"}
-"interaction", when "item" is set, is {"verb": "open", "result": "string", "item_now": "string or null"}. "breakthrough", when present, is {"title": "string", "idea": "string"}.`;
+"interaction", when "item" is set, is {"verb": "open", "result": "string", "item_now": "string or null", "name": "string or null", "dialogue": [{"who": "odo", "line": "string"}] or null, "moves_to": "place key or null"}. "breakthrough", when present, is {"title": "string", "idea": "string"}.`;
 }
 
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? (+m[1]) * 60 + (+m[2]) : NaN; };
@@ -451,22 +463,33 @@ function ensureEncounters(moments, freshIds) {
     let gapAt = 1, gap = -1;
     for (let i = 1; i < moments.length; i++) { const g = moments[i].t - moments[i - 1].t; if (g > gap) { gap = g; gapAt = i; } }
     const t = moments.length > 1 ? Math.round((moments[gapAt - 1].t + moments[gapAt].t) / 2) : 720;
-    moments.push({ t, place: it.place, item: id, verb: "touch", result: "It is solid and real under his hand.", itemNow: "", action: "stops to examine something new",
-      thought: `This wasn't here yesterday: ${it.text}. I put my hand on it, the way I'd test a gear for play.`, question: "Who put this here, and why didn't anyone see it arrive?", odd: true });
+    moments.push(encounterFor(it, t));
   }
+}
+function parseMoments(list) {
+  return (Array.isArray(list) ? list : []).map(m => {
+    const it = typeof m?.item === "string" ? itemById(m.item) : null;
+    const ix = it && m?.interaction && typeof m.interaction === "object" ? m.interaction : null;
+    const dialogue = (Array.isArray(ix?.dialogue) ? ix.dialogue : []).map(l => ({ who: l?.who === "odo" ? "odo" : "them", line: str(l?.line, 400) })).filter(l => l.line).slice(0, 10);
+    return {
+      t: toMin(m?.time), place: PLACE_KEYS.includes(m?.place) ? m.place : it ? it.place : "home",
+      item: it ? it.id : null, verb: it ? (VERBS.includes(ix?.verb) ? ix.verb : it.kind === "being" ? "talk_to" : "inspect") : null,
+      result: it ? str(ix?.result, 300) : "", itemNow: it ? str(ix?.item_now, 140) : "", name: it ? str(ix?.name, 60) : "",
+      dialogue, movesTo: it && PLACE_KEYS.includes(ix?.moves_to) ? ix.moves_to : null,
+      action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null, odd: !!m?.noticed_oddity,
+    };
+  }).filter(m => !isNaN(m.t));
+}
+function encounterFor(it, t) {
+  if (it.kind === "being") return { t, place: it.place, item: it.id, verb: "talk_to", result: "", itemNow: "", name: "", movesTo: null, action: "approaches the newcomer",
+    dialogue: [{ who: "odo", line: "Good day. I don't think I've seen you in Wend before." }, { who: "them", line: "No. But I have seen you, Odo Fenn. Every day, the same." }, { who: "odo", line: "How do you know my name?" }, { who: "them", line: "Ask the starling why it is always on time." }],
+    thought: `A stranger in Wend: ${it.text}. Nobody new ever comes here.`, question: "How did someone arrive in a town with no road in?", odd: true };
+  return { t, place: it.place, item: it.id, verb: "touch", result: "It is solid and real under his hand.", itemNow: "", name: "", dialogue: [], movesTo: null, action: "stops to examine something new",
+    thought: `This wasn't here yesterday: ${it.text}. I put my hand on it, the way I'd test a gear for play.`, question: "Who put this here, and why didn't anyone see it arrive?", odd: true };
 }
 function normalise(raw, freshIds) {
   const d = raw && typeof raw === "object" ? raw : {};
-  let moments = (Array.isArray(d.moments) ? d.moments : []).map(m => {
-    const it = typeof m?.item === "string" ? itemById(m.item) : null;
-    const ix = it && m?.interaction && typeof m.interaction === "object" ? m.interaction : null;
-    return {
-      t: toMin(m?.time), place: PLACE_KEYS.includes(m?.place) ? m.place : it ? it.place : "home",
-      item: it ? it.id : null, verb: it ? (VERBS.includes(ix?.verb) ? ix.verb : "inspect") : null,
-      result: it ? str(ix?.result, 300) : "", itemNow: it ? str(ix?.item_now, 140) : "",
-      action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null, odd: !!m?.noticed_oddity,
-    };
-  }).filter(m => !isNaN(m.t)).slice(0, 10);
+  let moments = parseMoments(d.moments).slice(0, 10);
   fixTimes(moments);
   if (!moments.length || moments[0].place !== "home" || moments[0].item) moments.unshift({ t: 360, place: "home", action: "wakes up", thought: str(d.waking_thought) || "Morning again.", question: null, odd: false });
   ensureEncounters(moments, freshIds);
@@ -504,6 +527,7 @@ function offlineDay(day, freshIds) {
   stops.forEach(p => moments.push({ t: 0, place: p, action: "spends time at " + PLACES[p].name.toLowerCase(), thought: pickOf(T_[p]), question: r() > .75 ? "Why does nothing here ever surprise me twice?" : null, odd: p === "river" || p === "hill" }));
   for (const it of S.items) {
     if (!freshIds.includes(it.id) && r() < .5) continue;
+    if (it.kind === "being") { moments.push(encounterFor(it, 0)); continue; }
     const seen = (it.history || []).length > 0, verb = !seen ? "touch" : pickOf(["open", "use", "take", "inspect"]);
     moments.push({ t: 0, place: it.place, item: it.id, verb, result: verb === "take" ? "He tucks it under his arm." : "Nothing happens that he can explain.", itemNow: "",
       action: seen ? "goes back to the thing he found" : "finds something new", thought: seen ? `I came back to it: ${it.text}. It's exactly as I left it, which is somehow worse.` : `This wasn't here yesterday: ${it.text}.`, question: seen ? null : "Who put this here?", odd: true });
@@ -597,6 +621,7 @@ function arrive(m) {
   odo.nextWander = clock + 15 + Math.random() * 20;
   if (m.item) applyInteraction(m);
   setSubtitle(m);
+  if (m.dialogue && m.dialogue.length) talk = { m, i: -1, next: 0 };
   addFeed(m);
   if (m.question) { S.questions.push({ day: S.dayNum, q: m.question }); S.questions = S.questions.slice(-30); renderMind(); }
 }
@@ -606,8 +631,10 @@ function setSubtitle(m) {
   $("subQ").hidden = !m.question; $("subQ").textContent = m.question || "";
   $("subR").hidden = !m.item; $("subR").textContent = m.item ? interactionLine(m) : "";
 }
+const speaker = it => it ? (it.name || shortName(it).replace(/^(a|an|the) /i, "")) : "Them";
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function interactionLine(m) {
-  const it = itemById(m.item), name = it ? it.text : "it";
+  const it = itemById(m.item), name = it ? (it.name || it.text) : "it";
   return `He chose to ${m.verb.replace("_", " ")}: ${name}.${m.result ? " " + m.result : ""}`;
 }
 function addFeed(m) {
@@ -616,6 +643,10 @@ function addFeed(m) {
   const t = document.createElement("div"); t.textContent = m.thought;
   d.append(h, t);
   if (m.item) { const r = document.createElement("div"); r.className = "rr"; r.textContent = interactionLine(m); d.append(r); }
+  for (const l of m.dialogue || []) {
+    const sy = document.createElement("div"); sy.className = "say"; const b = document.createElement("b");
+    b.textContent = (l.who === "odo" ? "Odo" : cap(speaker(itemById(m.item)))) + ": "; sy.append(b, l.line); d.append(sy);
+  }
   if (m.question) { const q = document.createElement("div"); q.className = "qq"; q.textContent = m.question; d.append(q); }
   const feed = $("feed"); feed.append(d); feed.scrollTop = feed.scrollHeight;
 }
@@ -755,7 +786,7 @@ function draw(now) {
 }
 
 let pending = null; // [x, y] chosen on the map before placing
-let fx = null;
+let fx = null, talk = null;
 const walkable = (x, y) => x >= 0 && y >= 0 && x < W && y < H && cost(grid[y][x]) < Infinity;
 const shortName = it => !it ? "thing" : (it.text.length > 30 ? it.text.slice(0, 29) + "…" : it.text);
 function standTile(x, y) {
@@ -789,6 +820,8 @@ function applyInteraction(m) {
     it.x = sx + (walkable(sx + 1, sy) ? 1 : -1); it.y = sy; it.place = m.place;
   }
   if (m.itemNow) it.state = m.itemNow;
+  if (m.name) it.name = m.name;
+  if (m.movesTo && !it.carried) it.goTo = m.movesTo;
   it.history = [...(it.history || []), { day: S.dayNum, verb: m.verb, result: m.result }].slice(-6);
   it.touchedDay = S.dayNum;
   fx = { x: it.carried ? odo.x : it.x, y: it.carried ? odo.y : it.y, start: performance.now(), verb: m.verb };
@@ -808,16 +841,20 @@ function drawItems(now) {
   for (const it of S.items) {
     if (it.carried) {
       if (!odo.visible) continue;
+      if (it.kind === "being") { person(odo.x * T + 12 - 16 * (odo.face || 1), odo.y * T + 14, "#d8d2f0", "#5a4a8a", now, odo.walking); continue; }
       const px = odo.x * T + 12 + 8 * (odo.face || 1), py = odo.y * T + 10;
       ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 5); ctx.lineTo(px + 4, py); ctx.lineTo(px, py + 5); ctx.lineTo(px - 4, py); ctx.closePath(); ctx.fill();
       continue;
     }
     const px = it.x * T + 12, py = it.y * T + 12, isNew = !it.firstDay || (S.today && !S.today.done && (it.firstDay === S.dayNum || it.touchedDay === S.dayNum));
     ctx.fillStyle = `rgba(111,227,214,${.18 + .22 * pulse})`; ctx.beginPath(); ctx.arc(px, py, 11 + 3 * pulse, 0, 7); ctx.fill();
-    ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 8); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 8); ctx.lineTo(px - 6, py); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#e8fffb"; ctx.fillRect(px - 2, py - 3, 3, 3);
+    if (it.kind === "being") person(px, py, "#d8d2f0", "#5a4a8a", now, !!it.walk);
+    else {
+      ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 8); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 8); ctx.lineTo(px - 6, py); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#e8fffb"; ctx.fillRect(px - 2, py - 3, 3, 3);
+    }
     if (isNew) {
-      const raw = it.state || it.text, label = raw.length > 30 ? raw.slice(0, 29) + "…" : raw;
+      const raw = it.name || it.state || it.text, label = raw.length > 30 ? raw.slice(0, 29) + "…" : raw;
       ctx.font = "11px 'IBM Plex Mono', monospace"; const w = ctx.measureText(label).width + 10;
       const lx = Math.min(cv.width - w - 4, Math.max(4, px - w / 2)), ly = py - 30;
       ctx.fillStyle = "rgba(12,15,24,.88)"; ctx.fillRect(lx, ly, w, 16);
@@ -838,9 +875,12 @@ function renderItems() {
     const last = (it.history || []).slice(-1)[0];
     const txt = document.createElement("span"); txt.className = "txt";
     txt.textContent = `${it.text} (${PLACES[it.place].name.toLowerCase()})${it.state ? ` · now: ${it.state}` : ""}${last ? ` · last: ${last.verb.replace("_", " ")}${last.result ? ", " + last.result : ""}` : ""}`;
+    const kb = document.createElement("button"); kb.type = "button"; kb.textContent = it.kind === "being" ? "Is a person" : "Is an object";
+    kb.title = "Switch between person/creature and object";
+    kb.addEventListener("click", () => { it.kind = it.kind === "being" ? "thing" : "being"; save(); renderItems(); });
     const rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove";
     rm.addEventListener("click", () => { S.items.splice(n, 1); save(); renderItems(); });
-    li.append(tag, txt, rm); ul.append(li);
+    li.append(tag, txt, kb, rm); ul.append(li);
   });
 }
 
@@ -848,7 +888,27 @@ function renderItems() {
 let lastT = performance.now();
 function tick(now) {
   const dt = Math.min(100, now - lastT); lastT = now;
-  if (playing && !paused) {
+  for (const it of S.items) {
+    if (it.goTo && !it.walk) { const to = PLACES[it.goTo].spot; it.walk = { path: findPath(standTile(it.x, it.y), [to[0] + 1, to[1]]), seg: 0 }; it.place = it.goTo; delete it.goTo; }
+    if (it.walk && !paused) {
+      it.walk.seg += dt / 1000 * 4 * speed * 0.5;
+      const pth = it.walk.path, f = Math.min(1, it.walk.seg / Math.max(1, pth.length - 1)), p = lerpPath(pth, f);
+      it.x = p[0]; it.y = p[1]; if (f >= 1) { it.x = Math.round(p[0]); it.y = Math.round(p[1]); delete it.walk; save(); renderItems(); }
+    }
+  }
+  if (talk && !paused) {
+    if (now >= talk.next) {
+      talk.i++;
+      const l = talk.m.dialogue[talk.i];
+      if (!l) { setSubtitle(talk.m); talk = null; }
+      else {
+        const who = l.who === "odo" ? "Odo" : cap(speaker(itemById(talk.m.item)));
+        const el = $("subThought"); el.replaceChildren(); const b = document.createElement("b"); b.textContent = who + ": "; el.append(b, l.line);
+        $("subQ").hidden = true; $("subR").hidden = true;
+        talk.next = now + Math.max(1400, (1800 + l.line.length * 45) * 2 / Math.max(2, speed));
+      }
+    }
+  } else if (playing && !paused) {
     clock += dt / 1000 * 4 * speed;
     if (odo.walking) {
       odo.seg += dt / 1000 * 4 * speed * 0.55;
@@ -909,16 +969,61 @@ $("giftForm").addEventListener("submit", e => {
   const v = $("giftIn").value.trim().slice(0, 200);
   if (!v) { $("giftNote").hidden = false; $("giftNote").textContent = "Describe what you want to leave first."; return; }
   const place = whereSel.value, pos = pending || [PLACES[place].spot[0] + 1, PLACES[place].spot[1]];
-  S.items.push({ id: "obj" + S.nextId++, text: v, x: pos[0], y: pos[1], place, firstDay: null, history: [] });
-  S.items = S.items.slice(-12); save(); $("giftIn").value = ""; pending = null;
-  const when = thinking || (playing && S.today && !S.today.done) ? "the next morning" : `when you wake him for Day ${S.dayNum + 1}`;
-  $("giftNote").hidden = false; $("giftNote").textContent = `Placed near ${PLACES[place].name.toLowerCase()}. Odo will find it ${when}.`;
+  const kind = $("giftKind").value;
+  const item = { id: "obj" + S.nextId++, kind, text: v, x: pos[0], y: pos[1], place, firstDay: null, history: [] };
+  S.items.push(item);
+  S.items = S.items.slice(-12); save(); $("giftIn").value = ""; pending = null; $("giftKind").value = "thing";
+  $("giftNote").hidden = false;
+  if (playing && S.today && !S.today.done && !thinking) {
+    item.firstDay = S.dayNum; save();
+    $("giftNote").textContent = `Placed near ${PLACES[place].name.toLowerCase()}. Odo is changing his plans to go and see it.`;
+    reactNow(item);
+  } else {
+    $("giftNote").textContent = `Placed near ${PLACES[place].name.toLowerCase()}. Odo will find it ${thinking ? "the next morning" : `when you wake him for Day ${S.dayNum + 1}`}.`;
+  }
   renderItems();
 });
+const BEING_RE = /\b(prophet|man|men|woman|women|stranger|child|girl|boy|person|people|figure|priest|wizard|witch|ghost|cat|dog|bird|merchant|travell?er|visitor|monk|nun|preacher|king|queen|angel|demon|someone|friend|oracle|seer|lady|gentleman|guy|god|goddess|robot|creature|fox|owl|crow|raven|horse|sage|hermit|mother|father|brother|sister|twin|double|doppelg\w*|clown|knight|soldier|beggar|sailor|doctor|teacher|baby|kid|stranger|deer|rabbit|wolf|bear|mouse|rat|frog|snake|dragon|fairy|elf|giant|alien|human|version of (him|odo))\b/i;
+$("giftIn").addEventListener("input", () => { $("giftKind").value = BEING_RE.test($("giftIn").value) ? "being" : "thing"; });
+let reactCtl = null;
+async function reactNow(item) {
+  const now = clock, here = current ? PLACES[current.place].name : "his cottage";
+  const done = plan.moments.slice(0, idx).map(m => `${fmt(m.t)} ${m.place}${m.item ? " (" + m.verb + " " + m.item + ")" : ""}: ${m.thought}`).join("\n");
+  const insertOffline = () => {
+    const rest = [encounterFor(item, now + 15), ...plan.moments.slice(idx)];
+    let last = now - 25; for (const m of rest) { m.t = Math.max(m.t, last + 40); last = m.t; }
+    plan.moments = plan.moments.slice(0, idx).concat(rest); save();
+  };
+  if (!sample) { insertOffline(); return; }
+  setStatus(`Odo has noticed something new. Asking Claude how he reacts…`);
+  reactCtl = new AbortController();
+  const prompt = buildPrompt(S.dayNum) + `
+
+INTERRUPTION. It is now ${fmt(now)} on day ${S.dayNum}. Odo is at ${here}. What he has done so far today:
+${done || "(just woke up)"}
+Something new has JUST appeared: ${describeItem(item)}
+Odo notices it now (he sees it, or someone tells him). Replan ONLY the rest of today, starting at least 15 minutes from now. The first new moment must take him straight to it (set "item" to "${item.id}") and he must engage with it hands-on${item.kind === "being" ? ", with a real conversation in \"dialogue\"" : ""}. Finish with bed at home.
+Reply with only JSON: {"moments": [ ...same moment shape as above... ]}`;
+  try {
+    const raw = await sample.json(prompt, { signal: reactCtl.signal, cache: false });
+    if (!playing || !plan) return;
+    let ms = parseMoments(raw && raw.moments).filter(m => m.t >= clock - 30);
+    if (!ms.some(m => m.item === item.id)) ms.unshift(encounterFor(item, clock + 15));
+    ms.forEach(m => { if (m.t < clock + 10) m.t = clock + 10; });
+    fixTimes(ms);
+    if (ms[ms.length - 1].place !== "home" || ms[ms.length - 1].item) ms.push({ t: 1290, place: "home", action: "goes to bed", thought: "Bed. Too much to think about.", question: null, odd: false });
+    plan.moments = plan.moments.slice(0, idx).concat(ms); save();
+    setStatus(`Odo changed his plans because of ${item.kind === "being" ? "the newcomer" : "what you left"}.`);
+  } catch (e) {
+    if (e && e.code === "cancelled") return;
+    if (playing && plan) insertOffline();
+    setStatus("Couldn't reach Claude for his reaction, so Odo will go and look on his own.", true);
+  }
+}
 let resetArmed = false;
 $("resetBtn").addEventListener("click", () => {
   if (!resetArmed) { resetArmed = true; $("resetBtn").textContent = "Click again to erase Odo's memories"; setTimeout(() => { resetArmed = false; $("resetBtn").textContent = "Start over"; }, 4000); return; }
-  if (ctl) ctl.abort();
+  if (ctl) ctl.abort(); if (reactCtl) reactCtl.abort(); talk = null;
   S = fresh(); save(); playing = false; thinking = false; clock = 330; plan = null; odo.visible = false; current = null;
   $("feed").replaceChildren(); const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing yet. Wake Odo to watch his day unfold."; $("feed").append(p);
   $("resetBtn").textContent = "Start over"; resetArmed = false; $("clockTxt").textContent = fmt(clock);
