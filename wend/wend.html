@@ -49,6 +49,17 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .subtitle .q { margin: 4px 0 0; color: var(--seam); font-style: italic; }
 .feed .m .say { font-size: 13px; margin-top: 2px; }
 .feed .m .say b, .subtitle .thought b { color: var(--lamp); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.stats div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 6px 4px; text-align: center; }
+.stats b { display: block; font-family: var(--f-mono); font-size: 18px; font-weight: 500; color: var(--seam); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 10.5px; color: var(--ink-dim); line-height: 1.2; display: block; }
+.xp { border-left: 2px solid var(--seam); padding-left: 10px; font-size: 13px; }
+.xp + .xp { margin-top: 10px; }
+.xp .k { font-family: var(--f-mono); font-size: 11px; color: var(--ink-dim); }
+.xp .v { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.xp .v.supported { color: var(--seam); } .xp .v.refuted { color: var(--warn); } .xp .v.unclear { color: var(--lamp); }
+.ans { font-size: 13px; } .ans + .ans { margin-top: 8px; } .ans i { color: var(--seam); display: block; }
+.subtitle .x, .feed .m .xx { margin: 4px 0 0; color: var(--seam); font-size: 13px; font-family: var(--f-mono); }
 .subtitle .r, .feed .m .rr { margin: 4px 0 0; color: var(--lamp); font-size: 13px; }
 @media (max-width: 560px) { .subtitle { position: static; border-radius: 0; border-width: 1px 0 0; max-height: none; } .subtitle .thought { font-size: 14px; } }
 
@@ -135,6 +146,7 @@ footer { color: var(--ink-dim); font-size: 12px; }
           <div class="where" id="subWhere">05:30 · Odo's cottage — asleep</div>
           <p class="thought" id="subThought">Odo Fenn is asleep. He mends the clock tower, buys bread at the market, and has never once wondered whether the fog on the hill road could be walked through.</p>
           <p class="r" id="subR" hidden></p>
+          <p class="x" id="subX" hidden></p>
           <p class="q" id="subQ" hidden></p>
         </div>
       </div>
@@ -177,6 +189,13 @@ footer { color: var(--ink-dim); font-size: 12px; }
         <div class="meterrow"><span id="meterLabel">Content</span><b id="meterNum">0 / 100</b></div>
       </div>
 
+      <div class="stats" aria-label="Experiment measures">
+        <div><b id="stQ">0</b><span>questions asked</span></div>
+        <div><b id="stA">0</b><span>answered himself</span></div>
+        <div><b id="stE">0</b><span>experiments run</span></div>
+        <div><b id="stB">0</b><span>breakthroughs</span></div>
+      </div>
+
       <div>
         <div class="tabs" role="tablist">
           <button role="tab" aria-selected="true" data-tab="today" id="tab-today">Today</button>
@@ -194,6 +213,10 @@ footer { color: var(--ink-dim); font-size: 12px; }
       <div data-panel="mind" hidden>
         <h2>Open questions</h2>
         <ul class="list qs" id="qList"><li>None yet. Odo has never had a reason to ask.</li></ul>
+        <h2 style="margin-top:16px">Experiments he has run</h2>
+        <div id="xList"><p class="empty">None yet. When a question can be tested, Odo will design a test and run it.</p></div>
+        <h2 style="margin-top:16px">Questions he has answered</h2>
+        <div id="aList"><p class="empty">None yet.</p></div>
         <h2 style="margin-top:16px">What Odo believes</h2>
         <ul class="list" id="bList">
           <li>Wend is the whole world, and the fog keeps travellers away.</li>
@@ -356,7 +379,7 @@ const VERBS = ["inspect", "touch", "open", "use", "take", "put_down", "talk_to",
 const fresh = () => ({
   dayNum: 0, awareness: 0, mood: "asleep",
   beliefs: ["Wend is the whole world, and the fog keeps travellers away.", "A clock that keeps good time is a clock that is understood."],
-  questions: [], breakthroughs: [], diary: [], today: null, items: [], routes: [], nextId: 1,
+  questions: [], breakthroughs: [], diary: [], today: null, items: [], routes: [], nextId: 1, experiments: [], answered: [], asked: 0,
 });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
@@ -399,7 +422,7 @@ function buildPrompt(day) {
 
 THE HIDDEN TRUTH (Odo does not know this yet): Wend is a simulated world. It runs on loops and has seams. Nobody native to Wend will tell Odo. He reasons from what he experiences, remembers and infers. The exception is anything the player places in the world: the player is the one running the simulation, and whatever they place does exactly what they describe.
 
-ODO: 34, the town's clock-mender. Patient, practical, curious, a little lonely, sometimes impulsive when something catches him. He thinks in mechanisms, gears and tolerances. He likes pears, quiet mornings and a problem he can take apart. He/him.
+ODO: 34, the town's clock-mender. He/him. Above all he is CURIOUS. He has the temperament of a natural scientist who has never heard the word: he notices, wonders, asks why and how, guesses at causes, and then checks. He cannot leave a pattern alone. He questions things everyone else in Wend accepts without a thought: why the town has no road out, why nobody remembers childhood, why things repeat. He thinks in mechanisms, gears and tolerances, and believes everything has a mechanism if you look closely enough. He is patient, practical, a little lonely, and willing to look foolish to find something out.
 
 WEND, AS ODO KNOWS IT. Places (use these keys):
 - home: his small cottage on the west side
@@ -417,6 +440,10 @@ Open questions:
 ${qs}
 Breakthroughs so far:
 ${bts}
+Experiments he has run (hypothesis → result):
+${S.experiments.slice(-8).map(x => `- Day ${x.day}: "${x.hypothesis}" → tested by ${x.method} → ${x.result} [${x.verdict}]`).join("\n") || "(none yet)"}
+Questions he has already answered for himself:
+${S.answered.slice(-6).map(a => `- ${a.question} → ${a.answer}`).join("\n") || "(none yet)"}
 Recent diary entries:
 ${diary}
 His routes on recent days (DO NOT repeat these):
@@ -433,16 +460,19 @@ RULES
 - OBJECTS: to go to an object, set "item" to its id; he walks right up to it. Then "interaction" says what he physically does: verb is one of ${VERBS.join(", ")}. "result" is what physically happens, one sentence, true to what the object is (a door can be opened, a letter read, a stranger spoken to, a seed planted). "item_now" is a short new description of the object's state if it changed (for example "the door, now standing ajar"), else null. Each NEW object must get at least one moment where he does something hands-on with it, not just looks. He can come back to an object later the same day, take it with him (verb take; it goes wherever he goes and ends up in his cottage at night), or put it down somewhere (verb put_down at a later moment, with the item set and place set to where he puts it). Objects should change his day and his thinking, and he should return to ones that intrigue him on later days.
 - THE PLAYER'S DESCRIPTION IS THE PLAYER'S INTENT and it overrides every other rule here. If a being is described as telling Odo something (for example "a prophet who tells him everything is a simulation"), it says so plainly and directly in the dialogue, not in riddles, unless the description asks for riddles. It can explain, answer his questions and point to evidence he has seen (the starling, the leaf, the fog, the blank pages).
 - LIVING BEINGS the player placed are alive, with their own personality, voice, wants and knowledge, true to how they were described. When Odo meets one he must actually engage: use verb talk_to and write "dialogue", 6 to 10 alternating lines between Odo and the being ({"who": "odo" or "them", "line": "..."}). Odo answers as himself: he can disbelieve, argue, be frightened, ask for proof or test the claim against what he has noticed. Being told something huge must visibly change the rest of his day, his thoughts, his questions, his beliefs and his diary entry. Hearing it directly can raise his suspicion by up to 40 points in one day, depending on how convincing he finds it. "name" is what Odo calls it or what it calls itself. A being may go somewhere afterwards ("moves_to": a place key) or come along with Odo (verb take). Odo should seek a being out again on later days if it matters to him.
-- Ordinary life still matters: work, food, neighbours, small pleasures.
+- THIS IS A STUDY OF CURIOSITY. Odo's questioning is the heart of every day. Even ordinary moments (work, food, neighbours) are seen through a curious mind: he notices details, asks why, compares today with what he remembers.
+- QUESTIONS: give Odo 4 to 8 genuine questions across the day. They must be new, specific and grounded in something he saw, heard, remembered or was told. Good questions climb: from "what happened?" to "why?" to "what would happen if...?" to "how could I check?". Never repeat an earlier open question word for word. Follow up on old ones, sharpen them, or split them.
+- EXPERIMENTS: when one of his questions can be tested, Odo designs and runs a small experiment in the world at that moment ("experiment": hypothesis, method, what actually happened, and verdict supported / refuted / unclear). Use the world's real facts for results: the seams listed above behave exactly as described, and ordinary things behave normally. At least one experiment on most days, more when he is suspicious. Later experiments should build on earlier results.
+- ANSWERS: when he works out an answer to one of his earlier open questions (from an experiment, a conversation or reasoning), put it in "answered" with the exact question text. Answers can be wrong; he is reasoning, not being told.
 - "thought" is first-person inner monologue, 1 to 3 sentences, concrete and specific to what he is doing and seeing.
-- "question" is a question Odo genuinely asks himself, or null. Build on earlier open questions instead of repeating them. At most 3 non-null questions per day.
-- Suspicion changes only with evidence: by at most 12 points per day, and it can go down when he finds a comforting explanation. Odo must not conclude his world is artificial without strong evidence built up over many days. Even then he uses his own words and metaphors (a clockwork, a stage, a painted backdrop, a dream), never computer words unless he has invented the idea himself.
+- Suspicion changes only with evidence: by at most 15 points per day (more only when a being tells him directly), and it can go down when he finds a comforting explanation. Odo must not conclude his world is artificial without strong evidence built up over many days. Even then he uses his own words and metaphors (a clockwork, a stage, a painted backdrop, a dream), never computer words unless he has invented the idea himself.
 - "breakthrough" is for when Odo connects things into something genuinely new: an invention, an experiment he designs and runs, a theory, a craft technique, a way of seeing. It must follow from his memories and today. Most days it is null.
 - "new_beliefs": 0 to 2 short statements Odo now holds. "retired_beliefs": exact text of earlier beliefs he no longer holds (usually empty).
 - "journal": tonight's diary entry, 3 to 5 sentences in his voice.
 
 Reply with only JSON in this shape:
-{"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "item": null, "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": null, "noticed_oddity": false, "interaction": null}], "breakthrough": null, "new_beliefs": [], "retired_beliefs": [], "awareness": 0, "journal": "string"}
+{"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "item": null, "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": "string or null", "noticed_oddity": false, "interaction": null, "experiment": null}], "answered": [], "breakthrough": null, "new_beliefs": [], "retired_beliefs": [], "awareness": 0, "journal": "string"}
+"experiment", when present, is {"hypothesis": "string", "method": "what he does to test it", "result": "what actually happens", "verdict": "supported" or "refuted" or "unclear"}. "answered" items are {"question": "exact earlier question", "answer": "his answer"}.
 "interaction", when "item" is set, is {"verb": "open", "result": "string", "item_now": "string or null", "name": "string or null", "dialogue": [{"who": "odo", "line": "string"}] or null, "moves_to": "place key or null"}. "breakthrough", when present, is {"title": "string", "idea": "string"}.`;
 }
 
@@ -467,6 +497,12 @@ function ensureEncounters(moments, freshIds) {
     moments.push(encounterFor(it, t));
   }
 }
+function parseExperiment(x) {
+  if (!x || typeof x !== "object" || !str(x.hypothesis)) return null;
+  const v = ["supported", "refuted", "unclear"].includes(x.verdict) ? x.verdict : "unclear";
+  return { hypothesis: str(x.hypothesis, 240), method: str(x.method, 300), result: str(x.result, 300), verdict: v };
+}
+const parseAnswers = a => (Array.isArray(a) ? a : []).map(x => ({ question: str(x?.question, 300), answer: str(x?.answer, 400) })).filter(x => x.question && x.answer).slice(0, 4);
 function parseMoments(list) {
   return (Array.isArray(list) ? list : []).map(m => {
     const it = typeof m?.item === "string" ? itemById(m.item) : null;
@@ -478,6 +514,7 @@ function parseMoments(list) {
       result: it ? str(ix?.result, 300) : "", itemNow: it ? str(ix?.item_now, 140) : "", name: it ? str(ix?.name, 60) : "",
       dialogue, movesTo: it && PLACE_KEYS.includes(ix?.moves_to) ? ix.moves_to : null,
       action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null, odd: !!m?.noticed_oddity,
+      experiment: parseExperiment(m?.experiment),
     };
   }).filter(m => !isNaN(m.t));
 }
@@ -503,12 +540,12 @@ function normalise(raw, freshIds) {
   const bt = d.breakthrough && typeof d.breakthrough === "object" && str(d.breakthrough.title) ? { title: str(d.breakthrough.title, 90), idea: str(d.breakthrough.idea, 700) } : null;
   let aw = Math.round(Number(d.awareness)); if (isNaN(aw)) aw = S.awareness;
   const told = moments.some(m => m.item && itemById(m.item)?.kind === "being" && m.dialogue && m.dialogue.length);
-  aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (told ? 40 : 12), aw))));
+  aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (told ? 40 : 15), aw))));
   return {
     waking: str(d.waking_thought), mood: str(d.mood, 30) || "steady", moments, breakthrough: bt,
     newBeliefs: (Array.isArray(d.new_beliefs) ? d.new_beliefs : []).map(b => str(b, 200)).filter(Boolean).slice(0, 2),
     retired: (Array.isArray(d.retired_beliefs) ? d.retired_beliefs : []).map(b => str(b, 200)),
-    awareness: aw, journal: str(d.journal, 1500) || "A long day. More tomorrow.",
+    awareness: aw, journal: str(d.journal, 1500) || "A long day. More tomorrow.", answered: parseAnswers(d.answered),
   };
 }
 
@@ -529,7 +566,23 @@ function offlineDay(day, freshIds) {
   const pool = ["tower", "market", "library", "well", "river", "hill", "tower"].sort(() => r() - .5);
   const stops = pool.slice(0, 3 + Math.floor(r() * 3));
   const moments = [{ t: 360 + Math.floor(r() * 4) * 15, place: "home", action: "wakes up", thought: pickOf(T_.home), question: null, odd: false }];
-  stops.forEach(p => moments.push({ t: 0, place: p, action: "spends time at " + PLACES[p].name.toLowerCase(), thought: pickOf(T_[p]), question: r() > .75 ? "Why does nothing here ever surprise me twice?" : null, odd: p === "river" || p === "hill" }));
+  const Q_ = {
+    home: ["Why do I never dream of anywhere but Wend?", "When did I first learn to mend clocks? I can't find the memory."],
+    tower: ["If the gear is missing a tooth, what is really driving the hands?", "Would the clock stop if I stopped winding it?"],
+    market: ["Has Mrs. Halloway ever said anything else to me?", "Where do the pears come from, if no cart ever comes in?"],
+    library: ["Who wrote these books, and why did they all stop at page 200?", "Is there a book about Wend itself?"],
+    well: ["Can an echo arrive before the sound that makes it?", "How deep is the well, really?"],
+    river: ["Where does the river begin, and where does it go?", "If I threw something across, would it land?"],
+    hill: ["What would happen if I walked into the fog backwards?", "Does the fog turn the birds around too?"],
+  };
+  const X_ = {
+    market: { hypothesis: "the starling crosses at 07:14 every day", method: "stood in the square with a pocket watch from 07:00", result: "it crossed at 07:14 exactly, on the same line", verdict: "supported" },
+    hill: { hypothesis: "the fog only turns me around if I can see where I'm going", method: "walked into the fog with my eyes shut, counting steps", result: "after 40 steps I was facing the town again", verdict: "refuted" },
+    well: { hypothesis: "the echo is early because of the shape of the well", method: "dropped pebbles of three sizes and timed each echo", result: "every echo came early by the same amount", verdict: "unclear" },
+    river: { hypothesis: "the red leaf comes from upstream", method: "waited upstream at the edge of the mist", result: "the leaf appeared from nowhere, already on the water", verdict: "refuted" },
+  };
+  stops.forEach(p => moments.push({ t: 0, place: p, action: "spends time at " + PLACES[p].name.toLowerCase(), thought: pickOf(T_[p]), question: r() > .3 ? pickOf(Q_[p]) : null, odd: p === "river" || p === "hill",
+    experiment: X_[p] && r() > .4 && !S.experiments.some(x => x.hypothesis === X_[p].hypothesis) ? X_[p] : null }));
   for (const it of S.items) {
     if (!freshIds.includes(it.id) && r() < .5) continue;
     if (it.kind === "being") { moments.push(encounterFor(it, 0)); continue; }
@@ -628,14 +681,18 @@ function arrive(m) {
   setSubtitle(m);
   if (m.dialogue && m.dialogue.length) talk = { m, i: -1, next: 0 };
   addFeed(m);
-  if (m.question) { S.questions.push({ day: S.dayNum, q: m.question }); S.questions = S.questions.slice(-30); renderMind(); }
+  if (m.question && !S.questions.some(q => q.q === m.question)) { S.questions.push({ day: S.dayNum, q: m.question }); S.questions = S.questions.slice(-30); S.asked = (S.asked || 0) + 1; }
+  if (m.experiment) { S.experiments.push({ day: S.dayNum, ...m.experiment }); S.experiments = S.experiments.slice(-40); fx = { x: odo.x, y: odo.y, start: performance.now(), verb: "experiment" }; }
+  if (m.question || m.experiment) { save(); renderMind(); }
 }
 function setSubtitle(m) {
   $("subWhere").textContent = `${fmt(clock)} · ${PLACES[m.place].name} — ${m.action}`;
   $("subThought").textContent = m.thought || "…";
   $("subQ").hidden = !m.question; $("subQ").textContent = m.question || "";
   $("subR").hidden = !m.item; $("subR").textContent = m.item ? interactionLine(m) : "";
+  $("subX").hidden = !m.experiment; $("subX").textContent = m.experiment ? experimentLine(m.experiment) : "";
 }
+const experimentLine = x => `Experiment: if ${x.hypothesis.replace(/^if\s+/i, "")} → ${x.method} → ${x.result} [${x.verdict}]`;
 const speaker = it => it ? (it.name || it.text.split(/\s+(?:who|that|which|with|in|on|at|from|wearing|holding|carrying|named|called)\s+|[,.;:(]/i)[0].replace(/^(a|an|the)\s+/i, "").slice(0, 32)) : "Them";
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function interactionLine(m) {
@@ -648,6 +705,7 @@ function addFeed(m) {
   const t = document.createElement("div"); t.textContent = m.thought;
   d.append(h, t);
   if (m.item) { const r = document.createElement("div"); r.className = "rr"; r.textContent = interactionLine(m); d.append(r); }
+  if (m.experiment) { const x = document.createElement("div"); x.className = "xx"; x.textContent = experimentLine(m.experiment); d.append(x); }
   for (const l of m.dialogue || []) {
     const sy = document.createElement("div"); sy.className = "say"; const b = document.createElement("b");
     b.textContent = (l.who === "odo" ? "Odo" : cap(speaker(itemById(m.item)))) + ": "; sy.append(b, l.line); d.append(sy);
@@ -673,10 +731,16 @@ function endDay() {
   S.beliefs = [...S.beliefs, ...d.newBeliefs].slice(-12);
   if (d.breakthrough) S.breakthroughs.push({ day: S.dayNum, ...d.breakthrough });
   S.diary.push({ day: S.dayNum, text: d.journal, mood: d.mood });
+  for (const a of d.answered || []) {
+    S.answered.push({ day: S.dayNum, ...a });
+    const key = a.question.toLowerCase().replace(/\W+/g, " ").trim();
+    S.questions = S.questions.filter(q => q.q.toLowerCase().replace(/\W+/g, " ").trim() !== key);
+  }
+  S.answered = S.answered.slice(-30);
   S.today.done = true; save();
   $("subWhere").textContent = `${fmt(clock)} · Odo's cottage — writing in his diary`;
   $("subThought").textContent = d.journal;
-  $("subR").hidden = true; $("subQ").hidden = !d.breakthrough;
+  $("subR").hidden = true; $("subX").hidden = true; $("subQ").hidden = !d.breakthrough;
   $("subQ").textContent = d.breakthrough ? `Breakthrough: ${d.breakthrough.title}` : "";
   renderMind(true); refreshButtons();
   setStatus(d.breakthrough ? `Odo had a breakthrough today: ${d.breakthrough.title}.` : "Odo is asleep. Leave something in the world if you like, then wake him.");
@@ -691,9 +755,28 @@ function renderMind(highlight) {
   $("mood").textContent = S.today && !S.today.done ? S.today.data.mood : S.mood;
   $("dayNum").textContent = S.dayNum;
   const ql = $("qList"); ql.replaceChildren();
-  const qs = S.questions.slice(-8).reverse();
+  const seenQ = new Set(), qs = S.questions.slice().reverse().filter(q => !seenQ.has(q.q) && seenQ.add(q.q)).slice(0, 8);
   if (!qs.length) { const li = document.createElement("li"); li.textContent = "None yet. Odo has never had a reason to ask."; ql.append(li); }
   for (const q of qs) { const li = document.createElement("li"); li.textContent = q.q; ql.append(li); }
+  $("stQ").textContent = S.asked || S.questions.length; $("stA").textContent = S.answered.length;
+  $("stE").textContent = S.experiments.length; $("stB").textContent = S.breakthroughs.length;
+  const xl = $("xList"); xl.replaceChildren();
+  if (!S.experiments.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "None yet. When a question can be tested, Odo will design a test and run it."; xl.append(p); }
+  for (const x of S.experiments.slice(-8).reverse()) {
+    const d = document.createElement("div"); d.className = "xp";
+    const k = document.createElement("div"); k.className = "k"; k.textContent = "Day " + x.day + " · ";
+    const v = document.createElement("span"); v.className = "v " + x.verdict; v.textContent = x.verdict; k.append(v);
+    const h = document.createElement("div"); h.textContent = x.hypothesis;
+    const m = document.createElement("div"); m.className = "k"; m.textContent = `Test: ${x.method}`;
+    const r = document.createElement("div"); r.textContent = `Result: ${x.result}`;
+    d.append(k, h, m, r); xl.append(d);
+  }
+  const al = $("aList"); al.replaceChildren();
+  if (!S.answered.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "None yet."; al.append(p); }
+  for (const a of S.answered.slice(-6).reverse()) {
+    const d = document.createElement("div"); d.className = "ans"; const q = document.createElement("i"); q.textContent = a.question;
+    d.append(q, a.answer); al.append(d);
+  }
   const bl = $("bList"); bl.replaceChildren();
   for (const b of S.beliefs) { const li = document.createElement("li"); li.textContent = b; bl.append(li); }
   const bt = $("btList"); bt.replaceChildren();
@@ -909,7 +992,7 @@ function tick(now) {
       else {
         const who = l.who === "odo" ? "Odo" : cap(speaker(itemById(talk.m.item)));
         const el = $("subThought"); el.replaceChildren(); const b = document.createElement("b"); b.textContent = who + ": "; el.append(b, l.line);
-        $("subQ").hidden = true; $("subR").hidden = true;
+        $("subQ").hidden = true; $("subR").hidden = true; $("subX").hidden = true;
         talk.next = now + Math.max(1400, (1800 + l.line.length * 45) * 2 / Math.max(2, speed));
       }
     }
@@ -1014,7 +1097,7 @@ ${done || "(just woke up)"}
 Something new has JUST appeared: ${describeItem(item)}
 Odo notices it now (he sees it, or someone tells him). Replan ONLY the rest of today, starting at least 15 minutes from now. The first new moment must take him straight to it (set "item" to "${item.id}") and he must engage with it hands-on${item.kind === "being" ? ", with a real conversation in \"dialogue\"" : ""}. Finish with bed at home.
 Because this changes his day, also give how the day ends now, taking this encounter fully into account.
-Reply with only JSON: {"moments": [ ...same moment shape as above... ], "mood": "string", "awareness": 0, "new_beliefs": [], "retired_beliefs": [], "breakthrough": null, "journal": "string"}`;
+Reply with only JSON: {"moments": [ ...same moment shape as above... ], "answered": [], "mood": "string", "awareness": 0, "new_beliefs": [], "retired_beliefs": [], "breakthrough": null, "journal": "string"}`;
   try {
     const raw = await sample.json(prompt, { signal: reactCtl.signal, cache: false });
     if (!playing || !plan) return;
@@ -1027,12 +1110,13 @@ Reply with only JSON: {"moments": [ ...same moment shape as above... ], "mood": 
     const upd = normalise({ ...raw, moments: [] }, []);
     const engaged = ms.some(m => m.item === item.id && m.dialogue && m.dialogue.length);
     let aw = Math.round(Number(raw && raw.awareness));
-    if (!isNaN(aw)) plan.awareness = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (engaged ? 40 : 12), aw))));
+    if (!isNaN(aw)) plan.awareness = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (engaged ? 40 : 15), aw))));
     if (raw && raw.mood) plan.mood = upd.mood;
     if (raw && raw.journal) plan.journal = upd.journal;
     if (upd.newBeliefs.length) plan.newBeliefs = upd.newBeliefs;
     if (upd.retired.length) plan.retired = upd.retired;
     if (upd.breakthrough) plan.breakthrough = upd.breakthrough;
+    if (upd.answered.length) plan.answered = [...(plan.answered || []), ...upd.answered];
     $("mood").textContent = plan.mood;
     save();
     setStatus(`Odo changed his plans because of ${item.kind === "being" ? "the newcomer" : "what you left"}.`);
@@ -1049,7 +1133,7 @@ $("resetBtn").addEventListener("click", () => {
   S = fresh(); save(); playing = false; thinking = false; clock = 330; plan = null; odo.visible = false; current = null;
   $("feed").replaceChildren(); const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing yet. Wake Odo to watch his day unfold."; $("feed").append(p);
   $("resetBtn").textContent = "Start over"; resetArmed = false; $("clockTxt").textContent = fmt(clock);
-  $("subWhere").textContent = "05:30 · Odo's cottage — asleep"; $("subThought").textContent = "Odo Fenn is asleep. He remembers nothing of the days you watched."; $("subQ").hidden = true; $("subR").hidden = true;
+  $("subWhere").textContent = "05:30 · Odo's cottage — asleep"; $("subThought").textContent = "Odo Fenn is asleep. He remembers nothing of the days you watched."; $("subQ").hidden = true; $("subR").hidden = true; $("subX").hidden = true;
   pending = null; renderMind(); renderItems(); refreshButtons(); setStatus("Fresh start. Odo remembers nothing.");
 });
 
