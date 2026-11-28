@@ -460,6 +460,7 @@ ${objects}
 RULES
 - Odo is a person, not a routine. Plan 5 to 9 moments in time order between 06:00 and 21:30, at least 45 minutes apart. Today's route must clearly differ from his recent routes: different order, different places, lingering, skipping or cutting work short, going back to something, following a hunch. Let his mood, the weather, his open questions and the objects drive where he goes. The tower is his job, but how long he spends there varies and some days he barely goes.
 - The first moment and the last moment (going to bed) are at home.
+- The game animates Odo arriving at each moment's place right at its time and doing the activity there, so a moment's "action", "thought" and experiment must all happen at that one place. To go somewhere else, make another moment. Going into or near the fog is "hill"; anything by the water is "river"; working on the clock is "tower".
 - OBJECTS: to go to an object, set "item" to its id; he walks right up to it. Then "interaction" says what he physically does: verb is one of ${VERBS.join(", ")}. "result" is what physically happens, one sentence, true to what the object is (a door can be opened, a letter read, a stranger spoken to, a seed planted). "item_now" is a short new description of the object's state if it changed (for example "the door, now standing ajar"), else null. Each NEW object must get at least one moment where he does something hands-on with it, not just looks. He can come back to an object later the same day, take it with him (verb take; it goes wherever he goes and ends up in his cottage at night), or put it down somewhere (verb put_down at a later moment, with the item set and place set to where he puts it). Objects should change his day and his thinking, and he should return to ones that intrigue him on later days.
 - THE PLAYER'S DESCRIPTION IS THE PLAYER'S INTENT and it overrides every other rule here. If a being is described as telling Odo something (for example "a prophet who tells him everything is a simulation"), it says so plainly and directly in the dialogue, not in riddles, unless the description asks for riddles. It can explain, answer his questions and point to evidence he has seen (the starling, the leaf, the fog, the blank pages).
 - LIVING BEINGS the player placed are alive, with their own personality, voice, wants and knowledge, true to how they were described. When Odo meets one he must actually engage: use verb talk_to and write "dialogue", 6 to 10 alternating lines between Odo and the being ({"who": "odo" or "them", "line": "..."}). Odo answers as himself: he can disbelieve, argue, be frightened, ask for proof or test the claim against what he has noticed. Being told something huge must visibly change the rest of his day, his thoughts, his questions, his beliefs and his diary entry. Hearing it directly can raise his suspicion by up to 40 points in one day, depending on how convincing he finds it. "name" is what Odo calls it or what it calls itself. A being may go somewhere afterwards ("moves_to": a place key) or come along with Odo (verb take). Odo should seek a being out again on later days if it matters to him.
@@ -665,7 +666,7 @@ async function beginDay() {
 
 function startPlayback() {
   const { day, data } = S.today;
-  plan = data; idx = 0; clock = 345; playing = true; paused = false;
+  plan = data; idx = 0; clock = 345; playing = true; paused = false; travel = null; odo.script = null; odo.inside = false; odo.alpha = 1;
   Object.assign(odo, { x: PLACES.home.spot[0], y: PLACES.home.spot[1], path: [], walking: false, visible: false });
   current = null;
   $("dayNum").textContent = day; $("weatherTxt").textContent = worldFor(day).weather;
@@ -678,9 +679,9 @@ function startPlayback() {
 function arrive(m) {
   current = m;
   odo.visible = m !== plan.moments[plan.moments.length - 1];
-  odo.anchor = [Math.round(odo.x), Math.round(odo.y)];
-  odo.nextWander = clock + 15 + Math.random() * 20;
+  if (m.item && m.verb !== "put_down") m.place = nearestPlace(Math.round(odo.x), Math.round(odo.y));
   if (m.item) applyInteraction(m);
+  startScript(m);
   setSubtitle(m);
   if (m.dialogue && m.dialogue.length) talk = { m, i: -1, next: 0 };
   addFeed(m);
@@ -852,8 +853,17 @@ function draw(now) {
   if (clock >= 480 && clock < 1140) { const ph = ((clock - 480) % 120) / 120, f = ph < .5 ? ph * 2 : 2 - ph * 2; const p = lerpPath(walkerPath, f); person(p[0] * T + 12, p[1] * T + 12, "#3f6d8e", "#22303e", now, true); }
   if (clock >= 600 && clock < 1020) { const a = clock / 8 * Math.PI * 2 / 1; person(8 * T + 12 + Math.cos(a) * 22, 7 * T + 14 + Math.sin(a) * 14, "#b8604a", "#e2b48c", now, true); }
   // Odo
-  if (odo.visible) {
+  if (odo.visible && odo.inside && odo.door) {
+    const dx = odo.door[0] * T + 12, dy = odo.door[1] * T - 4, k = Math.floor(now / 400) % 3;
+    ctx.fillStyle = `rgba(242,184,75,${.35 + .25 * Math.sin(now / 300)})`; ctx.fillRect(dx - 7, dy - 14, 14, 18);
+    ctx.font = "11px 'IBM Plex Mono', monospace"; const lab = "Odo is inside" + ".".repeat(k + 1), w = ctx.measureText("Odo is inside...").width + 10;
+    ctx.fillStyle = "rgba(12,15,24,.88)"; ctx.fillRect(dx - w / 2, dy - 36, w, 16);
+    ctx.fillStyle = "#f2b84b"; ctx.fillText(lab, dx - w / 2 + 5, dy - 24);
+  }
+  if (odo.visible && !odo.inside) {
+    ctx.globalAlpha = odo.alpha === undefined ? 1 : odo.alpha;
     person(odo.x * T + 12, odo.y * T + 12, "#d99a3a", "#3b2a1a", now, odo.walking);
+    ctx.globalAlpha = 1;
     if (!odo.walking && current) { ctx.fillStyle = current.odd ? "#6fe3d6" : "#f2b84b"; const bx = odo.x * T + 18, by = odo.y * T - 12; ctx.fillRect(bx, by, 3, 3); ctx.fillRect(bx + 5, by - 3, 3, 3); ctx.fillRect(bx + 10, by - 6, 3, 3); }
   }
   // things the player left in the world (drawn after night falls too, below)
@@ -877,7 +887,56 @@ function draw(now) {
 }
 
 let pending = null; // [x, y] chosen on the map before placing
-let fx = null, talk = null;
+let fx = null, talk = null, travel = null;
+const WALK_RATE = 0.7; // tiles per game-minute
+// Leave early enough to arrive at the moment's time.
+function departTime() {
+  const m = plan.moments[idx];
+  if (!travel || travel.idx !== idx || travel.m !== m) {
+    const from = odo.inside && odo.door ? odo.door : [Math.round(odo.x), Math.round(odo.y)];
+    const len = findPath(from, targetFor(m)).length - 1;
+    travel = { idx, m, minutes: len / WALK_RATE + 3 };
+  }
+  return Math.max(m.t - travel.minutes, idx === 0 ? 0 : (current ? current.t + 3 : 0));
+}
+// What Odo visibly does at each place while he is there.
+const INSIDE = { tower: true, library: true, home: true };
+function tilesNear(cx, cy, r) { const out = []; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if ((i || j) && walkable(cx + i, cy + j)) out.push([cx + i, cy + j]); return out; }
+function startScript(m) {
+  odo.script = null; odo.inside = false;
+  const last = m === plan.moments[plan.moments.length - 1];
+  if (last || m === plan.moments[0] || m.item || (m.dialogue && m.dialogue.length)) return;
+  const spot = PLACES[m.place].spot, still = !!m.experiment && m.place !== "hill";
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  if (INSIDE[m.place]) { odo.script = { steps: [{ wait: 6 }, { inside: true }], i: 0 }; odo.door = spot; return; }
+  if (m.place === "hill") {
+    odo.script = { steps: [{ wait: 5 }, { direct: [6, 1] }, { vanish: true }, { wait: 6 }, { appear: true }, { direct: [6, 3] }, { wait: 25 }], i: 0, loop: true }; return;
+  }
+  if (still) { odo.script = null; return; }
+  const area = m.place === "market" ? [[15, 7], [16, 8], [17, 7], [18, 8], [19, 7], [17, 9], [15, 9]].filter(t => walkable(...t))
+    : m.place === "well" ? tilesNear(8, 7, 1)
+    : m.place === "river" ? [5, 6, 7, 8, 9, 10, 11, 12, 13].map(y => [26, y]).filter(t => walkable(...t))
+    : tilesNear(spot[0], spot[1], 1);
+  const steps = []; for (let k = 0; k < 6; k++) steps.push({ walk: pick(area) }, { wait: 12 + Math.random() * 18 });
+  odo.script = { steps, i: 0, loop: true };
+}
+function stopScript() {
+  odo.script = null; odo.alpha = 1;
+  if (odo.inside) { odo.inside = false; if (odo.door) { odo.x = odo.door[0]; odo.y = odo.door[1]; } }
+  if (odo.walking && !odo.onArrive) odo.walking = false;
+}
+function runScript() {
+  const sc = odo.script; if (!sc || odo.walking) return;
+  const st = sc.steps[sc.i];
+  if (!st) { if (sc.loop) sc.i = 0; else odo.script = null; return; }
+  if (st.wait !== undefined) { if (sc.until === undefined) sc.until = clock + st.wait; if (clock < sc.until) return; delete sc.until; }
+  else if (st.inside) { odo.inside = true; return; }
+  else if (st.walk) walkTo(st.walk, null);
+  else if (st.direct) { odo.path = [[odo.x, odo.y], st.direct]; odo.seg = 0; odo.walking = true; odo.onArrive = null; odo.direct = true; }
+  else if (st.vanish) { odo.alpha = 0; fx = { x: odo.x, y: odo.y, start: performance.now(), verb: "fog" }; }
+  else if (st.appear) { odo.alpha = 1; }
+  sc.i++;
+}
 function vanish(it, m) {
   it.fading = performance.now(); it.carried = false;
   const who = it.name ? cap(it.name) : "The " + speaker(it);
@@ -1029,25 +1088,20 @@ function tick(now) {
   } else if (playing && !paused) {
     clock += dt / 1000 * 4 * speed;
     if (odo.walking) {
-      odo.seg += dt / 1000 * 4 * speed * 0.55;
+      odo.seg += dt / 1000 * 4 * speed * WALK_RATE;
       if (odo.seg >= odo.path.length - 1) {
         const e = odo.path[odo.path.length - 1]; odo.x = e[0]; odo.y = e[1]; odo.walking = false;
         const cb = odo.onArrive; odo.onArrive = null; if (cb) cb();
       } else { const p = lerpPath(odo.path, odo.seg / (odo.path.length - 1)); odo.face = p[0] >= odo.x ? 1 : -1; odo.x = p[0]; odo.y = p[1]; }
-    } else if (idx < plan.moments.length && clock >= plan.moments[idx].t) {
+    } else if (idx < plan.moments.length && clock >= departTime()) {
       const m = plan.moments[idx]; idx++;
-      const to = targetFor(m);
+      stopScript();
       $("subWhere").textContent = `${fmt(clock)} · walking to ${m.item ? "the " + shortName(itemById(m.item)) : PLACES[m.place].name.toLowerCase()}`;
-      walkTo(to, () => arrive(m));
+      walkTo(targetFor(m), () => arrive(m));
     } else if (idx >= plan.moments.length) {
       if (!dayEndAt) dayEndAt = Math.max(clock + 20, 1290);
       if (clock >= dayEndAt) { dayEndAt = 0; endDay(); }
-    } else if (odo.visible && current && current !== plan.moments[0] && clock >= odo.nextWander) {
-      odo.nextWander = clock + 18 + Math.random() * 25;
-      const a = odo.anchor || [Math.round(odo.x), Math.round(odo.y)], opts = [];
-      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const x = a[0] + i, y = a[1] + j; if (walkable(x, y)) opts.push([x, y]); }
-      if (opts.length) walkTo(opts[Math.floor(Math.random() * opts.length)], null);
-    }
+    } else runScript();
     $("clockTxt").textContent = fmt(clock);
   }
   draw(now);
