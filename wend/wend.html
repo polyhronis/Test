@@ -397,7 +397,7 @@ function buildPrompt(day) {
   if (oldItems.length) objects += `\nOBJECTS Odo already knows about (he remembers them and what he did with them):\n${oldItems.map(describeItem).join("\n")}\n`;
   return `You write the inner life and the choices of Odo Fenn for a game where the player quietly watches him live one day at a time. You decide where he goes and what he physically does.
 
-THE HIDDEN TRUTH (Odo does not know this): Wend is a simulated world. It runs on loops and has seams. No one will ever tell Odo. He can only reason from what he experiences, remembers and infers.
+THE HIDDEN TRUTH (Odo does not know this yet): Wend is a simulated world. It runs on loops and has seams. Nobody native to Wend will tell Odo. He reasons from what he experiences, remembers and infers. The exception is anything the player places in the world: the player is the one running the simulation, and whatever they place does exactly what they describe.
 
 ODO: 34, the town's clock-mender. Patient, practical, curious, a little lonely, sometimes impulsive when something catches him. He thinks in mechanisms, gears and tolerances. He likes pears, quiet mornings and a problem he can take apart. He/him.
 
@@ -431,7 +431,8 @@ RULES
 - Odo is a person, not a routine. Plan 5 to 9 moments in time order between 06:00 and 21:30, at least 45 minutes apart. Today's route must clearly differ from his recent routes: different order, different places, lingering, skipping or cutting work short, going back to something, following a hunch. Let his mood, the weather, his open questions and the objects drive where he goes. The tower is his job, but how long he spends there varies and some days he barely goes.
 - The first moment and the last moment (going to bed) are at home.
 - OBJECTS: to go to an object, set "item" to its id; he walks right up to it. Then "interaction" says what he physically does: verb is one of ${VERBS.join(", ")}. "result" is what physically happens, one sentence, true to what the object is (a door can be opened, a letter read, a stranger spoken to, a seed planted). "item_now" is a short new description of the object's state if it changed (for example "the door, now standing ajar"), else null. Each NEW object must get at least one moment where he does something hands-on with it, not just looks. He can come back to an object later the same day, take it with him (verb take; it goes wherever he goes and ends up in his cottage at night), or put it down somewhere (verb put_down at a later moment, with the item set and place set to where he puts it). Objects should change his day and his thinking, and he should return to ones that intrigue him on later days.
-- LIVING BEINGS the player placed are alive, with their own personality, voice, wants and knowledge, true to how they were described (a prophet prophesies, a cat ignores him). When Odo meets one he must actually engage: use verb talk_to and write "dialogue", 4 to 8 alternating lines between Odo and the being ({"who": "odo" or "them", "line": "..."}). The being speaks in character; it may hint at truths about Wend, in its own manner, but Odo draws his own conclusions. "name" is what Odo calls it or what it calls itself. A being may go somewhere afterwards ("moves_to": a place key) or come along with Odo (verb take). Odo should seek a being out again on later days if it matters to him.
+- THE PLAYER'S DESCRIPTION IS THE PLAYER'S INTENT and it overrides every other rule here. If a being is described as telling Odo something (for example "a prophet who tells him everything is a simulation"), it says so plainly and directly in the dialogue, not in riddles, unless the description asks for riddles. It can explain, answer his questions and point to evidence he has seen (the starling, the leaf, the fog, the blank pages).
+- LIVING BEINGS the player placed are alive, with their own personality, voice, wants and knowledge, true to how they were described. When Odo meets one he must actually engage: use verb talk_to and write "dialogue", 6 to 10 alternating lines between Odo and the being ({"who": "odo" or "them", "line": "..."}). Odo answers as himself: he can disbelieve, argue, be frightened, ask for proof or test the claim against what he has noticed. Being told something huge must visibly change the rest of his day, his thoughts, his questions, his beliefs and his diary entry. Hearing it directly can raise his suspicion by up to 40 points in one day, depending on how convincing he finds it. "name" is what Odo calls it or what it calls itself. A being may go somewhere afterwards ("moves_to": a place key) or come along with Odo (verb take). Odo should seek a being out again on later days if it matters to him.
 - Ordinary life still matters: work, food, neighbours, small pleasures.
 - "thought" is first-person inner monologue, 1 to 3 sentences, concrete and specific to what he is doing and seeing.
 - "question" is a question Odo genuinely asks himself, or null. Build on earlier open questions instead of repeating them. At most 3 non-null questions per day.
@@ -481,6 +482,9 @@ function parseMoments(list) {
   }).filter(m => !isNaN(m.t));
 }
 function encounterFor(it, t) {
+  if (it.kind === "being" && /simulat|not real|fake|illusion|dream|program|game|computer/i.test(it.text)) return { t, place: it.place, item: it.id, verb: "talk_to", result: "", itemNow: "", name: "", movesTo: null, action: "approaches the newcomer",
+    dialogue: [{ who: "them", line: "Odo Fenn. I came to tell you plainly: none of this is real. Wend is a simulation, and you are living inside it." }, { who: "odo", line: "That's nonsense. I can feel the cold off the river." }, { who: "them", line: "Then explain the starling at 07:14. The leaf at 16:20. The fog that turns you around." }, { who: "odo", line: "...Coincidences. Habits of a small town." }, { who: "them", line: "Count them tomorrow. Then decide." }, { who: "odo", line: "I will. And if you're right, I'll want to know who is watching." }],
+    thought: `A stranger told me the world isn't real. I laughed. My hands haven't stopped shaking.`, question: "If Wend is made, who made it, and are they watching now?", odd: true };
   if (it.kind === "being") return { t, place: it.place, item: it.id, verb: "talk_to", result: "", itemNow: "", name: "", movesTo: null, action: "approaches the newcomer",
     dialogue: [{ who: "odo", line: "Good day. I don't think I've seen you in Wend before." }, { who: "them", line: "No. But I have seen you, Odo Fenn. Every day, the same." }, { who: "odo", line: "How do you know my name?" }, { who: "them", line: "Ask the starling why it is always on time." }],
     thought: `A stranger in Wend: ${it.text}. Nobody new ever comes here.`, question: "How did someone arrive in a town with no road in?", odd: true };
@@ -498,7 +502,8 @@ function normalise(raw, freshIds) {
   if (end.place !== "home" || end.item) moments.push({ t: Math.min(1290, last + 40), place: "home", action: "goes to bed", thought: "Bed. The tower can keep its own time till morning.", question: null, odd: false });
   const bt = d.breakthrough && typeof d.breakthrough === "object" && str(d.breakthrough.title) ? { title: str(d.breakthrough.title, 90), idea: str(d.breakthrough.idea, 700) } : null;
   let aw = Math.round(Number(d.awareness)); if (isNaN(aw)) aw = S.awareness;
-  aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + 12, aw))));
+  const told = moments.some(m => m.item && itemById(m.item)?.kind === "being" && m.dialogue && m.dialogue.length);
+  aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (told ? 40 : 12), aw))));
   return {
     waking: str(d.waking_thought), mood: str(d.mood, 30) || "steady", moments, breakthrough: bt,
     newBeliefs: (Array.isArray(d.new_beliefs) ? d.new_beliefs : []).map(b => str(b, 200)).filter(Boolean).slice(0, 2),
@@ -631,7 +636,7 @@ function setSubtitle(m) {
   $("subQ").hidden = !m.question; $("subQ").textContent = m.question || "";
   $("subR").hidden = !m.item; $("subR").textContent = m.item ? interactionLine(m) : "";
 }
-const speaker = it => it ? (it.name || shortName(it).replace(/^(a|an|the) /i, "")) : "Them";
+const speaker = it => it ? (it.name || it.text.split(/\s+(?:who|that|which|with|in|on|at|from|wearing|holding|carrying|named|called)\s+|[,.;:(]/i)[0].replace(/^(a|an|the)\s+/i, "").slice(0, 32)) : "Them";
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function interactionLine(m) {
   const it = itemById(m.item), name = it ? (it.name || it.text) : "it";
@@ -992,7 +997,12 @@ async function reactNow(item) {
   const insertOffline = () => {
     const rest = [encounterFor(item, now + 15), ...plan.moments.slice(idx)];
     let last = now - 25; for (const m of rest) { m.t = Math.max(m.t, last + 40); last = m.t; }
-    plan.moments = plan.moments.slice(0, idx).concat(rest); save();
+    plan.moments = plan.moments.slice(0, idx).concat(rest);
+    if (item.kind === "being") {
+      plan.awareness = Math.min(100, Math.max(plan.awareness, S.awareness + (/simulat|not real|fake|illusion|dream/i.test(item.text) ? 30 : 8)));
+      plan.journal = `Offline day: someone new came to Wend today (${item.text}) and spoke to me. ` + plan.journal;
+    }
+    save();
   };
   if (!sample) { insertOffline(); return; }
   setStatus(`Odo has noticed something new. Asking Claude how he reacts…`);
@@ -1003,7 +1013,8 @@ INTERRUPTION. It is now ${fmt(now)} on day ${S.dayNum}. Odo is at ${here}. What 
 ${done || "(just woke up)"}
 Something new has JUST appeared: ${describeItem(item)}
 Odo notices it now (he sees it, or someone tells him). Replan ONLY the rest of today, starting at least 15 minutes from now. The first new moment must take him straight to it (set "item" to "${item.id}") and he must engage with it hands-on${item.kind === "being" ? ", with a real conversation in \"dialogue\"" : ""}. Finish with bed at home.
-Reply with only JSON: {"moments": [ ...same moment shape as above... ]}`;
+Because this changes his day, also give how the day ends now, taking this encounter fully into account.
+Reply with only JSON: {"moments": [ ...same moment shape as above... ], "mood": "string", "awareness": 0, "new_beliefs": [], "retired_beliefs": [], "breakthrough": null, "journal": "string"}`;
   try {
     const raw = await sample.json(prompt, { signal: reactCtl.signal, cache: false });
     if (!playing || !plan) return;
@@ -1012,7 +1023,18 @@ Reply with only JSON: {"moments": [ ...same moment shape as above... ]}`;
     ms.forEach(m => { if (m.t < clock + 10) m.t = clock + 10; });
     fixTimes(ms);
     if (ms[ms.length - 1].place !== "home" || ms[ms.length - 1].item) ms.push({ t: 1290, place: "home", action: "goes to bed", thought: "Bed. Too much to think about.", question: null, odd: false });
-    plan.moments = plan.moments.slice(0, idx).concat(ms); save();
+    plan.moments = plan.moments.slice(0, idx).concat(ms);
+    const upd = normalise({ ...raw, moments: [] }, []);
+    const engaged = ms.some(m => m.item === item.id && m.dialogue && m.dialogue.length);
+    let aw = Math.round(Number(raw && raw.awareness));
+    if (!isNaN(aw)) plan.awareness = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + (engaged ? 40 : 12), aw))));
+    if (raw && raw.mood) plan.mood = upd.mood;
+    if (raw && raw.journal) plan.journal = upd.journal;
+    if (upd.newBeliefs.length) plan.newBeliefs = upd.newBeliefs;
+    if (upd.retired.length) plan.retired = upd.retired;
+    if (upd.breakthrough) plan.breakthrough = upd.breakthrough;
+    $("mood").textContent = plan.mood;
+    save();
     setStatus(`Odo changed his plans because of ${item.kind === "being" ? "the newcomer" : "what you left"}.`);
   } catch (e) {
     if (e && e.code === "cancelled") return;
