@@ -47,6 +47,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .subtitle .where { font-family: var(--f-mono); font-size: 12px; color: var(--lamp); letter-spacing: .03em; }
 .subtitle .thought { margin: 2px 0 0; font-size: 15px; }
 .subtitle .q { margin: 4px 0 0; color: var(--seam); font-style: italic; }
+.subtitle .r, .feed .m .rr { margin: 4px 0 0; color: var(--lamp); font-size: 13px; }
 @media (max-width: 560px) { .subtitle { position: static; border-radius: 0; border-width: 1px 0 0; max-height: none; } .subtitle .thought { font-size: 14px; } }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
@@ -131,6 +132,7 @@ footer { color: var(--ink-dim); font-size: 12px; }
         <div class="subtitle" id="sub">
           <div class="where" id="subWhere">05:30 · Odo's cottage — asleep</div>
           <p class="thought" id="subThought">Odo Fenn is asleep. He mends the clock tower, buys bread at the market, and has never once wondered whether the fog on the hill road could be walked through.</p>
+          <p class="r" id="subR" hidden></p>
           <p class="q" id="subQ" hidden></p>
         </div>
       </div>
@@ -344,15 +346,18 @@ function worldFor(day) {
 // ---------- Mind state & save ----------
 const KEY = "wend-save-v1";
 const PLACE_KEYS_ALL = Object.keys(PLACES);
+const VERBS = ["inspect", "touch", "open", "use", "take", "put_down", "talk_to", "leave_alone"];
 const fresh = () => ({
   dayNum: 0, awareness: 0, mood: "asleep",
   beliefs: ["Wend is the whole world, and the fog keeps travellers away.", "A clock that keeps good time is a clock that is understood."],
-  questions: [], breakthroughs: [], diary: [], today: null, items: [],
+  questions: [], breakthroughs: [], diary: [], today: null, items: [], routes: [], nextId: 1,
 });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
 if (S.gift) { S.items.push({ text: S.gift, x: PLACES.market.spot[0] + 1, y: PLACES.market.spot[1], place: "market", firstDay: null }); delete S.gift; }
+for (const it of S.items) { if (!it.id) it.id = "obj" + S.nextId++; it.history = it.history || []; it.carried = false; }
 const nearestPlace = (x, y) => PLACE_KEYS_ALL.reduce((best, k) => { const s = PLACES[k].spot, d = (s[0] - x) ** 2 + (s[1] - y) ** 2; return d < best.d ? { k, d } : best; }, { k: "home", d: Infinity }).k;
+const itemById = id => S.items.find(i => i.id === id);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
 
 // ---------- Claude ----------
@@ -364,25 +369,30 @@ let sample = null, sampleReady = false;
 setTimeout(() => { if (!sampleReady) { sampleReady = true; refreshButtons(); } }, 11000);
 
 const PLACE_KEYS = Object.keys(PLACES);
+function describeItem(i) {
+  const hist = (i.history || []).map(h => `day ${h.day}: he chose to ${h.verb.replace("_", " ")}${h.result ? ", and " + h.result : ""}`).join("; ");
+  return `- id "${i.id}", lying at ${i.place} (${PLACES[i.place].name}): ${i.text}${i.state ? ` | its state now: ${i.state}` : ""}${hist ? ` | what Odo has done with it: ${hist}` : ""}`;
+}
 function buildPrompt(day) {
   const w = worldFor(day);
   const diary = S.diary.slice(-4).map(d => `Day ${d.day}: ${d.text}`).join("\n") || "(none yet: this is the first day being recorded)";
   const qs = S.questions.slice(-8).map(q => `- ${q.q}`).join("\n") || "(none)";
   const bts = S.breakthroughs.map(b => `- Day ${b.day}, "${b.title}": ${b.idea}`).join("\n") || "(none)";
-  const fresh = S.items.filter(i => !i.firstDay || i.firstDay === day);
-  const old = S.items.filter(i => i.firstDay && i.firstDay < day);
-  let gift = "";
-  if (fresh.length) gift += `\nNEW TODAY: these things appeared in Wend overnight. They are physically real. Odo MUST come across each one today: include at least one moment at its place, where he sees it and reacts in his thought (and maybe a question). They should matter to him and may change his plans:\n${fresh.map(i => `- at ${i.place} (${PLACES[i.place].name}): ${i.text}`).join("\n")}\n`;
-  if (old.length) gift += `\nThings that appeared on earlier days and are still there (Odo already knows of them):\n${old.map(i => `- at ${i.place}, since day ${i.firstDay}: ${i.text}`).join("\n")}\n`;
-  return `You write the inner life of Odo Fenn for a game where the player quietly watches him live one day at a time.
+  const routes = S.routes.slice(-3).map(r => `Day ${r.day}: ${r.stops.join(" → ")}`).join("\n") || "(no earlier days)";
+  const newItems = S.items.filter(i => !i.firstDay || i.firstDay === day);
+  const oldItems = S.items.filter(i => i.firstDay && i.firstDay < day);
+  let objects = "";
+  if (newItems.length) objects += `\nNEW OBJECTS that appeared overnight. They are physically real and Odo cannot miss them:\n${newItems.map(describeItem).join("\n")}\n`;
+  if (oldItems.length) objects += `\nOBJECTS Odo already knows about (he remembers them and what he did with them):\n${oldItems.map(describeItem).join("\n")}\n`;
+  return `You write the inner life and the choices of Odo Fenn for a game where the player quietly watches him live one day at a time. You decide where he goes and what he physically does.
 
 THE HIDDEN TRUTH (Odo does not know this): Wend is a simulated world. It runs on loops and has seams. No one will ever tell Odo. He can only reason from what he experiences, remembers and infers.
 
-ODO: 34, the town's clock-mender. Patient, practical, curious, a little lonely. He thinks in mechanisms, gears and tolerances. He likes pears, quiet mornings and a problem he can take apart. He/him.
+ODO: 34, the town's clock-mender. Patient, practical, curious, a little lonely, sometimes impulsive when something catches him. He thinks in mechanisms, gears and tolerances. He likes pears, quiet mornings and a problem he can take apart. He/him.
 
 WEND, AS ODO KNOWS IT. Places (use these keys):
 - home: his small cottage on the west side
-- tower: the clock tower he maintains, his workplace
+- tower: the clock tower he maintains, his job
 - market: the square with Mrs. Halloway's fruit stall and other stalls
 - library: a quiet stone library with a dozing librarian
 - well: the old well at the crossroads
@@ -398,15 +408,19 @@ Breakthroughs so far:
 ${bts}
 Recent diary entries:
 ${diary}
+His routes on recent days (DO NOT repeat these):
+${routes}
 
 TODAY IS DAY ${day}. Weather: ${w.weather}.
 Ordinary happenings: ${w.ordinary.join(" ")}
 Seams in the world today (true facts; Odo notices one only if he is at the right place at the right time, or if he is paying attention because of earlier suspicions):
 ${w.oddities.map(o => "- " + o).join("\n")}
-${gift}
+${objects}
 RULES
-- Plan Odo's day as 6 to 8 moments in time order between 06:00 and 21:30, at least 60 minutes apart. Each moment is at one of: ${PLACE_KEYS.join(", ")}. The first moment and the last moment (going to bed) are at home. He works at the tower most days but may change his routine when curiosity or worry pulls him elsewhere.
-- Ordinary life matters: work, food, neighbours, small pleasures. Most moments are not about mysteries.
+- Odo is a person, not a routine. Plan 5 to 9 moments in time order between 06:00 and 21:30, at least 45 minutes apart. Today's route must clearly differ from his recent routes: different order, different places, lingering, skipping or cutting work short, going back to something, following a hunch. Let his mood, the weather, his open questions and the objects drive where he goes. The tower is his job, but how long he spends there varies and some days he barely goes.
+- The first moment and the last moment (going to bed) are at home.
+- OBJECTS: to go to an object, set "item" to its id; he walks right up to it. Then "interaction" says what he physically does: verb is one of ${VERBS.join(", ")}. "result" is what physically happens, one sentence, true to what the object is (a door can be opened, a letter read, a stranger spoken to, a seed planted). "item_now" is a short new description of the object's state if it changed (for example "the door, now standing ajar"), else null. Each NEW object must get at least one moment where he does something hands-on with it, not just looks. He can come back to an object later the same day, take it with him (verb take; it goes wherever he goes and ends up in his cottage at night), or put it down somewhere (verb put_down at a later moment, with the item set and place set to where he puts it). Objects should change his day and his thinking, and he should return to ones that intrigue him on later days.
+- Ordinary life still matters: work, food, neighbours, small pleasures.
 - "thought" is first-person inner monologue, 1 to 3 sentences, concrete and specific to what he is doing and seeing.
 - "question" is a question Odo genuinely asks himself, or null. Build on earlier open questions instead of repeating them. At most 3 non-null questions per day.
 - Suspicion changes only with evidence: by at most 12 points per day, and it can go down when he finds a comforting explanation. Odo must not conclude his world is artificial without strong evidence built up over many days. Even then he uses his own words and metaphors (a clockwork, a stage, a painted backdrop, a dream), never computer words unless he has invented the idea himself.
@@ -415,26 +429,50 @@ RULES
 - "journal": tonight's diary entry, 3 to 5 sentences in his voice.
 
 Reply with only JSON in this shape:
-{"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": "string or null", "noticed_oddity": false}], "breakthrough": null, "new_beliefs": ["string"], "retired_beliefs": [], "awareness": 0, "journal": "string"}
-"breakthrough", when present, is {"title": "string", "idea": "string"}.`;
+{"waking_thought": "string", "mood": "one or two words", "moments": [{"time": "HH:MM", "place": "tower", "item": null, "action": "short third-person phrase, like: oils the great gear", "thought": "string", "question": null, "noticed_oddity": false, "interaction": null}], "breakthrough": null, "new_beliefs": [], "retired_beliefs": [], "awareness": 0, "journal": "string"}
+"interaction", when "item" is set, is {"verb": "open", "result": "string", "item_now": "string or null"}. "breakthrough", when present, is {"title": "string", "idea": "string"}.`;
 }
 
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || "")); return m ? (+m[1]) * 60 + (+m[2]) : NaN; };
 const fmt = m => { m = Math.max(0, Math.round(m)); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 const str = (v, n = 600) => (typeof v === "string" ? v : v == null ? "" : String(v)).trim().slice(0, n);
 
-function normalise(raw) {
-  const d = raw && typeof raw === "object" ? raw : {};
-  let moments = Array.isArray(d.moments) ? d.moments : [];
-  moments = moments.map(m => ({
-    t: toMin(m?.time), place: PLACE_KEYS.includes(m?.place) ? m.place : "home",
-    action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null,
-    odd: !!m?.noticed_oddity,
-  })).filter(m => !isNaN(m.t)).sort((a, b) => a.t - b.t).slice(0, 9);
+function fixTimes(moments) {
+  moments.sort((a, b) => a.t - b.t);
   let last = 360 - 60;
-  for (const m of moments) { m.t = Math.min(1290, Math.max(m.t, last + 45, 360)); last = m.t; }
-  if (!moments.length || moments[0].place !== "home") moments.unshift({ t: 360, place: "home", action: "wakes up", thought: str(d.waking_thought) || "Morning again.", question: null, odd: false });
-  if (moments[moments.length - 1].place !== "home") moments.push({ t: Math.min(1290, last + 45), place: "home", action: "goes to bed", thought: "Bed. The tower can keep its own time till morning.", question: null, odd: false });
+  for (const m of moments) { m.t = Math.min(1290, Math.max(m.t, last + 40, 360)); last = m.t; }
+  return last;
+}
+// Make sure every new object gets a hands-on moment, even if the model forgot one.
+function ensureEncounters(moments, freshIds) {
+  for (const id of freshIds) {
+    if (moments.some(m => m.item === id && m.verb !== "leave_alone")) continue;
+    const it = itemById(id); if (!it) continue;
+    let gapAt = 1, gap = -1;
+    for (let i = 1; i < moments.length; i++) { const g = moments[i].t - moments[i - 1].t; if (g > gap) { gap = g; gapAt = i; } }
+    const t = moments.length > 1 ? Math.round((moments[gapAt - 1].t + moments[gapAt].t) / 2) : 720;
+    moments.push({ t, place: it.place, item: id, verb: "touch", result: "It is solid and real under his hand.", itemNow: "", action: "stops to examine something new",
+      thought: `This wasn't here yesterday: ${it.text}. I put my hand on it, the way I'd test a gear for play.`, question: "Who put this here, and why didn't anyone see it arrive?", odd: true });
+  }
+}
+function normalise(raw, freshIds) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  let moments = (Array.isArray(d.moments) ? d.moments : []).map(m => {
+    const it = typeof m?.item === "string" ? itemById(m.item) : null;
+    const ix = it && m?.interaction && typeof m.interaction === "object" ? m.interaction : null;
+    return {
+      t: toMin(m?.time), place: PLACE_KEYS.includes(m?.place) ? m.place : it ? it.place : "home",
+      item: it ? it.id : null, verb: it ? (VERBS.includes(ix?.verb) ? ix.verb : "inspect") : null,
+      result: it ? str(ix?.result, 300) : "", itemNow: it ? str(ix?.item_now, 140) : "",
+      action: str(m?.action, 120), thought: str(m?.thought), question: str(m?.question, 300) || null, odd: !!m?.noticed_oddity,
+    };
+  }).filter(m => !isNaN(m.t)).slice(0, 10);
+  fixTimes(moments);
+  if (!moments.length || moments[0].place !== "home" || moments[0].item) moments.unshift({ t: 360, place: "home", action: "wakes up", thought: str(d.waking_thought) || "Morning again.", question: null, odd: false });
+  ensureEncounters(moments, freshIds);
+  let last = fixTimes(moments);
+  const end = moments[moments.length - 1];
+  if (end.place !== "home" || end.item) moments.push({ t: Math.min(1290, last + 40), place: "home", action: "goes to bed", thought: "Bed. The tower can keep its own time till morning.", question: null, odd: false });
   const bt = d.breakthrough && typeof d.breakthrough === "object" && str(d.breakthrough.title) ? { title: str(d.breakthrough.title, 90), idea: str(d.breakthrough.idea, 700) } : null;
   let aw = Math.round(Number(d.awareness)); if (isNaN(aw)) aw = S.awareness;
   aw = Math.max(0, Math.min(100, Math.max(S.awareness - 15, Math.min(S.awareness + 12, aw))));
@@ -446,8 +484,11 @@ function normalise(raw) {
   };
 }
 
-// Offline fallback so the town still runs without Claude
-function offlineDay(day) {
+// Offline fallback so the town still runs without Claude. Routes are shuffled each day.
+function offlineDay(day, freshIds) {
+  let s = (day * 7919 + S.awareness * 31 + 17) % 2147483647 || 1;
+  const r = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  const pickOf = a => a[Math.floor(r() * a.length)];
   const T_ = {
     home: ["Kettle on. The same crack in the ceiling, shaped like a river.", "Boots by the door, coat on the hook. Everything where I left it."],
     tower: ["The escapement needs oil again. Good: a clock that asks for care is a clock that is honest.", "I counted the ticks for an hour. Not one out of place. Strange to find perfection tiring."],
@@ -457,15 +498,25 @@ function offlineDay(day) {
     river: ["The red leaf came by again. I still don't know where it grows.", "Mist on the far bank. I have never once wanted to cross. Why not?"],
     hill: ["Walked into the fog and came out facing home. I did not turn around.", "The fog doesn't move with the wind. Fog should move with the wind."],
   };
-  const route = ["home", "tower", "market", day % 2 ? "library" : "well", day > 2 ? "river" : "tower", day > 3 ? "hill" : "market", "home"];
-  const times = [360, 450, 690, 810, 975, 1110, 1275];
+  const pool = ["tower", "market", "library", "well", "river", "hill", "tower"].sort(() => r() - .5);
+  const stops = pool.slice(0, 3 + Math.floor(r() * 3));
+  const moments = [{ t: 360 + Math.floor(r() * 4) * 15, place: "home", action: "wakes up", thought: pickOf(T_.home), question: null, odd: false }];
+  stops.forEach(p => moments.push({ t: 0, place: p, action: "spends time at " + PLACES[p].name.toLowerCase(), thought: pickOf(T_[p]), question: r() > .75 ? "Why does nothing here ever surprise me twice?" : null, odd: p === "river" || p === "hill" }));
+  for (const it of S.items) {
+    if (!freshIds.includes(it.id) && r() < .5) continue;
+    const seen = (it.history || []).length > 0, verb = !seen ? "touch" : pickOf(["open", "use", "take", "inspect"]);
+    moments.push({ t: 0, place: it.place, item: it.id, verb, result: verb === "take" ? "He tucks it under his arm." : "Nothing happens that he can explain.", itemNow: "",
+      action: seen ? "goes back to the thing he found" : "finds something new", thought: seen ? `I came back to it: ${it.text}. It's exactly as I left it, which is somehow worse.` : `This wasn't here yesterday: ${it.text}.`, question: seen ? null : "Who put this here?", odd: true });
+  }
+  const span = (1230 - 420) / (moments.length);
+  moments.slice(1).sort(() => r() - .5).forEach((m, i) => { m.t = Math.round(420 + span * i + r() * 20); });
+  moments.push({ t: 1275, place: "home", action: "goes to bed", thought: pickOf(T_.home), question: null, odd: false });
+  fixTimes(moments);
   return {
-    waking: "Another morning in Wend.", mood: day > 3 ? "uneasy" : "content",
-    moments: route.map((p, i) => ({ t: times[i], place: p, action: i === 0 ? "wakes up" : i === 6 ? "goes to bed" : "spends time at " + PLACES[p].name.toLowerCase(),
-      thought: T_[p][(day + i) % 2], question: i === 4 && day > 1 ? "Why does nothing here ever surprise me twice?" : null, odd: p === "river" || p === "hill" })),
+    waking: "Another morning in Wend.", mood: pickOf(day > 3 ? ["uneasy", "restless", "watchful"] : ["content", "curious", "easy"]), moments,
     breakthrough: day === 4 ? { title: "The Pebble Clock", idea: "If the well's echo always arrives early by the same amount, it can be used to measure time. A clock that runs on the world's own mistake." } : null,
     newBeliefs: day === 3 ? ["Some things in Wend repeat more exactly than they should."] : [], retired: [],
-    awareness: Math.min(100, S.awareness + 4), journal: "Offline day: Odo lived a quiet, scripted day. Connect to Claude for him to think for himself.",
+    awareness: Math.min(100, S.awareness + 4), journal: "Offline day: Odo lived a shuffled, scripted day. Connect to Claude for him to think and choose for himself.",
     offline: true,
   };
 }
@@ -494,13 +545,14 @@ async function beginDay() {
   thinking = true; refreshButtons();
   setStatus("Asking Claude what Odo will think today… this can take up to a minute.");
   let data;
-  const included = S.items.filter(i => !i.firstDay);
+  const included = S.items.filter(i => !i.firstDay || i.firstDay === day);
+  const freshIds = included.map(i => i.id);
   if (sample) {
     ctl = new AbortController();
     const prompt = buildPrompt(day);
     try {
       const raw = await sample.json(prompt, { signal: ctl.signal, cache: false });
-      data = normalise(raw);
+      data = normalise(raw, freshIds);
     } catch (e) {
       thinking = false; refreshButtons();
       const code = e && e.code;
@@ -517,15 +569,10 @@ async function beginDay() {
       return;
     }
   } else {
-    data = offlineDay(day);
+    data = offlineDay(day, freshIds);
   }
   thinking = false;
   for (const i of included) i.firstDay = day;
-  if (data.offline) for (const i of included) {
-    const at = data.moments.findIndex(m => m.place === i.place);
-    const m = { t: 0, place: i.place, action: "stops short", thought: `Someone has left something here: ${i.text}. That wasn't here yesterday.`, question: "Who put this here, and why can't I remember it arriving?", odd: true };
-    if (at > 0) data.moments[at] = { ...m, t: data.moments[at].t }; else { m.t = 1180; data.moments.splice(data.moments.length - 1, 0, m); }
-  }
   S.dayNum = day; S.today = { day, data, done: false }; save();
   $("giftNote").hidden = true; renderItems();
   startPlayback();
@@ -539,13 +586,16 @@ function startPlayback() {
   $("dayNum").textContent = day; $("weatherTxt").textContent = worldFor(day).weather;
   $("mood").textContent = data.mood;
   $("feed").replaceChildren();
-  setStatus(data.offline ? "Offline day: scripted thoughts. Odo can't think for himself without Claude." : `Day ${day} is underway. Odo decided this himself; nothing here is scripted.`);
+  setStatus(data.offline ? "Offline mode: Claude isn't connected, so this day is shuffled from scripted lines. Odo can't really think or choose without Claude." : `Day ${day} is underway. Odo decided this himself; nothing here is scripted.`);
   refreshButtons(); showTab("today");
 }
 
 function arrive(m) {
   current = m;
   odo.visible = m !== plan.moments[plan.moments.length - 1];
+  odo.anchor = [Math.round(odo.x), Math.round(odo.y)];
+  odo.nextWander = clock + 15 + Math.random() * 20;
+  if (m.item) applyInteraction(m);
   setSubtitle(m);
   addFeed(m);
   if (m.question) { S.questions.push({ day: S.dayNum, q: m.question }); S.questions = S.questions.slice(-30); renderMind(); }
@@ -554,12 +604,18 @@ function setSubtitle(m) {
   $("subWhere").textContent = `${fmt(clock)} · ${PLACES[m.place].name} — ${m.action}`;
   $("subThought").textContent = m.thought || "…";
   $("subQ").hidden = !m.question; $("subQ").textContent = m.question || "";
+  $("subR").hidden = !m.item; $("subR").textContent = m.item ? interactionLine(m) : "";
+}
+function interactionLine(m) {
+  const it = itemById(m.item), name = it ? it.text : "it";
+  return `He chose to ${m.verb.replace("_", " ")}: ${name}.${m.result ? " " + m.result : ""}`;
 }
 function addFeed(m) {
   const d = document.createElement("div"); d.className = "m" + (m.odd ? " odd" : "");
-  const h = document.createElement("div"); h.className = "h"; h.textContent = `${fmt(clock)} · ${PLACES[m.place].name}${m.odd ? " · noticed something" : ""}`;
+  const h = document.createElement("div"); h.className = "h"; h.textContent = `${fmt(clock)} · ${PLACES[m.place].name} — ${m.action}${m.odd ? " · noticed something" : ""}`;
   const t = document.createElement("div"); t.textContent = m.thought;
   d.append(h, t);
+  if (m.item) { const r = document.createElement("div"); r.className = "rr"; r.textContent = interactionLine(m); d.append(r); }
   if (m.question) { const q = document.createElement("div"); q.className = "qq"; q.textContent = m.question; d.append(q); }
   const feed = $("feed"); feed.append(d); feed.scrollTop = feed.scrollHeight;
 }
@@ -567,6 +623,15 @@ function addFeed(m) {
 function endDay() {
   playing = false; odo.visible = false;
   const d = plan;
+  let k = 0;
+  for (const it of S.items) if (it.carried) {
+    const spots = [[2, 15], [1, 15], [2, 16], [1, 16], [0, 15], [0, 16]];
+    const sp = spots[k++ % spots.length]; it.x = sp[0]; it.y = sp[1]; it.place = "home"; it.carried = false;
+    if (!it.state) it.state = "kept at Odo's cottage";
+  }
+  S.routes.push({ day: S.dayNum, stops: d.moments.map(m => m.item ? `${m.place} (${m.verb.replace("_", " ")} ${m.item})` : m.place) });
+  S.routes = S.routes.slice(-5);
+  renderItems();
   S.awareness = d.awareness; S.mood = d.mood;
   if (d.retired.length) S.beliefs = S.beliefs.filter(b => !d.retired.includes(b));
   S.beliefs = [...S.beliefs, ...d.newBeliefs].slice(-12);
@@ -575,7 +640,7 @@ function endDay() {
   S.today.done = true; save();
   $("subWhere").textContent = `${fmt(clock)} · Odo's cottage — writing in his diary`;
   $("subThought").textContent = d.journal;
-  $("subQ").hidden = !d.breakthrough;
+  $("subR").hidden = true; $("subQ").hidden = !d.breakthrough;
   $("subQ").textContent = d.breakthrough ? `Breakthrough: ${d.breakthrough.title}` : "";
   renderMind(true); refreshButtons();
   setStatus(d.breakthrough ? `Odo had a breakthrough today: ${d.breakthrough.title}.` : "Odo is asleep. Leave something in the world if you like, then wake him.");
@@ -690,15 +755,69 @@ function draw(now) {
 }
 
 let pending = null; // [x, y] chosen on the map before placing
+let fx = null;
+const walkable = (x, y) => x >= 0 && y >= 0 && x < W && y < H && cost(grid[y][x]) < Infinity;
+const shortName = it => !it ? "thing" : (it.text.length > 30 ? it.text.slice(0, 29) + "…" : it.text);
+function standTile(x, y) {
+  for (let r = 1; r <= 5; r++) {
+    let best = null, bd = Infinity;
+    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
+      if (Math.max(Math.abs(i), Math.abs(j)) !== r || !walkable(x + i, y + j)) continue;
+      const d = i * i + j * j; if (d < bd) { bd = d; best = [x + i, y + j]; }
+    }
+    if (best) return best;
+  }
+  return PLACES[nearestPlace(x, y)].spot;
+}
+function targetFor(m) {
+  const it = m.item && itemById(m.item);
+  if (it && !it.carried) return standTile(it.x, it.y);
+  return PLACES[m.place].spot;
+}
+function walkTo(to, cb) {
+  const from = [Math.round(odo.x), Math.round(odo.y)];
+  odo.visible = true;
+  if (from[0] === to[0] && from[1] === to[1]) { if (cb) cb(); return; }
+  odo.path = findPath(from, to); odo.seg = 0; odo.walking = true; odo.onArrive = cb;
+}
+function applyInteraction(m) {
+  const it = itemById(m.item); if (!it) return;
+  if (m.verb === "take") it.carried = true;
+  if (m.verb === "put_down") {
+    it.carried = false;
+    const sx = Math.round(odo.x), sy = Math.round(odo.y);
+    it.x = sx + (walkable(sx + 1, sy) ? 1 : -1); it.y = sy; it.place = m.place;
+  }
+  if (m.itemNow) it.state = m.itemNow;
+  it.history = [...(it.history || []), { day: S.dayNum, verb: m.verb, result: m.result }].slice(-6);
+  it.touchedDay = S.dayNum;
+  fx = { x: it.carried ? odo.x : it.x, y: it.carried ? odo.y : it.y, start: performance.now(), verb: m.verb };
+  save(); renderItems();
+}
 function drawItems(now) {
   const pulse = .5 + .5 * Math.sin(now / 300);
+  if (fx) {
+    const age = (now - fx.start) / 1400;
+    if (age > 1) fx = null; else {
+      const px = fx.x * T + 12, py = fx.y * T + 12;
+      ctx.strokeStyle = `rgba(242,184,75,${1 - age})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, 8 + age * 30, 0, 7); ctx.stroke();
+      ctx.fillStyle = `rgba(242,184,75,${1 - age})`; ctx.font = "bold 14px monospace"; ctx.fillText("!", odo.x * T + 9, odo.y * T - 14 - age * 6);
+    }
+  }
   for (const it of S.items) {
-    const px = it.x * T + 12, py = it.y * T + 12, isNew = !it.firstDay || it.firstDay === S.dayNum && S.today && !S.today.done;
+    if (it.carried) {
+      if (!odo.visible) continue;
+      const px = odo.x * T + 12 + 8 * (odo.face || 1), py = odo.y * T + 10;
+      ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 5); ctx.lineTo(px + 4, py); ctx.lineTo(px, py + 5); ctx.lineTo(px - 4, py); ctx.closePath(); ctx.fill();
+      continue;
+    }
+    const px = it.x * T + 12, py = it.y * T + 12, isNew = !it.firstDay || (S.today && !S.today.done && (it.firstDay === S.dayNum || it.touchedDay === S.dayNum));
     ctx.fillStyle = `rgba(111,227,214,${.18 + .22 * pulse})`; ctx.beginPath(); ctx.arc(px, py, 11 + 3 * pulse, 0, 7); ctx.fill();
     ctx.fillStyle = "#6fe3d6"; ctx.beginPath(); ctx.moveTo(px, py - 8); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 8); ctx.lineTo(px - 6, py); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#e8fffb"; ctx.fillRect(px - 2, py - 3, 3, 3);
     if (isNew) {
-      const label = it.text.length > 26 ? it.text.slice(0, 25) + "…" : it.text;
+      const raw = it.state || it.text, label = raw.length > 30 ? raw.slice(0, 29) + "…" : raw;
       ctx.font = "11px 'IBM Plex Mono', monospace"; const w = ctx.measureText(label).width + 10;
       const lx = Math.min(cv.width - w - 4, Math.max(4, px - w / 2)), ly = py - 30;
       ctx.fillStyle = "rgba(12,15,24,.88)"; ctx.fillRect(lx, ly, w, 16);
@@ -715,8 +834,10 @@ function renderItems() {
   S.items.forEach((it, n) => {
     const li = document.createElement("li");
     const tag = document.createElement("span"); tag.className = "tag";
-    tag.textContent = it.firstDay ? `found day ${it.firstDay}` : `waiting · Day ${S.dayNum + (playing && S.today && !S.today.done ? 2 : 1)}`;
-    const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = `${it.text} (${PLACES[it.place].name.toLowerCase()})`;
+    tag.textContent = it.carried ? "Odo is carrying it" : it.firstDay ? `found day ${it.firstDay}` : `waiting · Day ${S.dayNum + (playing && S.today && !S.today.done ? 2 : 1)}`;
+    const last = (it.history || []).slice(-1)[0];
+    const txt = document.createElement("span"); txt.className = "txt";
+    txt.textContent = `${it.text} (${PLACES[it.place].name.toLowerCase()})${it.state ? ` · now: ${it.state}` : ""}${last ? ` · last: ${last.verb.replace("_", " ")}${last.result ? ", " + last.result : ""}` : ""}`;
     const rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove";
     rm.addEventListener("click", () => { S.items.splice(n, 1); save(); renderItems(); });
     li.append(tag, txt, rm); ul.append(li);
@@ -731,15 +852,23 @@ function tick(now) {
     clock += dt / 1000 * 4 * speed;
     if (odo.walking) {
       odo.seg += dt / 1000 * 4 * speed * 0.55;
-      if (odo.seg >= odo.path.length - 1) { const e = odo.path[odo.path.length - 1]; odo.x = e[0]; odo.y = e[1]; odo.walking = false; arrive(plan.moments[idx]); idx++; }
-      else { const p = lerpPath(odo.path, odo.seg / (odo.path.length - 1)); odo.x = p[0]; odo.y = p[1]; }
+      if (odo.seg >= odo.path.length - 1) {
+        const e = odo.path[odo.path.length - 1]; odo.x = e[0]; odo.y = e[1]; odo.walking = false;
+        const cb = odo.onArrive; odo.onArrive = null; if (cb) cb();
+      } else { const p = lerpPath(odo.path, odo.seg / (odo.path.length - 1)); odo.face = p[0] >= odo.x ? 1 : -1; odo.x = p[0]; odo.y = p[1]; }
     } else if (idx < plan.moments.length && clock >= plan.moments[idx].t) {
-      const m = plan.moments[idx], to = PLACES[m.place].spot, from = [Math.round(odo.x), Math.round(odo.y)];
-      if (from[0] === to[0] && from[1] === to[1]) { arrive(m); idx++; }
-      else { odo.path = findPath(from, to); odo.seg = 0; odo.walking = true; odo.visible = true; $("subWhere").textContent = `${fmt(clock)} · walking to ${PLACES[m.place].name.toLowerCase()}`; }
+      const m = plan.moments[idx]; idx++;
+      const to = targetFor(m);
+      $("subWhere").textContent = `${fmt(clock)} · walking to ${m.item ? "the " + shortName(itemById(m.item)) : PLACES[m.place].name.toLowerCase()}`;
+      walkTo(to, () => arrive(m));
     } else if (idx >= plan.moments.length) {
       if (!dayEndAt) dayEndAt = Math.max(clock + 20, 1290);
       if (clock >= dayEndAt) { dayEndAt = 0; endDay(); }
+    } else if (odo.visible && current && current !== plan.moments[0] && clock >= odo.nextWander) {
+      odo.nextWander = clock + 18 + Math.random() * 25;
+      const a = odo.anchor || [Math.round(odo.x), Math.round(odo.y)], opts = [];
+      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const x = a[0] + i, y = a[1] + j; if (walkable(x, y)) opts.push([x, y]); }
+      if (opts.length) walkTo(opts[Math.floor(Math.random() * opts.length)], null);
     }
     $("clockTxt").textContent = fmt(clock);
   }
@@ -780,7 +909,7 @@ $("giftForm").addEventListener("submit", e => {
   const v = $("giftIn").value.trim().slice(0, 200);
   if (!v) { $("giftNote").hidden = false; $("giftNote").textContent = "Describe what you want to leave first."; return; }
   const place = whereSel.value, pos = pending || [PLACES[place].spot[0] + 1, PLACES[place].spot[1]];
-  S.items.push({ text: v, x: pos[0], y: pos[1], place, firstDay: null });
+  S.items.push({ id: "obj" + S.nextId++, text: v, x: pos[0], y: pos[1], place, firstDay: null, history: [] });
   S.items = S.items.slice(-12); save(); $("giftIn").value = ""; pending = null;
   const when = thinking || (playing && S.today && !S.today.done) ? "the next morning" : `when you wake him for Day ${S.dayNum + 1}`;
   $("giftNote").hidden = false; $("giftNote").textContent = `Placed near ${PLACES[place].name.toLowerCase()}. Odo will find it ${when}.`;
@@ -793,7 +922,7 @@ $("resetBtn").addEventListener("click", () => {
   S = fresh(); save(); playing = false; thinking = false; clock = 330; plan = null; odo.visible = false; current = null;
   $("feed").replaceChildren(); const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing yet. Wake Odo to watch his day unfold."; $("feed").append(p);
   $("resetBtn").textContent = "Start over"; resetArmed = false; $("clockTxt").textContent = fmt(clock);
-  $("subWhere").textContent = "05:30 · Odo's cottage — asleep"; $("subThought").textContent = "Odo Fenn is asleep. He remembers nothing of the days you watched."; $("subQ").hidden = true;
+  $("subWhere").textContent = "05:30 · Odo's cottage — asleep"; $("subThought").textContent = "Odo Fenn is asleep. He remembers nothing of the days you watched."; $("subQ").hidden = true; $("subR").hidden = true;
   pending = null; renderMind(); renderItems(); refreshButtons(); setStatus("Fresh start. Odo remembers nothing.");
 });
 
