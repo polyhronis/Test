@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{A Known Solution Does Not Make Choosing Another First Bit Easy}
+\author{Paul Apostolakis}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a short, self-contained proof that the following problem is
+NP-complete: given a 3-CNF formula $G$, a distinguished variable $g$, and a
+satisfying assignment $w$ of $G$, decide whether $G$ has a satisfying
+assignment with $g=0$. Hardness holds even when $w$ sets $g=1$. The result is
+a simple instance of a well-known phenomenon (the hardness of ``another
+solution'' problems) and uses only a standard clause-splitting reduction. We
+present it as exposition, not as a new theorem. In particular, it does not
+bear on whether $\mathrm{P}=\mathrm{NP}$; it explains why one natural
+``backward'' search strategy runs into the full difficulty of SAT.
+\end{abstract}
+
+\section{The problem}
+
+\noindent\textbf{\textsf{Constrained-Bit-SAT}.}
+\emph{Input:} a 3-CNF formula $G$, a variable $g$ of $G$, and an assignment
+$w$ that satisfies $G$.
+\emph{Question:} does $G$ have a satisfying assignment $u$ with $u(g)=0$?
+
+\smallskip
+Inputs in which $w$ does not satisfy $G$ are rejected. Checking this takes
+polynomial time, so it does not affect the complexity of the problem.
+
+\begin{theorem}\label{thm:main}
+\textsf{Constrained-Bit-SAT} is NP-complete, even when restricted to inputs
+with $w(g)=1$.
+\end{theorem}
+
+In plain terms: being handed a valid solution does not help decide whether a
+different prescribed value of one bit can be completed to a solution.
+
+\section{Proof}
+
+\subsection{Membership in NP}
+A certificate is an assignment $u$. In polynomial time we check that $w$
+satisfies $G$, that $u$ satisfies $G$, and that $u(g)=0$.
+
+\subsection{The reduction}
+Let
+\[
+  H(x) \;=\; \bigwedge_{i=1}^{m} (a_i \lor b_i \lor c_i)
+\]
+be an arbitrary 3-CNF formula, where each $a_i,b_i,c_i$ is a literal over the
+variables $x=(x_1,\dots,x_n)$. Deciding whether $H$ is satisfiable is
+NP-complete~\cite{cook,karp}.
+
+Introduce fresh variables $g, z_1,\dots,z_m$ and define
+\[
+  G(g,x,z) \;=\; \bigwedge_{i=1}^{m}
+  \Bigl[ (g \lor a_i \lor z_i) \;\land\; (\lnot z_i \lor b_i \lor c_i) \Bigr].
+\]
+$G$ has $n+m+1$ variables and $2m$ clauses of exactly three literals each, so
+it is a 3-CNF formula built in time linear in the size of $H$.
+
+\subsection{A satisfying assignment is available for free}
+Let $w$ set $g=1$, $z_i=0$ for every $i$, and $x_j=0$ for every $j$. Each
+clause $(g\lor a_i\lor z_i)$ is satisfied by $g$, and each clause
+$(\lnot z_i\lor b_i\lor c_i)$ is satisfied by $\lnot z_i$. Hence $w$
+satisfies $G$ whether or not $H$ is satisfiable, and constructing $w$ requires
+no knowledge of $H$'s solutions.
+
+\subsection{\texorpdfstring{Fixing $g=0$ recovers $H$}{Fixing g=0 recovers H}}
+
+\begin{lemma}\label{lem:gadget}
+For any fixed values of the literals $a,b,c$,
+\[
+  \exists z\;\bigl[(a\lor z)\land(\lnot z\lor b\lor c)\bigr]
+  \iff a\lor b\lor c .
+\]
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) If $a$ is true, take $z=0$: the first clause holds by $a$ and
+the second by $\lnot z$. If $a$ is false, then $b\lor c$ is true; take $z=1$:
+the first clause holds by $z$ and the second by $b\lor c$.
+
+($\Rightarrow$) If $a$ is false, the first clause forces $z=1$, and then the
+second clause requires $b\lor c$. So in every case $a\lor b\lor c$ holds.
+\end{proof}
+
+Setting $g=0$ in $G$ leaves the pairs
+$(a_i\lor z_i)\land(\lnot z_i\lor b_i\lor c_i)$. Each $z_i$ occurs only in
+the $i$-th pair, so for fixed $x$ the existential choices of the $z_i$ are
+independent. By Lemma~\ref{lem:gadget},
+\[
+  \exists x,z\; G(0,x,z) \iff \exists x\; \bigwedge_{i=1}^{m}(a_i\lor b_i\lor c_i)
+  \iff \exists x\; H(x).
+\]
+
+Thus the map $H\mapsto(G,g,w)$ is a polynomial-time reduction from 3-SAT to
+\textsf{Constrained-Bit-SAT}, and every instance it produces has $w(g)=1$.
+Together with membership in NP, this proves Theorem~\ref{thm:main}.
+\qed
+
+\section{Empirical check}
+The accompanying script \texttt{check\_reduction.py} builds the reduction for
+3{,}000 random 3-CNF formulas $H$ with 1--4 variables and 1--5 clauses. For
+each one it confirms that $w$ satisfies $G$ and, by exhaustive search, that
+$G$ with $g=0$ is satisfiable exactly when $H$ is. It finds no mismatches.
+This is a sanity check on the construction, not a substitute for the proof.
+
+\section{Discussion}
+
+\paragraph{Relation to known results.}
+Questions of the form ``given one solution, is there another (with some
+property)?'' are classical. Ueda and Nagao~\cite{ueda} and Yato and
+Seta~\cite{yato} formalized \emph{another solution problems} (ASP) and showed
+ASP-completeness for many puzzles. Theorem~\ref{thm:main} is a minimal SAT
+version of the same idea. The gadget is the usual clause-splitting step with an
+extra ``escape'' literal $g$.
+
+\paragraph{What this does and does not show.}
+A backward or incremental approach to SAT has to decide, at each step, whether
+the current partial choice can still be completed to a solution.
+Theorem~\ref{thm:main} shows that this test is NP-complete even for a single
+bit and even with a full solution in hand. A deterministic polynomial-time
+algorithm for it, proved correct on every input, would therefore imply
+$\mathrm{P}=\mathrm{NP}$. No such algorithm is given here, and nothing in this
+note is evidence for or against $\mathrm{P}=\mathrm{NP}$, which remains open.
+
+\begin{thebibliography}{9}
+\bibitem{cook}
+S.~A. Cook.
+\newblock The complexity of theorem-proving procedures.
+\newblock In \emph{Proc.\ 3rd ACM STOC}, pages 151--158, 1971.
+
+\bibitem{karp}
+R.~M. Karp.
+\newblock Reducibility among combinatorial problems.
+\newblock In \emph{Complexity of Computer Computations}, pages 85--103.
+  Plenum, 1972.
+
+\bibitem{ueda}
+N.~Ueda and T.~Nagao.
+\newblock NP-completeness results for NONOGRAM via parsimonious reductions.
+\newblock Technical Report TR96-0008, Tokyo Institute of Technology, 1996.
+
+\bibitem{yato}
+T.~Yato and T.~Seta.
+\newblock Complexity and completeness of finding another solution and its
+  application to puzzles.
+\newblock \emph{IEICE Trans.\ Fundamentals}, E86-A(5):1052--1060, 2003.
+\end{thebibliography}
+
+\end{document}
