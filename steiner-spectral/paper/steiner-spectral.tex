@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\lmax}{\lambda_{\max}}
+
+\title{Exact Spectral Refutation Certificates for\\ Signed Steiner-Triple 3-SAT Formulas}
+\author{Paul Apostolakis\thanks{Draft, December 2026. Computations and drafting were
+assisted by AI tools; all numerical claims are reproducible from the accompanying package.}}
+\date{DRAFT --- not submitted, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study 3-CNF formulas whose clause supports are the lines of the binary projective
+geometry: the variables are the $n=2^t-1$ nonzero vectors of $\F^t$ and the clauses are
+the triples $\{a,b,a\oplus b\}$, with arbitrary literal signs. For these formulas the
+standard spectral refutation argument (Cauchy--Schwarz followed by a crossed flattening of
+the resulting quartic form) has unusually explicit structure: the flattened matrix is block
+diagonal with one $d\times d$ block per nonzero vector, $d=(n-1)/2$, and each block is an
+edge-disjoint sum of signed triangles, one for every Pasch configuration through the block's
+pivot. We give an exact, integer-only certificate format for the resulting UNSAT criterion,
+and verify certificates showing that every assignment of two randomly signed instances
+($n=127$ and $n=255$) violates at least $8$ and $319$ clauses respectively.
+We also report a baseline that changes how these results should be read: a standard CDCL
+solver refutes every such instance in milliseconds, with DRAT proofs of about one kilobyte,
+which we independently verify. The formulas are therefore not hard instances. The interest
+of this note is structural and expository; we make no claim about the complexity of SAT in
+general, and none about P versus NP.
+\end{abstract}
+
+\section{Introduction}
+
+Spectral methods certify unsatisfiability of dense random 3-CNF formulas: if
+$m\gg n^{3/2}$ clauses are chosen at random, eigenvalue bounds on matrices built from the
+formula prove, in polynomial time, that every assignment violates many clauses
+\cite{goerdt-krivelevich,coja-goerdt-lanka,feige-ofek,aow}. The standard route bounds the
+cubic part of the clause-violation polynomial by Cauchy--Schwarz, reducing it to a quartic
+form, and then bounds the quartic form by the largest eigenvalue of a ``crossed''
+flattening \cite{aow,dorsi-trevisan}.
+
+This note applies that route to one highly structured family: the complete Steiner triple
+system given by the lines of $\mathrm{PG}(t-1,2)$, with signed literals. Our contributions
+are modest and, we believe, correctly scoped:
+\begin{enumerate}
+\item an explicit description of the crossed flattening for this family: it is block
+  diagonal by XOR (Proposition~\ref{prop:aow}), and each block decomposes exactly into
+  signed triangles indexed by Pasch configurations (Theorem~\ref{thm:pasch});
+\item an exact certificate format whose checker uses only integer arithmetic
+  (Section~\ref{sec:cert}), with two verified certificates and an independent re-check;
+\item an honest benchmark: the same instances are trivial for CDCL (Section~\ref{sec:exp}).
+\end{enumerate}
+The construction itself is the standard one; we do not claim a new refutation technique.
+
+\section{The formula family}
+
+Fix $t\ge 3$, let $V=\F^t\setminus\{0\}$, identified with $\{1,\dots,n\}$, $n=2^t-1$.
+The support of the formula is the set of $m=n(n-1)/6$ triples $\{a,b,c\}$ with
+$a\oplus b\oplus c=0$. Every pair of variables lies in exactly one clause, and every
+variable lies in $d=(n-1)/2$ clauses. Each clause $C$ carries literal signs
+$\alpha_{Cv}\in\{\pm1\}$.
+
+Write assignments as $x\in\{\pm1\}^V$ ($+1$ = true), so the literal of $v$ in $C$ is true
+iff $\alpha_{Cv}x_v=1$. Define
+\[
+h_v=\sum_{C\ni v}\alpha_{Cv},\qquad H=\sum_v|h_v|,\qquad
+\tau_C=\prod_{v\in C}\alpha_{Cv},\qquad
+J_{ab}=\alpha_{Ca}\alpha_{Cb}\ \ (C\ni a,b),
+\]
+with $J_{aa}=0$. We write $\tau(a,b)$ for $\tau_C$ where $C=\{a,b,a\oplus b\}$.
+
+The experiments use four signings: \emph{random balanced} (each variable gets
+$\lfloor d/2\rfloor$ positive occurrences at random positions, so $h_v=-1$ and $H=n$),
+\emph{lexical balanced} (the same counts at fixed positions), \emph{balanced planted}
+(balanced, with every clause containing a positive literal), and all-positive.
+
+\section{The violation polynomial and the Cauchy--Schwarz step}
+
+Let $U(x)$ be the number of violated clauses and $T(x)=\sum_C\tau_C\prod_{v\in C}x_v$.
+Expanding $\prod_{v\in C}(1-\alpha_{Cv}x_v)/2$ gives the exact identity
+\begin{equation}\label{eq:U}
+8U(x)=m-h\cdot x+\tfrac12 x^{\mathsf T}Jx-T(x).
+\end{equation}
+Clearly $h\cdot x\le H$ and $x^{\mathsf T}Jx\ge -n\,\lmax(-J)$.
+
+For the cubic term, fix a pivot $s\in V$. The pairs $\{a,a\oplus s\}$ partition
+$V\setminus\{s\}$ into $d$ pairs $P_s$. Put $L_s(x)=\sum_{\{a,b\}\in P_s}\tau(a,b)x_ax_b$.
+Each clause is counted once for each of its three points, so $3T=\sum_s x_sL_s$ and, by
+Cauchy--Schwarz,
+\begin{equation}\label{eq:cs}
+T(x)^2\le \frac n9\sum_s L_s(x)^2 .
+\end{equation}
+
+\section{The crossed flattening is block diagonal}
+
+Expanding $\sum_sL_s^2$ produces quartic monomials $x_ax_bx_cx_d$ on four distinct points
+with $a\oplus b\oplus c\oplus d=0$, plus the constant $nd=3m$. Flattening such a monomial
+as $(x_ax_b)(x_cx_d)$ along the pivot's own matching gives, for each $s$, the matrix
+$\tau\tau^{\mathsf T}$ (with zero diagonal), whose top eigenvalue is $d-1$: useless.
+The standard remedy \cite{aow} is to flatten \emph{across} the matching.
+
+Concretely, index rows and columns by ordered pairs $(p,r)$ of distinct points and set
+\[
+M_{(p,r),(q,u)}=\tau(p,q)\,\tau(r,u)\qquad\text{if } p,q,r,u \text{ are distinct and }
+p\oplus q=r\oplus u,
+\]
+and $0$ otherwise. Then $y^{\mathsf T}My$ with $y_{(p,r)}=x_px_r$ reproduces the quartic
+part of $\sum_s L_s^2$ up to a constant factor. Since $p\oplus q=r\oplus u$ is equivalent to
+$p\oplus r=q\oplus u$, $M$ is block diagonal, with one block $M_s$ for each value
+$s=p\oplus r$.
+
+For each $s$ define the symmetric $d\times d$ matrix $K_s$ on $P_s$, with zero diagonal and,
+for distinct pairs $\{a,b\},\{c,e\}\in P_s$,
+\begin{equation}\label{eq:K}
+(K_s)_{\{a,b\},\{c,e\}}=\tfrac12\bigl(\tau(a,c)\tau(b,e)+\tau(a,e)\tau(b,c)\bigr)\in\{-1,0,1\}.
+\end{equation}
+(Here $\tau(a,c)\tau(b,e)$ is the sign product of the \emph{other} matching
+$\{a,c\},\{b,e\}$ of the four points, whose pivot is $a\oplus c=b\oplus e$.)
+
+\begin{proposition}\label{prop:aow}
+Let $\Pi_s$ be the orthonormal basis $\{(e_{(p,r)}+e_{(r,p)})/\sqrt2\}$ of the symmetric
+subspace of block $s$. Then $\Pi_s^{\mathsf T}M_s\Pi_s=2K_s$.
+\end{proposition}
+
+\begin{proof}
+For distinct pairs $\{p,r\},\{q,u\}\in P_s$ (automatically disjoint),
+\[
+(\Pi_s^{\mathsf T}M_s\Pi_s)_{\{p,r\},\{q,u\}}
+=\tfrac12\bigl[M_{(p,r),(q,u)}+M_{(p,r),(u,q)}+M_{(r,p),(q,u)}+M_{(r,p),(u,q)}\bigr].
+\]
+The four terms are $\tau(p,q)\tau(r,u)$, $\tau(p,u)\tau(r,q)$, $\tau(r,q)\tau(p,u)$ and
+$\tau(r,u)\tau(p,q)$, so the sum is $2\bigl(\tau(p,q)\tau(r,u)+\tau(p,u)\tau(r,q)\bigr)
+=4(K_s)_{\{p,r\},\{q,u\}}$. Diagonal entries vanish on both sides because $M$ requires
+four distinct points.
+\end{proof}
+
+In other words, the ``redistribution'' matrix $K_s$ is the standard crossed flattening,
+restricted to the symmetric subspace on which $y_{(p,r)}=x_px_r$ lives. We checked
+Proposition~\ref{prop:aow} numerically for $n=15,31,63$ (maximum entrywise error
+$4\times10^{-16}$), and also that the uncrossed blocks have top eigenvalue exactly $d-1$.
+The resulting identity, proved directly in the accompanying package and checked there
+coefficient by coefficient for $n=7,15,31$, is
+\begin{equation}\label{eq:quartic}
+\sum_sL_s(x)^2=3m+\sum_s \bigl(z^{(s)}\bigr)^{\mathsf T}K_s\,z^{(s)},\qquad
+z^{(s)}_{\{a,b\}}=x_ax_b .
+\end{equation}
+
+\section{Each block is a sum of Pasch triangles}
+
+A \emph{Pasch configuration} is a set of four triples on six points, every point in exactly
+two of them \cite{colbourn-rosa}. In our system, for a pivot $s$ and points $a,b$ with
+$c=a\oplus b$ and $a,b,c\notin\{s\}$ distinct modulo $s$, the four triples
+\[
+\{a,b,c\},\ \{a,b\oplus s,c\oplus s\},\ \{a\oplus s,b,c\oplus s\},\
+\{a\oplus s,b\oplus s,c\}
+\]
+form a Pasch configuration. Their images $[a],[b],[c]$ in $V/\langle s\rangle$ form a line
+of the quotient geometry, which is again a complete Steiner triple system on the $d$ points
+of $P_s$.
+
+\begin{theorem}\label{thm:pasch}
+Let $t_0,t_1,t_2,t_3$ be the sign products $\tau$ of the four triples above, in that order,
+and $\pi=t_0t_1t_2t_3$. On the coordinates $[a],[b],[c]$ of $K_s$,
+\[
+(K_s)_{ab}=\tfrac12(t_0t_3+t_1t_2),\quad (K_s)_{ac}=\tfrac12(t_0t_2+t_1t_3),\quad
+(K_s)_{bc}=\tfrac12(t_0t_1+t_2t_3).
+\]
+If $\pi=-1$ all three entries vanish. If $\pi=+1$ the entries are $\pm1$ with product $+1$,
+so the $3\times3$ piece is diagonally $\pm1$-similar to the triangle adjacency matrix,
+with eigenvalues $2,-1,-1$. Since every pair of quotient points lies on exactly one quotient
+line, $K_s$ is the edge-disjoint sum of these pieces, one per quotient line:
+$d(d-1)/6$ summands, each point in $(d-1)/2$ of them.
+\end{theorem}
+
+\begin{proof}
+The entry formulas are \eqref{eq:K} with the four lifted triples substituted. If $\pi=-1$
+then $t_0t_3=-t_1t_2$ and similarly for the other two entries. If $\pi=1$ the entries are
+$t_0t_3,t_0t_2,t_0t_1$, with product $t_0^2\pi=1$. A signed triangle with positive sign
+product is switching-equivalent to the unsigned one. The partition statement is the
+Steiner property of the quotient.
+\end{proof}
+
+\begin{remark}
+If the $\tau_C$ are independent uniform signs, the summands for a fixed $s$ are
+independent, have mean zero, satisfy $\|X\|\le 2$ and $\sum\mathbb E X^2=\frac{d-1}2 I$, and
+the matrix Bernstein inequality \cite{tropp} gives
+$\Pr[\lmax(K_s)\ge \sigma]\le d\exp\!\bigl(-\sigma^2/(d-1+4\sigma/3)\bigr)$.
+This does \emph{not} apply verbatim to the balanced generator, whose clause products are
+dependent: exactly, $\mathbb E[\pi]=d^{-6}$ and $\mathbb E[(K_s)_{ab}]=-d^{-5}$ in that
+model. Extending the tail bound to balanced signings, e.g.\ via a matrix martingale, is
+left open. None of this affects the exported certificates, which are deterministic.
+\end{remark}
+
+\section{The UNSAT criterion and exact certificates}\label{sec:cert}
+
+Let $u\ge\lmax(-J)$ and $w_s\ge\lmax(K_s)$, $W=\sum_sw_s$. Since $\|z^{(s)}\|^2=d$,
+\eqref{eq:quartic} gives $\sum_sL_s^2\le 3m+dW$, and with \eqref{eq:cs} and $nd=3m$,
+$|T(x)|\le\sqrt{m(n+W)/3}$. Substituting in \eqref{eq:U}:
+\begin{equation}\label{eq:bound}
+U(x)\ \ge\ \frac18\Bigl(m-H-\frac{nu}2-\sqrt{\tfrac{m(n+W)}3}\Bigr)
+\qquad\text{for every } x\in\{\pm1\}^V .
+\end{equation}
+Because $U$ is an integer, $U\ge k$ follows from $S:=D-16(k-1)>0$ and $3S^2>4m(n+W)$,
+where $D=2(m-H)-nu$.
+
+\begin{lemma}\label{lem:gram}
+Let $M$ be a symmetric integer matrix, $r,q$ integers with $q>0$, and $C$ any integer matrix
+of the same size. If $E=q^2(rI-M)-CC^{\mathsf T}$ has maximum absolute row sum $\delta$,
+then $\lmax(M)\le r+\delta/q^2$.
+\end{lemma}
+
+\begin{proof}
+$q^2(rI-M)=E+CC^{\mathsf T}\succeq E\succeq-\delta I$ by Gershgorin.
+\end{proof}
+
+A certificate is therefore a list of integers $(q,r,C)$ for $-J$ and for every $K_s$:
+$O(n^3)$ integers, checkable with $O(n^4)$ integer operations. Floating-point arithmetic is
+used only to \emph{propose} $C$ (a scaled approximate Cholesky factor); a bad proposal can
+only weaken the bound, never make it wrong.
+
+\section{Experiments}\label{sec:exp}
+
+\paragraph{Spectral certificates.}
+Table~\ref{tab:spec} lists the results. Both $n=127$ and $n=255$ certificates for seed 1729
+were exported and checked twice: by the package's checker, and by an independent checker
+written for this note, which shares no code with the producer, rebuilds $J$ and every $K_s$
+from the CNF using \eqref{eq:K}, recomputes all $n+1$ residual matrices, spot-checks
+$7{,}680$ residual entries in exact big-integer arithmetic, and evaluates \eqref{eq:bound}
+in exact rationals. Both agree: $u\approx20.00$, $W/n\approx11.91$, bound $7.81\Rightarrow
+U\ge8$ for $n=127$; $u\approx31.00$, $W/n\approx16.75$, bound $318.94\Rightarrow U\ge319$
+for $n=255$. These values match the random-matrix heuristics $u\approx2\sqrt n$ and
+$w_s\approx2\sqrt{d/2}$. The criterion was inconclusive on all lexical, planted and
+all-positive controls, and on a randomly signed $n=31$ instance that is UNSAT.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrlccc}
+\toprule
+$n$ & $m$ & signing & seed 1729 & seed 42 & seed 2718\\
+\midrule
+127 & 2{,}667 & random balanced & $U\ge 8$ & inconclusive & $U\ge 1$\\
+255 & 10{,}795 & random balanced & $U\ge 319$ & $U\ge 320$ & $U\ge 318$\\
+\bottomrule
+\end{tabular}
+\caption{Spectral criterion on randomly signed balanced instances. Only the seed-1729
+certificates were exported; the others were checked during generation.}
+\label{tab:spec}
+\end{table}
+
+\paragraph{CDCL baseline.}
+We ran CaDiCaL~1.5.3 \cite{cadical} through PySAT \cite{pysat} on every instance generated
+by the package, for $n\in\{31,63,127,255\}$. Every random-balanced instance (three seeds
+each) was refuted in at most $0.04$\,s with $36$--$62$ conflicts. Every lexical-balanced
+and balanced-planted instance was found \emph{satisfiable}, and each model was checked
+against the clauses. In particular the lexical-balanced instances, on which the spectral
+criterion and an earlier capped search were inconclusive, are satisfiable, which explains
+the inconclusive results.
+
+For the two certified instances, CaDiCaL's DRAT \cite{drat-trim} refutations contain $54$ and $69$ added
+lemmas ($858$ and $1{,}250$ bytes). We verified every lemma by reverse unit propagation
+with an independent checker, ending in the empty clause. By comparison, the spectral
+certificates occupy $0.8$\,MB and $6.5$\,MB compressed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrcc}
+\toprule
+$n$ & & spectral certificate & verified RUP refutation\\
+\midrule
+127 & & $802{,}601$ bytes & $858$ bytes ($54$ lemmas)\\
+255 & & $6{,}533{,}276$ bytes & $1{,}250$ bytes ($69$ lemmas)\\
+\bottomrule
+\end{tabular}
+\caption{Certificate sizes for the seed-1729 instances.}
+\end{table}
+
+\section{Discussion}
+
+\paragraph{Why these formulas are easy.}
+Every pair of variables shares a clause, so fixing two literals that falsify their shared
+clause forces the third variable by unit propagation; a handful of decisions therefore
+propagates to most of the formula. The clause density $m/n=(n-1)/6$ is also far above
+$n^{1/2}$, the scale at which spectral refutation of random-like formulas begins to work.
+Heuristically, with $u\approx2\sqrt n$ and $w_s\approx2\sqrt{d/2}$, the right side of
+\eqref{eq:bound} grows like $n^2/48$, so the criterion should succeed for all large $n$ on
+random signings. Neither the success of the spectral method nor the failure of an earlier
+polynomial-expansion method is evidence of hardness.
+
+\paragraph{What the note does and does not show.}
+It gives a clean, fully explicit instance of the standard spectral refutation pipeline,
+including an exact certificate format and a combinatorial description (Pasch triangles) of
+every matrix involved. It does not give a new refutation technique, a competitive solver,
+or any statement about the complexity of SAT. In particular it bears on neither direction of
+the P versus NP question.
+
+\paragraph{Open directions.}
+(i) Tail bounds for $\lmax(K_s)$ under balanced signings.
+(ii) Sparse sub-families (partial Steiner systems with $m\ll n^{3/2}$), where both spectral
+refutation and resolution are expected to fail and the Pasch structure may still say
+something.
+(iii) Explaining the very short resolution refutations observed here, e.g.\ a polynomial
+bound on tree-like resolution for randomly signed complete Steiner formulas.
+
+\paragraph{Reproducibility.}
+The package (instance generator, producer, checker, certificates, audits), the independent
+checker, the solver baseline, and the RUP checker are in the accompanying repository.
+
+\begin{thebibliography}{99}
+\bibitem{aow}
+S.~R. Allen, R.~O'Donnell, and D.~Witmer.
+\newblock How to refute a random CSP.
+\newblock In \emph{Proc.\ 56th IEEE FOCS}, 2015.
+
+\bibitem{cadical}
+A.~Biere, K.~Fazekas, M.~Fleury, and M.~Heisinger.
+\newblock CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT
+  Competition 2020.
+\newblock In \emph{Proc.\ SAT Competition 2020}, 2020.
+
+\bibitem{coja-goerdt-lanka}
+A.~Coja-Oghlan, A.~Goerdt, and A.~Lanka.
+\newblock Strong refutation heuristics for random $k$-SAT.
+\newblock \emph{Combinatorics, Probability and Computing}, 16(1):5--28, 2007.
+
+\bibitem{colbourn-rosa}
+C.~J. Colbourn and A.~Rosa.
+\newblock \emph{Triple Systems}.
+\newblock Oxford University Press, 1999.
+
+\bibitem{dorsi-trevisan}
+T.~d'Orsi and L.~Trevisan.
+\newblock A Ihara--Bass formula for non-Boolean matrices and strong refutations of random
+  CSPs.
+\newblock In \emph{Proc.\ 38th CCC}, LIPIcs, 2023.
+
+\bibitem{feige-ofek}
+U.~Feige and E.~Ofek.
+\newblock Easily refutable subformulas of large random 3CNF formulas.
+\newblock \emph{Theory of Computing}, 3:25--43, 2007.
+
+\bibitem{goerdt-krivelevich}
+A.~Goerdt and M.~Krivelevich.
+\newblock Efficient recognition of random unsatisfiable $k$-SAT instances by spectral
+  methods.
+\newblock In \emph{Proc.\ 18th STACS}, LNCS 2010, pages 294--304, 2001.
+
+\bibitem{pysat}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva.
+\newblock PySAT: A Python toolkit for prototyping with SAT oracles.
+\newblock In \emph{Proc.\ SAT 2018}, LNCS 10929, pages 428--437, 2018.
+
+\bibitem{tropp}
+J.~A. Tropp.
+\newblock User-friendly tail bounds for sums of random matrices.
+\newblock \emph{Foundations of Computational Mathematics}, 12(4):389--434, 2012.
+
+\bibitem{drat-trim}
+N.~Wetzler, M.~J.~H. Heule, and W.~A. Hunt.
+\newblock DRAT-trim: Efficient checking and trimming using expressive clausal proofs.
+\newblock In \emph{Proc.\ SAT 2014}, LNCS 8561, pages 422--429, 2014.
+\end{thebibliography}
+
+\end{document}

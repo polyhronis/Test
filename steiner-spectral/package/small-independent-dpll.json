@@ -1,0 +1,148 @@
+[
+  {
+    "n": 7,
+    "mode": "random_balanced",
+    "status": "SAT",
+    "literal_checks": 82,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 10,
+      "clauses_scanned": 7
+    }
+  },
+  {
+    "n": 7,
+    "mode": "lexical_balanced",
+    "status": "SAT",
+    "literal_checks": 87,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 11,
+      "clauses_scanned": 7
+    }
+  },
+  {
+    "n": 7,
+    "mode": "balanced_planted",
+    "status": "SAT",
+    "literal_checks": 81,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 9,
+      "clauses_scanned": 7
+    }
+  },
+  {
+    "n": 7,
+    "mode": "all_positive",
+    "status": "SAT",
+    "literal_checks": 107,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 15,
+      "clauses_scanned": 7
+    }
+  },
+  {
+    "n": 15,
+    "mode": "random_balanced",
+    "status": "SAT",
+    "literal_checks": 1177,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 58,
+      "clauses_scanned": 35
+    }
+  },
+  {
+    "n": 15,
+    "mode": "lexical_balanced",
+    "status": "SAT",
+    "literal_checks": 18277,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 53,
+      "clauses_scanned": 35
+    }
+  },
+  {
+    "n": 15,
+    "mode": "balanced_planted",
+    "status": "SAT",
+    "literal_checks": 832,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 56,
+      "clauses_scanned": 35
+    }
+  },
+  {
+    "n": 15,
+    "mode": "all_positive",
+    "status": "SAT",
+    "literal_checks": 759,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 67,
+      "clauses_scanned": 35
+    }
+  },
+  {
+    "n": 31,
+    "mode": "random_balanced",
+    "status": "UNSAT",
+    "literal_checks": 353389,
+    "censored": false,
+    "stop_reason": ""
+  },
+  {
+    "n": 31,
+    "mode": "lexical_balanced",
+    "status": "UNKNOWN",
+    "literal_checks": 2000000,
+    "censored": true,
+    "stop_reason": "work_limit"
+  },
+  {
+    "n": 31,
+    "mode": "balanced_planted",
+    "status": "SAT",
+    "literal_checks": 417284,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 270,
+      "clauses_scanned": 155
+    }
+  },
+  {
+    "n": 31,
+    "mode": "all_positive",
+    "status": "SAT",
+    "literal_checks": 5121,
+    "censored": false,
+    "stop_reason": "",
+    "witness_check": {
+      "valid": true,
+      "literal_checks": 283,
+      "clauses_scanned": 155
+    }
+  }
+]

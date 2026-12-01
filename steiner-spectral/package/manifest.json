@@ -1,0 +1,138 @@
+{
+  "title": "Exact spectral certificates for signed binary Steiner SAT formulas",
+  "status": "Specialized sufficient UNSAT criterion; novelty unestablished; no P-versus-NP claim",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4060,
+      "sha256": "fe4a9c65928e230494e8aecf6c003dcb870a9eb009942a9a9dc067d6f8c0c239"
+    },
+    {
+      "path": "RESEARCH_NOTE.md",
+      "bytes": 14044,
+      "sha256": "00bd4004f082ccc19bfb53d71ac05190373c5f68d2285aa9e734ca8300736bcf"
+    },
+    {
+      "path": "TRIANGLE_AUDIT.md",
+      "bytes": 4674,
+      "sha256": "2f3e0ff924568f08e03392d85a212de816cd6b86f8cb09b83786c6e11d003357"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 2920,
+      "sha256": "f6815dda02eef49b8a01b4c35e86db0f6dda445de4452d5189a537867add1d6c"
+    },
+    {
+      "path": "additional-random-results.json",
+      "bytes": 3175,
+      "sha256": "5094fe4b6ac9b5418edcc15f295de4246f3979957ca4755581d3f149c564af57"
+    },
+    {
+      "path": "audit_spectral.py",
+      "bytes": 11886,
+      "sha256": "92af0942c315c150983c1a00760e4067edcf89346cfef8fc727dab02f9d70fd1"
+    },
+    {
+      "path": "certificates/random_balanced-n127-seed1729.cnf",
+      "bytes": 34613,
+      "sha256": "56d2af6649e67cf12f7f1deedf5febc319e66445d992a879b1302773212661fe"
+    },
+    {
+      "path": "certificates/random_balanced-n127-seed1729.npz",
+      "bytes": 802601,
+      "sha256": "14850a5fb404cbcdcfb5956f3c82fbb3e92cf1c0cd261340065bd241bf781621"
+    },
+    {
+      "path": "certificates/random_balanced-n255-seed1729.cnf",
+      "bytes": 153750,
+      "sha256": "6b7ae121907395dca741400e9ea51ab36f69c63265aa05020b525a66a40d1d4f"
+    },
+    {
+      "path": "certificates/random_balanced-n255-seed1729.npz",
+      "bytes": 6533276,
+      "sha256": "d6872c825e541c6dc6b5b5ab250a7984e01bd173be046c01c0dd45de9c866137"
+    },
+    {
+      "path": "check_certificate.py",
+      "bytes": 2216,
+      "sha256": "54dfc5d88f6bdf83bc30918678d8101c223082342a372883e9e6d438cc0aff4a"
+    },
+    {
+      "path": "compact_control/prototype.py",
+      "bytes": 15786,
+      "sha256": "efa17ba43a767bc137fef2dcda7fb078867dd9f420bbf56e94e91b276dc18f93"
+    },
+    {
+      "path": "compact_control/results.json",
+      "bytes": 218039,
+      "sha256": "56600e373e055fc3ad39e4cd44b015900196b14f4edacc847adfde376b2b5d5a"
+    },
+    {
+      "path": "control-results.json",
+      "bytes": 4573,
+      "sha256": "fa3e00808b1283dcc57f13c6751f398d0ac0ba15a3fda4343180c810ffe3250d"
+    },
+    {
+      "path": "positive-results.json",
+      "bytes": 2026,
+      "sha256": "a044b8d1e75c27988aa87da2a7864a18824fee757f6ea585c6f3eef16b2e9b4c"
+    },
+    {
+      "path": "reference/previous_bound.md",
+      "bytes": 10397,
+      "sha256": "892525eb7397003ae627d3915f809eaef6f2348c835134b0c4dc62305cd4c8ce"
+    },
+    {
+      "path": "reference/sat_lab.py",
+      "bytes": 24473,
+      "sha256": "ae4f56b121ec53e7484d1c838e90632bd011a0567b326613528f7b108b184a6d"
+    },
+    {
+      "path": "reference/spectral_probe.py",
+      "bytes": 6101,
+      "sha256": "d5d4722c7118abe0f4c509ed3e7a4e1c1548bc8db0fd942ae065433c1f8c72e5"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 6,
+      "sha256": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc"
+    },
+    {
+      "path": "small-independent-dpll.json",
+      "bytes": 2843,
+      "sha256": "02294717460b38f2b15830d4cf18099a50f146b2f202710b997e5aa3625b97fc"
+    },
+    {
+      "path": "small-results.json",
+      "bytes": 12905,
+      "sha256": "ab2beb0811b00d53752c50af6edf56f90b62a6d55606b40844e41744650dfb2e"
+    },
+    {
+      "path": "spectral-audit.json",
+      "bytes": 3874,
+      "sha256": "d9ad4b943df095f4f27d66aece7436d57c7823190216b6a852461bc88b4d37ef"
+    },
+    {
+      "path": "spectral_common.py",
+      "bytes": 8543,
+      "sha256": "0cc25546af1ee114816aa3ae879a183c012d3485dd004e520be10e4e36f6bbe0"
+    },
+    {
+      "path": "spectral_lab.py",
+      "bytes": 5702,
+      "sha256": "ad37d22d75f30b0c280dad3b405b4ae3dd3cdc2d2b9aaf53a83227a6becfa4a8"
+    },
+    {
+      "path": "triangle-audit-results.json",
+      "bytes": 143078,
+      "sha256": "69601d66d64247dcff2468dbe9d17356a7c0feb17809436243a32fd5f00b367a"
+    },
+    {
+      "path": "triangle_audit.py",
+      "bytes": 8901,
+      "sha256": "b4fba8db6e5687c9c433d694a8c2c8b009a20a36b596924ae028334933186463"
+    }
+  ]
+}

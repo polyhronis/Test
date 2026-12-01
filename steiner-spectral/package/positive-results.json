@@ -1,0 +1,56 @@
+[
+  {
+    "t": 7,
+    "n": 127,
+    "m": 2667,
+    "seed": 1729,
+    "mode": "random_balanced",
+    "cnf_sha256": "56d2af6649e67cf12f7f1deedf5febc319e66445d992a879b1302773212661fe",
+    "linear_H": 127,
+    "known_all_true_witness_verified": false,
+    "certified_unsat": true,
+    "minimum_violated_clauses": 8,
+    "denominator_Q": 68719476736,
+    "u_numerator": 1374435844973,
+    "sum_w_numerator": 103974857634252,
+    "D_numerator": 174541589507309,
+    "strict_rhs": 82621935556741797813946417152,
+    "shifted_D_for_reported_bound": 166845008112877,
+    "strict_lhs_for_reported_bound": 83511770196557975846319651387,
+    "numerical_eigenvalues_used_only_to_propose_witness": {
+      "minus_J": 19.88060867430993,
+      "max_K": 13.281886549981024
+    },
+    "cnf_file": "pnp_spectral_lab/certificates/random_balanced-n127-seed1729.cnf",
+    "certificate_file": "pnp_spectral_lab/certificates/random_balanced-n127-seed1729.npz",
+    "certificate_bytes": 802601,
+    "seconds": 0.24458879099984188
+  },
+  {
+    "t": 8,
+    "n": 255,
+    "m": 10795,
+    "seed": 1729,
+    "mode": "random_balanced",
+    "cnf_sha256": "6b7ae121907395dca741400e9ea51ab36f69c63265aa05020b525a66a40d1d4f",
+    "linear_H": 255,
+    "known_all_true_witness_verified": false,
+    "certified_unsat": true,
+    "minimum_violated_clauses": 319,
+    "denominator_Q": 68719476736,
+    "u_numerator": 2130471771072,
+    "sum_w_numerator": 293511095911181,
+    "D_numerator": 905336267971520,
+    "strict_rhs": 922935036183859605051570913280,
+    "shifted_D_for_reported_bound": 555691570338752,
+    "strict_lhs_for_reported_bound": 926379364036644484668098752512,
+    "numerical_eigenvalues_used_only_to_propose_witness": {
+      "minus_J": 30.074452125532183,
+      "max_K": 17.770865908434914
+    },
+    "cnf_file": "pnp_spectral_lab/certificates/random_balanced-n255-seed1729.cnf",
+    "certificate_file": "pnp_spectral_lab/certificates/random_balanced-n255-seed1729.npz",
+    "certificate_bytes": 6533276,
+    "seconds": 1.954823572999885
+  }
+]

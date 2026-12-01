@@ -1,0 +1,206 @@
+{
+  "solver": "CaDiCaL 1.5.3 via PySAT",
+  "timeout_seconds": 900.0,
+  "runs": [
+    {
+      "n": 31,
+      "m": 155,
+      "mode": "random_balanced",
+      "seed": 1729,
+      "result": "UNSAT",
+      "seconds": 0.0012004609999962668,
+      "conflicts": 55,
+      "decisions": 54
+    },
+    {
+      "n": 31,
+      "m": 155,
+      "mode": "random_balanced",
+      "seed": 42,
+      "result": "UNSAT",
+      "seconds": 0.0009939909999729934,
+      "conflicts": 36,
+      "decisions": 38
+    },
+    {
+      "n": 31,
+      "m": 155,
+      "mode": "random_balanced",
+      "seed": 2718,
+      "result": "UNSAT",
+      "seconds": 0.0008292740000115373,
+      "conflicts": 49,
+      "decisions": 50
+    },
+    {
+      "n": 31,
+      "m": 155,
+      "mode": "lexical_balanced",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.0007464960000334031,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 31,
+      "m": 155,
+      "mode": "balanced_planted",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.0008343590000094991,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 63,
+      "m": 651,
+      "mode": "random_balanced",
+      "seed": 1729,
+      "result": "UNSAT",
+      "seconds": 0.007790349999993396,
+      "conflicts": 50,
+      "decisions": 49
+    },
+    {
+      "n": 63,
+      "m": 651,
+      "mode": "random_balanced",
+      "seed": 42,
+      "result": "UNSAT",
+      "seconds": 0.001406923999979881,
+      "conflicts": 59,
+      "decisions": 60
+    },
+    {
+      "n": 63,
+      "m": 651,
+      "mode": "random_balanced",
+      "seed": 2718,
+      "result": "UNSAT",
+      "seconds": 0.0015172559999996338,
+      "conflicts": 52,
+      "decisions": 54
+    },
+    {
+      "n": 63,
+      "m": 651,
+      "mode": "lexical_balanced",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.0015511789999891334,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 63,
+      "m": 651,
+      "mode": "balanced_planted",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.0016701600000033068,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 127,
+      "m": 2667,
+      "mode": "random_balanced",
+      "seed": 1729,
+      "result": "UNSAT",
+      "seconds": 0.0030520589999696313,
+      "conflicts": 42,
+      "decisions": 44
+    },
+    {
+      "n": 127,
+      "m": 2667,
+      "mode": "random_balanced",
+      "seed": 42,
+      "result": "UNSAT",
+      "seconds": 0.003908048000027975,
+      "conflicts": 57,
+      "decisions": 60
+    },
+    {
+      "n": 127,
+      "m": 2667,
+      "mode": "random_balanced",
+      "seed": 2718,
+      "result": "UNSAT",
+      "seconds": 0.0029569939999873895,
+      "conflicts": 42,
+      "decisions": 45
+    },
+    {
+      "n": 127,
+      "m": 2667,
+      "mode": "lexical_balanced",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.006177334999961204,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 127,
+      "m": 2667,
+      "mode": "balanced_planted",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.005422483000018019,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "mode": "random_balanced",
+      "seed": 1729,
+      "result": "UNSAT",
+      "seconds": 0.01205240000001595,
+      "conflicts": 55,
+      "decisions": 56
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "mode": "random_balanced",
+      "seed": 42,
+      "result": "UNSAT",
+      "seconds": 0.03678942199996982,
+      "conflicts": 62,
+      "decisions": 64
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "mode": "random_balanced",
+      "seed": 2718,
+      "result": "UNSAT",
+      "seconds": 0.010453753999968285,
+      "conflicts": 57,
+      "decisions": 59
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "mode": "lexical_balanced",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.01157507400000668,
+      "conflicts": 0,
+      "decisions": 0
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "mode": "balanced_planted",
+      "seed": 1729,
+      "result": "SAT",
+      "seconds": 0.02161887899995918,
+      "conflicts": 0,
+      "decisions": 0
+    }
+  ]
+}

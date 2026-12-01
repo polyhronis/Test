@@ -1,0 +1,5278 @@
+{
+  "schema_version": 1,
+  "source_sha256": "b4fba8db6e5687c9c433d694a8c2c8b009a20a36b596924ae028334933186463",
+  "probe_source_sha256": "d5d4722c7118abe0f4c509ed3e7a4e1c1548bc8db0fd942ae065433c1f8c72e5",
+  "local_sign_enumeration": {
+    "cases": [
+      {
+        "lift_products": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          1,
+          -1,
+          1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          -1,
+          1,
+          1,
+          1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          -1,
+          1,
+          1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          1,
+          -1,
+          1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          1,
+          1,
+          -1
+        ],
+        "active": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "lift_products": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "active": true,
+        "matrix": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "active_cases": 8,
+    "sum_X": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "sum_X_squared": [
+      [
+        16,
+        0,
+        0
+      ],
+      [
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        16
+      ]
+    ],
+    "mean_denominator": 16,
+    "operator_norm_bound": 2
+  },
+  "block_reconstructions": [
+    {
+      "t": 3,
+      "n": 7,
+      "model": "iid_clause_products",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "n": 7,
+      "model": "balanced_literal_signs",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "n": 7,
+      "model": "iid_clause_products",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "n": 7,
+      "model": "balanced_literal_signs",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 0,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 3,
+          "quotient_triangles": 1,
+          "active_triangles": 1,
+          "edges_partitioned": 3,
+          "original_clauses_partitioned": 4,
+          "iid_variance_parameter": 1,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "n": 15,
+      "model": "iid_clause_products",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 6,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "n": 15,
+      "model": "balanced_literal_signs",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 0,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 6,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "n": 15,
+      "model": "iid_clause_products",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 7,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 7,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 7,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "n": 15,
+      "model": "balanced_literal_signs",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 3,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 6,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 1,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 4,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 5,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 7,
+          "quotient_triangles": 7,
+          "active_triangles": 2,
+          "edges_partitioned": 21,
+          "original_clauses_partitioned": 28,
+          "iid_variance_parameter": 3,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "n": 31,
+      "model": "iid_clause_products",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 12,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 23,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 23,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 23,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 23,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 23,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "n": 31,
+      "model": "balanced_literal_signs",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 22,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 22,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 22,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "n": 31,
+      "model": "iid_clause_products",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 11,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 22,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "n": 31,
+      "model": "balanced_literal_signs",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 17,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 22,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 21,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 13,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 12,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 9,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 12,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 19,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 24,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 16,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 15,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 20,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 14,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 15,
+          "quotient_triangles": 35,
+          "active_triangles": 18,
+          "edges_partitioned": 105,
+          "original_clauses_partitioned": 140,
+          "iid_variance_parameter": 7,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "n": 63,
+      "model": "iid_clause_products",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 57,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 66,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 65,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 86,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 32,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 33,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 34,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 35,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 36,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 37,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 38,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 39,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 40,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 41,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 42,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 43,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 44,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 45,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 46,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 47,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 86,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 48,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 49,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 50,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 51,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 52,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 53,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 54,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 55,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 56,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 57,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 58,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 59,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 60,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 61,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 62,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 91,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 63,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "n": 63,
+      "model": "balanced_literal_signs",
+      "seed": 1729,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 88,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 65,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 59,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 89,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 88,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 86,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 32,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 33,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 34,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 35,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 36,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 37,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 38,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 39,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 40,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 41,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 42,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 43,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 44,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 86,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 45,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 46,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 47,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 48,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 49,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 50,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 51,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 52,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 53,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 54,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 55,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 56,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 57,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 88,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 58,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 59,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 60,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 64,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 61,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 62,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 90,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 63,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "n": 63,
+      "model": "iid_clause_products",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 61,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 64,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 69,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 85,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 69,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 72,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 92,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 32,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 33,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 34,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 35,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 36,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 37,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 38,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 39,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 40,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 41,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 85,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 42,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 43,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 44,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 45,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 46,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 47,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 48,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 49,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 50,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 68,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 51,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 52,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 53,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 54,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 89,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 55,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 89,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 56,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 57,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 66,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 58,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 88,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 59,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 60,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 61,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 63,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 62,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 63,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "n": 63,
+      "model": "balanced_literal_signs",
+      "seed": 20261205,
+      "blocks": [
+        {
+          "v": 1,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 2,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 86,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 3,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 89,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 4,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 5,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 6,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 89,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 7,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 8,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 9,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 10,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 11,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 12,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 88,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 13,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 14,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 15,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 16,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 65,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 17,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 18,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 19,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 20,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 85,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 21,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 22,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 23,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 24,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 25,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 26,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 27,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 74,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 28,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 29,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 30,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 80,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 31,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 32,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 33,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 34,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 35,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 36,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 64,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 37,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 85,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 38,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 84,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 39,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 87,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 40,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 41,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 75,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 42,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 64,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 43,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 44,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 45,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 70,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 46,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 78,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 47,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 48,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 90,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 49,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 83,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 50,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 67,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 51,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 52,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 71,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 53,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 54,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 81,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 55,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 82,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 56,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 57,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 58,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 59,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 73,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 60,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 79,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 61,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 62,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 77,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        },
+        {
+          "v": 63,
+          "d": 31,
+          "quotient_triangles": 155,
+          "active_triangles": 76,
+          "edges_partitioned": 465,
+          "original_clauses_partitioned": 620,
+          "iid_variance_parameter": 15,
+          "exact_matrix_match": true
+        }
+      ]
+    }
+  ],
+  "blocks_checked": 464,
+  "balanced_fano_enumeration": {
+    "balanced_literal_configurations": 2187,
+    "active_cases": 1095,
+    "active_probability_exact": "365/729",
+    "sum_X": [
+      [
+        0,
+        -9,
+        -9
+      ],
+      [
+        -9,
+        0,
+        -9
+      ],
+      [
+        -9,
+        -9,
+        0
+      ]
+    ],
+    "sum_X_squared": [
+      [
+        2190,
+        -9,
+        -9
+      ],
+      [
+        -9,
+        2190,
+        -9
+      ],
+      [
+        -9,
+        -9,
+        2190
+      ]
+    ],
+    "mean_off_diagonal_exact": "-1/243",
+    "four_lift_product_mean_exact": "1/729",
+    "all_original_clause_product_parity": 1,
+    "iid_zero_mean_assumption_fails": true
+  },
+  "elapsed_seconds": 0.3528275050002776,
+  "scope": "Deterministic decomposition valid for all signs; iid probability bound not transferred to balanced generator."
+}

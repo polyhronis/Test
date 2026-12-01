@@ -1,0 +1,96 @@
+{
+  "audit_status": "PASS",
+  "source_sha256": {
+    "spectral_common.py": "0cc25546af1ee114816aa3ae879a183c012d3485dd004e520be10e4e36f6bbe0",
+    "spectral_lab.py": "ad37d22d75f30b0c280dad3b405b4ae3dd3cdc2d2b9aaf53a83227a6becfa4a8",
+    "check_certificate.py": "54dfc5d88f6bdf83bc30918678d8101c223082342a372883e9e6d438cc0aff4a"
+  },
+  "auditor_sha256": "92af0942c315c150983c1a00760e4067edcf89346cfef8fc727dab02f9d70fd1",
+  "structural_coefficient_checks": [
+    {
+      "n": 7,
+      "m": 7,
+      "clause_expansion_coefficients": 36,
+      "quartic_coefficients": 7,
+      "exact_coefficient_match": true
+    },
+    {
+      "n": 15,
+      "m": 35,
+      "clause_expansion_coefficients": 156,
+      "quartic_coefficients": 105,
+      "exact_coefficient_match": true
+    },
+    {
+      "n": 31,
+      "m": 155,
+      "clause_expansion_coefficients": 652,
+      "quartic_coefficients": 1085,
+      "exact_coefficient_match": true
+    }
+  ],
+  "saved_certificates": [
+    {
+      "n": 127,
+      "m": 2667,
+      "cnf_sha256": "56d2af6649e67cf12f7f1deedf5febc319e66445d992a879b1302773212661fe",
+      "certificate_sha256": "14850a5fb404cbcdcfb5956f3c82fbb3e92cf1c0cd261340065bd241bf781621",
+      "integer_gram_matrices_checked": 128,
+      "residual_entries_recomputed_with_python_integers": 24384,
+      "minimum_violated_clauses": 8,
+      "exact_fraction_bound_check": true,
+      "reported_integer_bound_is_maximal_for_this_inequality": true,
+      "official_replay_seconds": 0.08706201000040892,
+      "strict_lhs_for_reported_bound": 83511770196557975846319651387,
+      "strict_rhs": 82621935556741797813946417152
+    },
+    {
+      "n": 255,
+      "m": 10795,
+      "cnf_sha256": "6b7ae121907395dca741400e9ea51ab36f69c63265aa05020b525a66a40d1d4f",
+      "certificate_sha256": "d6872c825e541c6dc6b5b5ab250a7984e01bd173be046c01c0dd45de9c866137",
+      "integer_gram_matrices_checked": 256,
+      "residual_entries_recomputed_with_python_integers": 97920,
+      "minimum_violated_clauses": 319,
+      "exact_fraction_bound_check": true,
+      "reported_integer_bound_is_maximal_for_this_inequality": true,
+      "official_replay_seconds": 0.637793531999705,
+      "strict_lhs_for_reported_bound": 926379364036644484668098752512,
+      "strict_rhs": 922935036183859605051570913280
+    }
+  ],
+  "corruption_rejection_checks": [
+    {
+      "mutation": "altered_residual",
+      "rejected": true,
+      "reason": "J residual mismatch"
+    },
+    {
+      "mutation": "altered_gram_entry",
+      "rejected": true,
+      "reason": "J residual mismatch"
+    }
+  ],
+  "issues": [],
+  "scope": [
+    "Certificate soundness holds for every Boolean assignment by the stated algebraic identities and exact spectral inequalities.",
+    "Coefficient checks establish identities on all assignments of the small checked systems; the three-pairing proof establishes the general identity.",
+    "All saved Gram residuals were recomputed with guarded integer arithmetic; three complete rows per matrix were additionally recomputed using Python unbounded integers.",
+    "No floating-point eigensolver or Cholesky routine is used by this audit or the certificate verifier.",
+    "This is a sufficient refutation method for the complete binary Steiner clause supports. Failure to certify is not SAT, and no completeness or novelty claim is audited."
+  ],
+  "manuscript_review": {
+    "file": "RESEARCH_NOTE.md",
+    "equations": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reviewed_sections_6_and_7_sha256": "bf5da1be6c6506a8f7570e503f6257f5fed6cd291b32bc5172fadd3340cacbad",
+    "mathematical_review": "PASS: signs, factors of two/three/eight/sixteen, positive-before-squaring conditions, strict integer threshold, and rational denominator clearing match the verifier.",
+    "displayed_large_integer_comparisons_match_certificates": true
+  },
+  "seconds": 4.322044866999931
+}
