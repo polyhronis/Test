@@ -6,7 +6,7 @@ Soundness chain re-derived here:
   |T| <= sqrt(m (n + sum_v lmax(K_v)) / 3)
   lmax(M) <= r + delta/q^2 whenever E = q^2 (rI - M) - C C^T has max abs row sum delta.
 """
-import sys, random
+import sys, random  # see audit note: row sums use Python integers (fixes int64 wrap)
 from fractions import Fraction
 import numpy as np
 
@@ -52,15 +52,18 @@ def main(cnf_path, npz_path):
         nonlocal spot
         C = np.asarray(C); s = M.shape[0]
         assert C.dtype.kind in 'iu' and C.shape == M.shape
-        # Overflow guard for int64: every partial sum of C C^T and q^2(rI-M) must fit.
+        # Overflow guard for int64. Each entry of E has |E_ij| <= Q(|r|+mmax) + s*cmax^2, and every
+        # partial sum inside C @ C.T is bounded by s*cmax^2. Row sums of |E| are computed below with
+        # Python integers, but we also require the whole row sum to fit so no int64 step can wrap.
         cmax = int(np.abs(C.astype(object)).max()); mmax = int(np.abs(M).max())
-        assert s*cmax*cmax + Q*(abs(int(r)) + mmax) < 2**62
+        entry_bound = Q*(abs(int(r)) + mmax) + s*cmax*cmax
+        assert s*entry_bound < 2**62, "certificate too large for guarded int64 arithmetic"
         E = Q*(int(r)*np.eye(s, dtype=np.int64) - M) - C.astype(np.int64) @ C.astype(np.int64).T
         for _ in range(20):   # spot-check entries with Python big integers
             i, j = rng.randrange(s), rng.randrange(s)
             exact = Q*(int(r)*(i == j) - int(M[i, j])) - sum(int(C[i, k])*int(C[j, k]) for k in range(s))
             assert exact == int(E[i, j]); spot += 1
-        delta = int(np.abs(E).sum(axis=1).max())
+        delta = max(sum(abs(int(v)) for v in row) for row in E.tolist())   # Python big ints
         return Fraction(int(r)) + Fraction(delta, Q)
 
     u = lam_upper(-J, z['j_C'], z['j_r'])

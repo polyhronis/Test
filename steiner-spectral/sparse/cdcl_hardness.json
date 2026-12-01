@@ -200,6 +200,586 @@
    "result": "UNSAT",
    "seconds": 212.702163784,
    "conflicts": 2542405
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 3066,
+   "density": 6,
+   "seed": 2,
+   "result": "TIMEOUT",
+   "seconds": 300.0,
+   "conflicts": null
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 3066,
+   "density": 6,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 108.55618807600001,
+   "conflicts": 1743600
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 3066,
+   "density": 6,
+   "seed": 3,
+   "result": "TIMEOUT",
+   "seconds": 300.0,
+   "conflicts": null
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 3066,
+   "density": 6,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 65.69241131600006,
+   "conflicts": 1312736
+  },
+  {
+   "family": "partial_steiner",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0014547030000358063,
+   "conflicts": 53
+  },
+  {
+   "family": "uniform",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0014207029998942744,
+   "conflicts": 20
+  },
+  {
+   "family": "partial_steiner",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.001318582000067181,
+   "conflicts": 63
+  },
+  {
+   "family": "uniform",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.001166764000117837,
+   "conflicts": 32
+  },
+  {
+   "family": "partial_steiner",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.0010707460000958235,
+   "conflicts": 53
+  },
+  {
+   "family": "uniform",
+   "n": 63,
+   "m": 630,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.0012564040000597743,
+   "conflicts": 29
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.002288324999881297,
+   "conflicts": 220
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0018794940001498617,
+   "conflicts": 51
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.0027354600001672225,
+   "conflicts": 208
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.002209308000146848,
+   "conflicts": 74
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.0026132790001156536,
+   "conflicts": 195
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 1270,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.0023274499999388354,
+   "conflicts": 79
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.011872519999997166,
+   "conflicts": 1507
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.006174330000021655,
+   "conflicts": 581
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.014608253000005789,
+   "conflicts": 1881
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.005464651000011145,
+   "conflicts": 526
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.017591529999890554,
+   "conflicts": 2434
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 2550,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.008229717999938657,
+   "conflicts": 716
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.5768314399999781,
+   "conflicts": 38731
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.2735835460000544,
+   "conflicts": 19040
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.7479142040001534,
+   "conflicts": 45846
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.4760950639999919,
+   "conflicts": 28616
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.8324903440000071,
+   "conflicts": 55709
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 5110,
+   "density": 10,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.16254546100003608,
+   "conflicts": 14546
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.003126320999854215,
+   "conflicts": 60
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0023006269998404605,
+   "conflicts": 18
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.002357720999953017,
+   "conflicts": 43
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.0025549839999712276,
+   "conflicts": 20
+  },
+  {
+   "family": "partial_steiner",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.002650612000024921,
+   "conflicts": 51
+  },
+  {
+   "family": "uniform",
+   "n": 127,
+   "m": 2540,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.0021262379998461256,
+   "conflicts": 18
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0046461330000511225,
+   "conflicts": 175
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.0038516090000939585,
+   "conflicts": 83
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.004500315999848681,
+   "conflicts": 222
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.005136179000146512,
+   "conflicts": 105
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.00470490499992593,
+   "conflicts": 161
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 5100,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.004503132000081678,
+   "conflicts": 93
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.02582748399981938,
+   "conflicts": 1875
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.013427118999970844,
+   "conflicts": 466
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.027408240000113437,
+   "conflicts": 2095
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.01619713100012632,
+   "conflicts": 774
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.032362011000032,
+   "conflicts": 2161
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 10220,
+   "density": 20,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.014821482999877844,
+   "conflicts": 542
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.016932464999854346,
+   "conflicts": 67
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.008406812999965041,
+   "conflicts": 24
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.008646515000009458,
+   "conflicts": 60
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.010932739000054426,
+   "conflicts": 23
+  },
+  {
+   "family": "partial_steiner",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.009414214000116772,
+   "conflicts": 62
+  },
+  {
+   "family": "uniform",
+   "n": 255,
+   "m": 10200,
+   "density": 40,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.00928737099980026,
+   "conflicts": 31
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.01700565999999526,
+   "conflicts": 191
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 0.04041519599991261,
+   "conflicts": 59
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.03418677200011189,
+   "conflicts": 300
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 2,
+   "result": "UNSAT",
+   "seconds": 0.017694824000045628,
+   "conflicts": 125
+  },
+  {
+   "family": "partial_steiner",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.03397098899995399,
+   "conflicts": 192
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 20440,
+   "density": 40,
+   "seed": 3,
+   "result": "UNSAT",
+   "seconds": 0.03212795100012045,
+   "conflicts": 118
   }
  ]
 }

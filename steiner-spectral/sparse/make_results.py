@@ -8,17 +8,19 @@ g = defaultdict(list)
 for r in spec: g[(r["n"], r["c"])].append(r)
 out.append(r"""\paragraph{Spectral threshold.}
 For each $n$ and each $c$ we drew three formulas $\mathcal F(t,\lfloor c\,n^{3/2}\rceil)$ and
-evaluated the right side of~\eqref{eq:sparse} with exact (floating-point) eigenvalues.
-These numbers locate the threshold; they are not certificates, but certificates can be
-produced exactly as in the companion note when the margin is positive.
+evaluated the right side of~\eqref{eq:crit} with floating-point eigenvalues
+(\texttt{numpy.linalg.eigvalsh}). A positive value is reported as \emph{numerically
+positive}: it is not a certificate, since no rounding-error bound was checked. A nonpositive
+value means only that the criterion is inconclusive (UNKNOWN), not that the formula is
+satisfiable.
 \begin{table}[h]\centering
 \begin{tabular}{rrrrl}\toprule
 $n$ & $c$ & $m$ & $m/n$ & lower bound on $\min_x U(x)$ (3 seeds)\\\midrule""")
 for (n, c), rs in sorted(g.items()):
     bs = ", ".join("%.0f" % r["bound"] for r in rs)
-    mark = r"\textbf{certified}" if all(r["certified"] for r in rs) else ("mixed" if any(r["certified"] for r in rs) else "---")
+    mark = r"\textbf{num.\ positive}" if all(r["certified"] for r in rs) else ("mixed" if any(r["certified"] for r in rs) else "nonpositive")
     out.append(r"%d & %.2f & %d & %.1f & %s \quad %s\\" % (n, c, rs[0]["m"], rs[0]["density"], bs, mark))
-out.append(r"\bottomrule\end{tabular}\caption{Spectral criterion on random partial Steiner-line formulas, $m=c\,n^{3/2}$.}\label{tab:spec}\end{table}")
+out.append(r"\bottomrule\end{tabular}\caption{Numerical value of the criterion~\eqref{eq:crit} (lower bound on violated clauses if exact) on fixed-$m$ random PG sub-families, $m=\mathrm{round}(c\,n^{3/2})$.}\label{tab:spec}\end{table}")
 thr = []
 for n in sorted({k[0] for k in g}):
     cs = sorted(c for (nn, c) in g if nn == n)
@@ -28,14 +30,16 @@ for n in sorted({k[0] for k in g}):
         n, max(c for c in bad if c < min(ok)), min(ok),
         max(c for c in bad if c < min(ok)) * n ** .5, min(ok) * n ** .5))
     else: thr.append("$n=%d$: not reached for $c\\le%.2f$" % (n, max(cs)))
-out.append("The threshold constant $c^*$ (all three seeds certified) is: " + "; ".join(thr) +
-           r". In units of clause density the threshold keeps growing with $n$, consistent with the $n^{3/2}$ scaling.")
+out.append("Smallest grid value $c$ with all three seeds numerically positive: " + "; ".join(thr) +
+           r". These are observations on a coarse grid with three seeds, not estimates of an asymptotic constant; for $n=127$ the grid stops at the complete system ($c\approx1.86$).")
 h = defaultdict(list)
 for r in cd["runs"]: h[(r["density"], r["n"], r["family"])].append(r)
 out.append(r"""
 \paragraph{CDCL effort.}
 CaDiCaL 1.5.3 (via PySAT), timeout %d\,s, three seeds per cell; satisfying models were
-checked against the clauses. Entries are the median number of conflicts (TO = timeout).
+checked against the clauses. Entries are the median number of conflicts; TO means the
+solver hit the time limit, which is neither SAT nor UNSAT. These are observations at four
+sizes and three seeds; they do not establish an asymptotic growth rate.
 \begin{table}[h]\centering
 \begin{tabular}{rrlll}\toprule
 $m/n$ & $n$ & partial Steiner & uniform 3-SAT & results\\\midrule""" % cd["timeout"])

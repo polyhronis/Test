@@ -13,210 +13,474 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newcommand{\F}{\mathbb{F}_2}
+\newcommand{\lmax}{\lambda_{\max}}
 
-\title{Sparse Random Steiner-Line 3-SAT:\\ Resolution Hardness and the Spectral Threshold}
-\author{Paul Apostolakis\thanks{Working draft, December 2026, companion to
+\title{Random Sub-Families of Steiner Triple Systems as 3-SAT:\\
+Resolution Lower Bounds and Spectral Strong Refutation}
+\author{Paul Apostolakis\thanks{Working draft, December 2026. Companion to
 \emph{Exact Spectral Refutation Certificates for Signed Steiner-Triple 3-SAT Formulas}.
-Computations and drafting assisted by AI tools. Not peer reviewed; the proofs below have not
-been independently checked.}}
-\date{WORKING DRAFT}
+Computations and drafting assisted by AI tools; an independent audit (also AI-assisted)
+of an earlier version is reflected here. Not peer reviewed.}}
+\date{WORKING DRAFT --- revision 2}
 
 \begin{document}
 \maketitle
 
+\noindent\fbox{\parbox{0.97\textwidth}{\small
+\textbf{Status of the claims.}
+\emph{Proved here} (proofs not yet externally refereed): Proposition~\ref{prop:fm},
+Lemma~\ref{lem:exp}, Theorem~\ref{thm:res} (for random sub-families of \emph{any} Steiner
+triple system), Proposition~\ref{prop:crit}, Theorem~\ref{thm:spec} and
+Corollary~\ref{cor:spec} (for the projective geometry, retention model).
+\emph{Numerical evidence only}: Section~\ref{sec:exp}.
+\emph{Heuristic}: the location of the spectral threshold for fixed-$m$ sub-families
+(Section~\ref{sec:heur}).
+\emph{Novelty}: not established; see the comparison in Section~\ref{sec:prior}.
+Nothing here bears on P versus NP.}}
+
 \begin{abstract}
-The complete signed Steiner-line formulas of the companion note turned out to be easy for
-CDCL solvers. Here we study \emph{sparse} sub-families: $m$ lines of $\mathrm{PG}(t-1,2)$
-chosen at random, with random literal signs. We prove that for every constant clause density
-$\Delta\ge 6$ these formulas are unsatisfiable with high probability and require
-resolution refutations of size $\exp(\Omega(n/\Delta^{10}))$, by an expansion argument
-adapted to the additive structure of $\F^t$. Experimentally, CDCL effort grows
-exponentially in $n$ at fixed density, somewhat faster than for uniform random 3-SAT, while
-the spectral criterion of the companion note starts to succeed only once $m$ is of order
-$n^{3/2}$. The family thus reproduces the usual picture for random 3-SAT: an intermediate
-range of densities where the formulas are unsatisfiable but no known efficient method
-certifies it. Nothing here bears on P versus NP.
+We study 3-CNF formulas whose clause supports are a random subset of the lines of a Steiner
+triple system, with random literal signs. For every Steiner triple system and every
+constant density $\Delta=m/n>\log2/\log(8/7)$, such formulas are unsatisfiable with high
+probability and need resolution refutations of size $\exp(\Omega(n/\Delta^{10}))$; this is
+an asymptotic statement with very small constants. For the projective geometry
+$\mathrm{PG}(t-1,2)$, keeping each line independently with probability $\rho$, we prove a
+non-asymptotic spectral strong-refutation bound: when $\rho=\kappa\sqrt{L/n}$ with
+$L=\log(6n^2/\delta)$ and $\kappa>\kappa_0\approx2.487$, a polynomial-time computable
+criterion certifies, with probability $1-\delta$, that every assignment violates at least
+$(1-\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}-o(1))\,m/8$ clauses. The proof uses the fact that
+the relevant flattened matrices split into independent ``Pasch pieces'', so matrix
+Bernstein applies directly with explicit constants. Both results are close in spirit to
+known results for uniform random 3-SAT; we state precisely where they differ.
 \end{abstract}
 
-\section{The family}
+\section{Models}
 
-Let $n=2^t-1$, identify the variables with $V=\F^t\setminus\{0\}$, and let $\mathcal L$ be
-the set of $M=n(n-1)/6$ lines $\{a,b,a\oplus b\}$. For $m\le M$, let $\mathcal F(t,m)$ be
-the random formula obtained by choosing $m$ lines uniformly without replacement and giving
-each literal an independent uniform sign. Every pair of variables lies in at most one
-clause. We write $\Delta=m/n$ for the clause density. As a control we use uniform random
-3-SAT $\mathcal U(n,m)$: $m$ clauses on independent uniform triples of distinct variables,
-with independent signs.
+A \emph{Steiner triple system} (STS) on a set $V$ of $n$ points is a family $\mathcal S$ of
+$3$-subsets (\emph{lines}) such that every pair of points lies in exactly one line; then
+$|\mathcal S|=M=n(n-1)/6$ and every point lies on $d=(n-1)/2$ lines. The \emph{projective
+geometry} $\mathrm{PG}(t-1,2)$ is the STS on $V=\F^t\setminus\{0\}$, $n=2^t-1$, whose lines
+are $\{a,b,a\oplus b\}$.
+
+\begin{itemize}
+\item \emph{Fixed-$m$ model} $\mathcal F(\mathcal S,m)$: choose $m$ lines of $\mathcal S$
+uniformly without replacement; each literal gets an independent uniform sign.
+\item \emph{Retention model} $\mathcal R(t,\rho)$ (only for $\mathrm{PG}$): keep each line
+independently with probability $\rho$; independent uniform literal signs. Here $m$ is
+random with mean $\rho M$.
+\end{itemize}
+Both produce \emph{linear} 3-CNFs: two clauses share at most one variable. We write
+$U(x)$ for the number of clauses violated by an assignment $x$.
 
 \section{Unsatisfiability}
 
 \begin{proposition}\label{prop:fm}
 For any fixed list of $m$ three-variable supports on $n$ variables with independent uniform
-signs, $\Pr[\text{satisfiable}]\le 2^n(7/8)^m$. In particular $\mathcal F(t,\Delta n)$ is
-unsatisfiable with probability $1-e^{-\Omega(n)}$ whenever $\Delta\ge6$.
+literal signs, $\Pr[\text{satisfiable}]\le2^n(7/8)^m$. Hence if
+$\Delta=m/n>\Delta_0:=\log2/\log(8/7)=5.19089\ldots$ the formula is unsatisfiable with
+probability $1-e^{-\Omega(n)}$.
 \end{proposition}
 
 \begin{proof}
 A fixed assignment satisfies each clause independently with probability $7/8$; take a union
-bound over the $2^n$ assignments. For $\Delta=6$, $2(7/8)^6<0.9$.
+bound over all $2^n$ assignments. The bound tends to $0$ exactly when
+$\Delta\log(8/7)>\log2$.
 \end{proof}
 
-\section{Expansion of random line sets}
+\section{Expansion and resolution, for any Steiner triple system}
 
-For a set $S$ of lines, let $N(S)$ be the set of points covered by $S$ and $\partial S$ the
-set of points covered by exactly one line of $S$. Counting incidences,
-$3|S|\ge|\partial S|+2(|N(S)|-|\partial S|)$, so
+For a nonempty set $S$ of lines let $N(S)$ be the points covered by $S$ and $\partial S$
+the points covered by exactly one line of $S$. Counting incidences,
+$3|S|\ge|\partial S|+2(|N(S)|-|\partial S|)$, hence
 \begin{equation}\label{eq:bd}
 |\partial S|\ \ge\ 2|N(S)|-3|S| .
 \end{equation}
 
 \begin{lemma}\label{lem:exp}
-Fix $\Delta>0$ and $\varepsilon\in(0,1/10]$, and let $r=n/(3(504\Delta)^5)$. With
-probability $1-O(1/n)$, every set $S$ of at most $r$ lines of $\mathcal F(t,\Delta n)$
-satisfies $|N(S)|>(3/2+\varepsilon)|S|$, and hence $|\partial S|>2\varepsilon|S|$.
+Let $\mathcal S$ be any STS on $n\ge7$ points. Fix $\Delta>0$ and $\varepsilon\in(0,1/10]$,
+and let $r=n/(3(504\Delta)^5)$. With probability $1-O_\Delta(n^{-1})$, every \emph{nonempty}
+set $S$ of at most $r$ lines of $\mathcal F(\mathcal S,\lfloor\Delta n\rfloor)$ satisfies
+$|N(S)|>(3/2+\varepsilon)|S|$, and therefore $|\partial S|>2\varepsilon|S|$.
 \end{lemma}
 
 \begin{proof}
-Put $\beta=3/2+\varepsilon$ and call $S$ \emph{bad} if $|N(S)|\le\beta|S|$. Lines meeting in
-a point are \emph{adjacent}; $N$ and $|S|$ are additive over the connected components of
-$S$, so if $S$ is bad then so is one of its components. It suffices to rule out bad
-\emph{connected} sets of size $2\le s\le r$. (Singletons have $3>\beta$ points.)
+Put $\beta=3/2+\varepsilon$ and $m=\lfloor\Delta n\rfloor$, and call a nonempty $S$
+\emph{bad} if $|N(S)|\le\beta|S|$. Two lines are \emph{adjacent} if they share a point.
+Both $|N(\cdot)|$ and $|\cdot|$ are additive over connected components, so a bad set has a
+bad connected component of no larger size. It therefore suffices to bound the probability
+that some connected bad set of size $s$, $1\le s\le\min(m,r)$, is chosen. A single line
+covers $3>\beta$ points, so $s\ge2$. We also have $3s\le n$: if $\Delta\le1/3$ then
+$s\le m\le n/3$, and otherwise $r\le n/3$.
 
-\emph{Probability.} A given set of $s$ lines is entirely chosen with probability
-$\binom{M-s}{m-s}/\binom Mm\le(m/M)^s\le(7\Delta/n)^s$ for $n\ge7$.
+\emph{Probability of a fixed set.} A fixed set of $s$ lines is entirely chosen with
+probability
+$\binom{M-s}{m-s}\big/\binom Mm=\prod_{i<s}\frac{m-i}{M-i}\le(m/M)^s\le(7\Delta/n)^s$,
+using $M=n(n-1)/6$ and $n\ge7$.
 
-\emph{Counting.} Order the lines of a connected $S$ along a breadth-first traversal of a
-spanning tree of its adjacency graph: $L_1,\dots,L_s$, where each $L_i$ ($i\ge2$) passes
-through a point $p_i$ of its parent. Let $a_j$ be the number of $i\ge2$ for which $L_i$
-contributes exactly $j$ new points, $j\in\{0,1,2\}$, and put $A=a_0+a_1$. Then
-$|N(S)|=3+2a_2+a_1$ and $s=1+a_0+a_1+a_2$. The data determining $S$ are: the shape of the
-rooted plane tree ($\le4^s$ choices), the attachment point $p_i$ in the parent ($3$ each),
-the type $j$ ($3$ each), $L_1$ ($\le n^2$), each type-2 line (determined by $p_i$ and one
-new point: $\le n$), and each type-0 or type-1 line (determined by $p_i$ and one previously
-covered point, since in $\mathrm{PG}(t-1,2)$ two points determine a line: $\le3s$). Hence
-at most $36^s\,n^{2+a_2}(3s)^{A}$ connected sets have a given profile.
+\emph{Encoding connected sets.} Fix a spanning tree of the adjacency graph of a connected
+$S$, root it, and list the lines $L_1,\dots,L_s$ in breadth-first order of a plane
+embedding of the tree; each $L_i$ with $i\ge2$ passes through a point $p_i$ of its parent.
+Say $L_i$ has \emph{type} $j\in\{0,1,2\}$ if it covers exactly $j$ points not covered by
+$L_1,\dots,L_{i-1}$, let $a_j$ be the number of lines of type $j$, and put $A=a_0+a_1$.
+Then
+\[
+|N(S)|=3+2a_2+a_1,\qquad s=1+a_0+a_1+a_2 .
+\]
+$S$ is determined by: the plane tree ($\le4^s$ shapes), for each $i\ge2$ the attachment
+point $p_i$ among the parent's three points ($3$) and the type ($3$), the line $L_1$
+($\le n^2$), each type-2 line ($\le n$: it is determined by $p_i$ and one new point), and
+each type-0 or type-1 line ($\le3s$: it is determined by $p_i$ and one previously covered
+point). The only property of $\mathcal S$ used is that two points lie on at most one line.
+So the number of connected sets with a given profile $(a_0,a_1,a_2)$ is at most
+$36^s\,n^{2+a_2}(3s)^A$.
 
-\emph{Bad profiles have large $A$.} If $3+2a_2+a_1\le\beta s$, then using $a_1\le A$,
-$a_2=s-1-A$, we get $\beta A\ge(\beta-1)a_1+\beta a_0\ge(2-\beta)a_2+3-\beta$, which
-rearranges to
+\emph{Bad profiles have large $A$.} If $3+2a_2+a_1\le\beta s$, then
+$(\beta-1)a_1+\beta a_0\ge(2-\beta)a_2+3-\beta$. Since $\beta A\ge(\beta-1)a_1+\beta a_0$
+and $a_2=s-1-A$, this gives $2A\ge(2-\beta)s+1$, that is,
 \begin{equation}\label{eq:A}
 A\ \ge\ A_0(s):=\Bigl\lceil\tfrac{(1/2-\varepsilon)s+1}{2}\Bigr\rceil .
 \end{equation}
-For $s=2$ no bad set exists (two lines cover at least $5>2\beta$ points). For $s\ge3$,
-$A_0(s)\ge2$ and $A_0(s)\ge s/5$.
+For $s=2$ no profile is bad: two lines cover at least $5>2\beta$ points. For $s\ge3$,
+$A_0(s)\ge2$, and $A_0(s)\ge s/5$ because $\varepsilon\le1/10$.
 
-\emph{Union bound.} Summing over the at most $s^2$ profiles, and using $n^{2+a_2-s}=n^{1-A}$
-and $3s\le n$,
+\emph{Union bound.} There are at most $s^2$ profiles. Using $n^{2+a_2}=n^{1+s-A}$ and
+$3s\le n$,
 \[
-\mathbb E[\#\text{bad connected sets of size } s]\ \le\ s^2\,n\,(252\Delta)^s
-\Bigl(\frac{3s}{n}\Bigr)^{A_0(s)} .
+E_s:=\mathbb E[\#\text{bad connected sets of size } s]\ \le\
+s^2\,n\,(252\Delta)^s\Bigl(\frac{3s}{n}\Bigr)^{A_0(s)} .
 \]
-For $3\le s\le20$ this is $O_\Delta(n^{-1})$ since $A_0\ge2$. For $20<s\le\sqrt n$, using
-$A_0\ge s/5$, it is at most $s^2(C\Delta)^s n^{1-s/10}=O_\Delta(n^{-1-(s-20)/10})$, which sums
-to $O(n^{-1})$. For $\sqrt n<s\le r$ the choice of $r$ gives
-$252\Delta(3s/n)^{1/5}\le1/2$, so the term is at most $s^2n2^{-s}$, and these sum to
-$n^{4}2^{-\sqrt n}=o(n^{-1})$. Finally \eqref{eq:bd} gives
+\emph{Small $s$}, $3\le s\le20$: $A_0\ge2$ gives $E_s\le s^2(252\Delta)^s\,9s^2/n$, so
+$\sum_{s=3}^{20}E_s=O_\Delta(n^{-1})$.
+\emph{Middle $s$}, $21\le s\le\sqrt n$: here $(3s/n)^{A_0}\le(3/\sqrt n)^{s/5}$, so
+$E_s\le n\,s^2q^s$ with $q:=252\cdot3^{1/5}\Delta\,n^{-1/10}$. For $n$ large enough that
+$q\le1/2$, $\sum_{s\ge21}s^2q^s\le C q^{21}$ for an absolute constant $C$, hence
+$\sum_{21\le s\le\sqrt n}E_s=O_\Delta(n\cdot n^{-21/10})=O_\Delta(n^{-1.1})$.
+\emph{Large $s$}, $\sqrt n<s\le r$: here $3s/n\le(504\Delta)^{-5}$, so
+$252\Delta(3s/n)^{1/5}\le1/2$ and $E_s\le s^2n2^{-s}$; these sum to
+$O(n^4 2^{-\sqrt n})$.
+So with probability $1-O_\Delta(n^{-1})$ there is no bad set, and \eqref{eq:bd} gives
 $|\partial S|\ge2|N(S)|-3|S|>(2\beta-3)|S|=2\varepsilon|S|$.
 \end{proof}
 
-\begin{remark}
-The analogous lemma for uniform random 3-SAT has $n^{-A}$ replaced by roughly
-$n^{-2a_0-a_1}$, because a clause inside already-covered variables costs a factor $1/n$
-more there. In $\mathrm{PG}(t-1,2)$ two points determine the third, so dense local
-configurations are much more common: for example the expected number of Pasch
-configurations (four lines on six points) in $\mathcal F(t,\Delta n)$ is about
-$54\Delta^4/n$, against $O(\Delta^4/n^2)$ for uniform 3-SAT. This is why our exponent of
-$\Delta$ is weak and why ``with high probability'' only applies for $n\gg54\Delta^4$.
-\end{remark}
-
-\section{Resolution lower bound}
-
 \begin{theorem}\label{thm:res}
-Fix $\Delta\ge6$. With probability $1-o(1)$, $\mathcal F(t,\Delta n)$ is unsatisfiable,
-every resolution refutation of it has width at least $r/10=\Omega(n/\Delta^5)$, and every
-resolution refutation has size $\exp\bigl(\Omega(n/\Delta^{10})\bigr)$.
+Let $\mathcal S_n$ be any sequence of Steiner triple systems on $n\to\infty$ points and fix
+$\Delta>\Delta_0$. With probability $1-o(1)$, $F=\mathcal F(\mathcal S_n,\lfloor\Delta n\rfloor)$
+is unsatisfiable, every resolution refutation of $F$ has width at least
+$r/10=n/(30(504\Delta)^5)$, and every resolution refutation of $F$ has size
+$\exp\bigl(\Omega(n/\Delta^{10})\bigr)$.
 \end{theorem}
 
 \begin{proof}
 Unsatisfiability is Proposition~\ref{prop:fm}. Assume the conclusion of
 Lemma~\ref{lem:exp} with $\varepsilon=1/10$.
 
-(i) \emph{Every set of at most $r$ clauses is satisfiable.} Each nonempty $S'\subseteq S$
-has a boundary variable. Remove a clause $D$ containing a boundary variable $x$, satisfy
-the rest by induction, then set $x$ to satisfy $D$; no other clause of $S$ contains $x$.
+(i) \emph{Every set of at most $r$ clauses is satisfiable.} By induction on $|S|$: some
+clause $D\in S$ contains a boundary variable $x$ of $S$; satisfy $S\setminus\{D\}$ by
+induction and then set $x$ to satisfy $D$, which affects no other clause of $S$.
 
-(ii) \emph{Width.} Following Ben-Sasson and Wigderson~\cite{bsw}, let $\mu(C)$ be the least
-number of input clauses that imply $C$. Then $\mu=1$ on input clauses, $\mu$ is
-subadditive under resolution, and $\mu(\bot)>r$ by (i). Hence some clause $C$ of any
-refutation has $r/2<\mu(C)\le r$. Let $S$ be a minimum set of input clauses implying $C$.
-If a boundary variable $x$ of $S$ did not occur in $C$, take an assignment satisfying
-$S\setminus\{D\}$ but falsifying $C$, where $D$ is the clause containing $x$; it exists by
-minimality. Flipping $x$ if needed satisfies $D$ without affecting $C$ or the other
-clauses, a contradiction. So $|C|\ge|\partial S|>2\varepsilon|S|\ge r/10$.
+(ii) \emph{Width}, following Ben-Sasson and Wigderson~\cite{bsw}. Let $\mu(C)$ be the least
+number of clauses of $F$ that semantically imply $C$. Then $\mu(C)=1$ for $C\in F$,
+$\mu(C)\le\mu(A)+\mu(B)$ when $C$ is the resolvent of $A$ and $B$, and $\mu(\bot)>r$ by
+(i). Hence every refutation contains a clause $C$ with $r/2<\mu(C)\le r$. Let $S$ be a
+minimum set of clauses implying $C$. Suppose a variable $x\in\partial S$, occurring in the
+clause $D\in S$, does not occur in $C$. By minimality some assignment satisfies
+$S\setminus\{D\}$ and falsifies $C$; changing only $x$ (if necessary) satisfies $D$, keeps
+the other clauses of $S$ satisfied ($x$ occurs in none of them), and keeps $C$ falsified.
+This contradicts $S\models C$. So $C$ contains all of $\partial S$, and
+$|C|\ge|\partial S|>2\varepsilon|S|>\varepsilon r=r/10$.
 
-(iii) \emph{Size.} By the size--width relation of~\cite{bsw}, the size of a refutation is
-at least $\exp\bigl(\Omega((w-3)^2/n)\bigr)$, where $w$ is the minimum refutation width.
+(iii) \emph{Size.} By the size--width relation of~\cite{bsw}, every resolution refutation
+of $F$ has size $\exp\bigl(\Omega((w-3)^2/n)\bigr)$, where $w$ is the minimum refutation
+width and $3$ is the clause width of $F$.
 \end{proof}
 
-Since CDCL solvers without preprocessing extensions produce resolution proofs, their running
-time on these formulas is exponential in $n$ for every fixed density $\Delta\ge6$, with high
-probability. This is the analogue, for the Steiner-line family, of the classical results of
-Chv\'atal and Szemer\'edi~\cite{cs} and Ben-Sasson and Wigderson~\cite{bsw} for random
-3-SAT. We do not claim the expansion lemma is new in spirit; we did not find this specific
-statement for random subsets of projective-geometry lines.
+\begin{remark}[Scope]
+The theorem is asymptotic and its constants are very small. At $\Delta=6$,
+$r=n/758{,}630{,}307{,}433{,}807{,}872$, so for $n=511$ the width bound $r/10$ is about
+$6.7\times10^{-17}$: the theorem says nothing quantitative about the solver timeouts
+observed in Section~\ref{sec:exp}. Its algorithmic consequence is limited to procedures
+whose runs can be converted into resolution refutations of comparable size, such as DPLL
+and plain clause-learning. Whether a particular solver configuration is covered (for
+example CaDiCaL with its default preprocessing and inprocessing) must be checked separately
+and is not claimed here. The exponent $\Delta^{10}$ is an artifact of the crude bound
+$A_0\ge s/5$; for uniform random 3-SAT the corresponding exponent is
+$\Delta^{4+\varepsilon}$~\cite{bsw}.
+\end{remark}
 
-\section{The spectral criterion on sparse sub-families}
+\begin{remark}[Why the geometry still matters locally]
+In an STS, two points determine the third point of their line, so dense local
+configurations are much more frequent than in uniform random 3-SAT. For example, in
+$\mathrm{PG}(t-1,2)$ there are $7\binom{t}{3}_2\approx n^3/24$ Pasch configurations (four
+lines on six points). The fixed-$m$ model contains on average about $54\Delta^4/n$ of
+them, against $O(\Delta^4/n^2)$ such four-clause configurations in uniform 3-SAT.
+Lemma~\ref{lem:exp} survives because these configurations are rare at constant $\Delta$. At
+$\Delta\asymp n^{1/4}$ they appear in quantity, which is one reason we do not claim a
+growing-density version.
+\end{remark}
 
-The identity and block construction of the companion note hold verbatim for partial
-systems, with $\tau(a,b)=0$ when the line $\{a,b,a\oplus b\}$ is absent. The quartic
-identity's constant becomes $\sum_s|\{\text{present lines through } s\}|=3m$, the vectors
-$z^{(s)}$ still have $\|z^{(s)}\|^2=d$, and the criterion reads
-\begin{equation}\label{eq:sparse}
-8U(x)\ \ge\ m-H-\frac{nu}2-\sqrt{\frac n9\bigl(3m+dW\bigr)} .
+\section{A spectral criterion for partial projective systems}
+
+Let $F$ be a formula whose clause supports are distinct lines of $\mathrm{PG}(t-1,2)$, and
+write assignments as $x\in\{\pm1\}^V$. For a present line $\ell$ with literal signs
+$\alpha_{\ell v}$, let $\tau_\ell=\prod_{v\in\ell}\alpha_{\ell v}$, and set
+$\tau(a,b)=\tau_\ell$ if $\ell=\{a,b,a\oplus b\}$ is present and $0$ otherwise. Let
+$h_v=\sum_{\ell\ni v}\alpha_{\ell v}$, $H=\sum_v|h_v|$, and let $J$ be the symmetric
+matrix with $J_{ab}=\alpha_{\ell a}\alpha_{\ell b}$ when $a,b$ lie on a present line $\ell$
+and $J_{ab}=0$ otherwise. For each $s\in V$ the pairs $P_s=\{\{a,a\oplus s\}\}$ partition
+$V\setminus\{s\}$ into $d$ pairs; define the $d\times d$ matrix $K_s$ with zero diagonal and
+\[
+(K_s)_{\{a,b\},\{c,e\}}=\tfrac12\bigl(\tau(a,c)\tau(b,e)+\tau(a,e)\tau(b,c)\bigr).
+\]
+
+\begin{proposition}\label{prop:crit}
+For every assignment $x$,
+\begin{equation}\label{eq:crit}
+8U(x)\ \ge\ m-H-\frac n2\lmax(-J)-\sqrt{\frac n9\Bigl(3m+d\sum_{s\in V}\lmax(K_s)\Bigr)} .
 \end{equation}
-If the matrices behave like random sparse matrices, $\lambda_{\max}(K_s)\approx
-2\sqrt{d\rho^2/2}$ with $\rho=m/M$, so $dW\approx n d\sqrt{2d}\,\rho$, and the square root
-in~\eqref{eq:sparse} is of order $\sqrt{m}\,n^{3/4}$. The criterion can therefore succeed
-only when $m\gtrsim c\,n^{3/2}$. Section~\ref{sec:exp} locates $c$ empirically.
+The inequality remains true when each eigenvalue is replaced by any upper bound for it.
+\end{proposition}
 
-\section{Experiments}\label{sec:exp}
+\begin{proof}
+Expanding $\prod_{v\in\ell}(1-\alpha_{\ell v}x_v)/2$ over present lines gives
+$8U=m-h\cdot x+\frac12x^{\mathsf T}Jx-T$ with $T=\sum_\ell\tau_\ell\prod_{v\in\ell}x_v$, and
+$h\cdot x\le H$, $x^{\mathsf T}Jx\ge-n\lmax(-J)$. With
+$L_s=\sum_{\{a,b\}\in P_s}\tau(a,b)x_ax_b$, each present line is counted at each of its
+three points, so $3T=\sum_sx_sL_s$ and $T^2\le\frac n9\sum_sL_s^2$. Expanding $L_s^2$, the
+square terms contribute the number of present lines through $s$, which sums to $3m$. Every
+other monomial is $x_ax_bx_cx_e$ with $a\oplus b\oplus c\oplus e=0$; its coefficient on the
+left is $2(q_1+q_2+q_3)$, where $q_i$ is the product of the $\tau$'s of the two lines of
+the $i$-th perfect matching of $\{a,b,c,e\}$ (zero if either is absent). The quadratic
+forms $\sum_s z^{(s)\mathsf T}K_sz^{(s)}$ with $z^{(s)}_{\{a,b\}}=x_ax_b$ give each matching
+the sum of the other two products, again totalling $2(q_1+q_2+q_3)$. Hence
+$\sum_sL_s^2=3m+\sum_sz^{(s)\mathsf T}K_sz^{(s)}\le3m+d\sum_s\lmax(K_s)$, since
+$\|z^{(s)}\|^2=d$.
+\end{proof}
+
+\section{Strong refutation for the retention model}
+
+\begin{lemma}[Pasch pieces]\label{lem:pieces}
+Fix $s$. For a line $\{[a],[b],[c]\}$ of the quotient geometry $V/\langle s\rangle$ (with
+$c=a\oplus b$), let $t_0,t_1,t_2,t_3$ be $\tau$ of the lines $\{a,b,c\}$,
+$\{a,b\oplus s,c\oplus s\}$, $\{a\oplus s,b,c\oplus s\}$ and $\{a\oplus s,b\oplus s,c\}$.
+On the coordinates $[a],[b],[c]$ of $K_s$ the entries are
+$\frac12(t_0t_3+t_1t_2)$, $\frac12(t_0t_2+t_1t_3)$ and $\frac12(t_0t_1+t_2t_3)$, and $K_s$ is
+the sum $\sum_PX_P$ of these $3\times3$ pieces over the $d(d-1)/6$ quotient lines $P$,
+each point of $P_s$ lying in $(d-1)/2$ of them. In $\mathcal R(t,\rho)$, for fixed $s$ the
+pieces are independent, $\mathbb EX_P=0$, $\|X_P\|\le2$ and $\mathbb EX_P^2=\rho^2I$ on the
+piece's three coordinates.
+\end{lemma}
+
+\begin{proof}
+The entry formulas follow from the definition of $K_s$. Every off-diagonal pair of $P_s$
+lies on exactly one quotient line, and the four lifted lines of distinct quotient lines are
+disjoint; this gives the decomposition and, since lines are retained and signed
+independently, the independence. In the retention model $t_i=\xi_i\eta_i$ with
+independent $\xi_i\sim\mathrm{Bernoulli}(\rho)$ and $\eta_i$ uniform $\pm1$; distinct lines
+use disjoint literals, so the $t_i$ are independent with $\mathbb Et_i=0$ and
+$\mathbb Et_i^2=\rho$. Each entry is a sum of products of two distinct $t_i$, so it has
+mean zero. Every row has two entries of absolute value at most $1$, so $\|X_P\|\le2$.
+$(X_P^2)_{[a][a]}=X_{ab}^2+X_{ac}^2$ and
+$\mathbb EX_{ab}^2=\frac14(\mathbb Et_0^2t_3^2+\mathbb Et_1^2t_2^2+2\mathbb Et_0t_1t_2t_3)
+=\rho^2/2$, so the diagonal of $\mathbb EX_P^2$ is $\rho^2$. Off the diagonal,
+$(X_P^2)_{[a][b]}=X_{ac}X_{cb}$ expands into products each containing some $t_i$ to the
+first power, so it has mean zero. (These moments are also checked by exact enumeration in
+\texttt{validate\_theorem.py}.)
+\end{proof}
+
+We use the matrix Bernstein inequality~\cite[Thm.~1.4]{tropp}: if $Y_k$ are independent
+random symmetric $D\times D$ matrices with $\mathbb EY_k=0$ and $\lmax(Y_k)\le R$, and
+$\sigma^2=\|\sum_k\mathbb EY_k^2\|$, then for $u\ge0$
+\begin{equation}\label{eq:bern}
+\Pr\Bigl[\lmax\bigl(\textstyle\sum_kY_k\bigr)\ge u\Bigr]\le D\exp\Bigl(-\frac{u^2/2}{\sigma^2+Ru/3}\Bigr).
+\end{equation}
+A direct calculation shows that the right side is at most $De^{-L}$ as soon as
+$u\ge\sqrt{2\sigma^2L}+\frac23RL$.
+
+\begin{theorem}\label{thm:spec}
+Let $F\sim\mathcal R(t,\rho)$, $n=2^t-1\ge7$, $d=(n-1)/2$, $\delta\in(0,1)$ and
+$L=\log(6n^2/\delta)$. With probability at least $1-\delta$, all of the following hold:
+\begin{align*}
+&\text{(a) } |h_v|\le\sqrt{2\rho dL}+\tfrac23L\ \text{ for all } v;\qquad
+\text{(b) } \lmax(-J)\le\sqrt{4\rho dL}+\tfrac43L;\\
+&\text{(c) } \lmax(K_s)\le\rho\sqrt{(d-1)L}+\tfrac43L\ \text{ for all } s;\qquad
+\text{(d) } m\ge\rho M-\sqrt{2\rho ML}.
+\end{align*}
+Consequently, on this event every assignment satisfies
+\begin{equation}\label{eq:thm}
+8U(x)\ \ge\ m-(1+\sqrt2)\,n\sqrt{\rho dL}-\tfrac43nL
+-\sqrt{\tfrac{nm}3+\tfrac{n^2d}9\bigl(\rho\sqrt{(d-1)L}+\tfrac43L\bigr)} ,
+\end{equation}
+and the right side of~\eqref{eq:crit}, which is computable in polynomial time from $F$
+alone, is at least the right side of~\eqref{eq:thm}.
+\end{theorem}
+
+\begin{proof}
+(a) $h_v=\sum_{\ell\ni v}\xi_\ell\alpha_{\ell v}$ is a sum of $d$ independent terms with
+values in $\{-1,0,1\}$, mean $0$ and variance $\rho$. Apply~\eqref{eq:bern} with $D=1$,
+$R=1$, $\sigma^2=\rho d$ to $\pm h_v$: each tail is at most $e^{-L}$, and a union bound over
+$n$ points and two signs gives failure probability $2ne^{-L}\le\delta/3$.
+
+(b) $-J=\sum_\ell Y_\ell$ with $Y_\ell=-\xi_\ell J_\ell$, where $J_\ell$ is the $3\times3$
+matrix with entries $\alpha_{\ell a}\alpha_{\ell b}$ on the points of $\ell$. These are
+independent with mean zero, and $\|J_\ell\|=2$. Since $(J_\ell^2)_{aa}=2$ and
+$(J_\ell^2)_{ab}=\alpha_{\ell a}\alpha_{\ell b}$ for $a\ne b$, $\mathbb EJ_\ell^2=2I$ on its
+points, so $\sum_\ell\mathbb EY_\ell^2=2\rho d\,I$. Then~\eqref{eq:bern} with $D=n$, $R=2$
+gives failure probability $ne^{-L}\le\delta/6$.
+
+(c) By Lemma~\ref{lem:pieces}, $\sigma^2=\rho^2(d-1)/2$ and $R=2$. Each $K_s$ fails with
+probability at most $de^{-L}$; over $n$ pivots this is $nde^{-L}\le\delta/6$. No
+independence between different $s$ is needed.
+
+(d) $m\sim\mathrm{Bin}(M,\rho)$; the Chernoff bound gives
+$\Pr[m\le\rho M-x]\le e^{-x^2/(2\rho M)}$, which is $e^{-L}\le\delta/6$ at
+$x=\sqrt{2\rho ML}$.
+
+The failure probabilities sum to less than $\delta$. On the event, $H\le
+n\sqrt{2\rho dL}+\frac23nL$, $\frac n2\lmax(-J)\le n\sqrt{\rho dL}+\frac23nL$ and
+$d\sum_s\lmax(K_s)\le nd(\rho\sqrt{(d-1)L}+\frac43L)$. Substituting these into
+\eqref{eq:crit} gives~\eqref{eq:thm}.
+\end{proof}
+
+\begin{corollary}\label{cor:spec}
+Let $\kappa>\kappa_0:=\frac12\bigl(\sqrt2+\sqrt{2+32/3}\bigr)\approx2.487$, let
+$\delta=1/n$, and let $\rho=\kappa\sqrt{L/n}$ (so that $\mathbb Em=\rho M\approx
+\frac\kappa6n^{3/2}\sqrt{L}$ with $L=\log(6n^3)$). Then, with probability at least
+$1-1/n$, the criterion~\eqref{eq:crit} certifies that every assignment violates at least
+\[
+\Bigl(1-\sqrt{\tfrac{\sqrt2}{\kappa}+\tfrac{8}{3\kappa^2}}-\varepsilon_n\Bigr)\frac m8
+\]
+clauses, where $\varepsilon_n\to0$ as $n\to\infty$. The leading factor is positive exactly
+when $\kappa>\kappa_0$.
+\end{corollary}
+
+\begin{proof}
+On the event of Theorem~\ref{thm:spec}, divide~\eqref{eq:thm} by $m$, using (d), which
+gives $m=(1-o(1))\rho M$ with $\rho M=\Theta(n^{3/2}\sqrt L)$. The terms
+$(1+\sqrt2)n\sqrt{\rho dL}/m=O((L/n)^{1/4})$, $nL/m=O(\sqrt{L/n})$ and
+$\sqrt{nm/3}/m=O(n^{-1/4})$ are $o(1)$. For the remaining terms, using $d=(n-1)/2$,
+$M=n(n-1)/6$ and $\rho=\kappa\sqrt{L/n}$,
+\[
+\frac{n^2d\,\rho\sqrt{(d-1)L}/9}{m^2}\to\frac{\sqrt2}{\kappa},\qquad
+\frac{n^2d\cdot\frac43L/9}{m^2}\to\frac{8}{3\kappa^2},
+\]
+so the square-root term divided by $m$ tends to $\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}$. This
+quantity is below $1$ iff $\kappa^2-\sqrt2\kappa-\frac83>0$, i.e.\ $\kappa>\kappa_0$.
+\end{proof}
+
+\begin{remark}
+(i) The bounds are conservative: in our Monte Carlo runs the observed values of
+$\max|h_v|$, $\lmax(-J)$ and the mean $\lmax(K_s)$ were $30$--$55\%$, $16$--$22\%$ and
+$5$--$14\%$ of the bounds (a)--(c) respectively (Section~\ref{sec:exp}). The
+$\frac43L$ term in (c), which comes from $R=2$, is of the same order as the variance
+term in the regime of the corollary, which is why it affects $\kappa_0$.
+(ii) Exact certification: replacing each eigenvalue by a rational upper bound $r$ for
+which $rI-M$ is verified positive semidefinite by exact arithmetic (for example by an exact
+$LDL^{\mathsf T}$ factorization, or by the residual test of the companion note) keeps the
+criterion valid, so the refutation can be checked with exact arithmetic. We do not analyse
+the bit complexity here.
+(iii) The theorem concerns the retention model. We have not transferred it to the fixed-$m$
+model, although the two models are expected to behave alike for $m=\Theta(\rho M)$.
+\end{remark}
+
+\section{Heuristic picture for fixed density}\label{sec:heur}
+
+Combining Proposition~\ref{prop:fm}, Theorem~\ref{thm:res} and Corollary~\ref{cor:spec}
+gives the following picture. It is \emph{proved} only in the regimes those results cover:
+unsatisfiable and resolution-hard at constant density $\Delta>\Delta_0$, and spectrally
+refutable once $\mathbb Em\ge\frac{\kappa}{6}n^{3/2}\sqrt{\log(6n^3)}$ with
+$\kappa>\kappa_0$. That the spectral criterion \emph{fails} below order $n^{3/2}$ is a
+heuristic. It is supported by the observation that $\lmax(K_s)$ is then dominated by
+order-one fluctuations of sparse rows, by the numerical sweep, and by what is known for
+uniform random 3-SAT. We have not proved it. We also did not test the satisfiable regime
+$\Delta<\Delta_0$.
+
+\section{Numerical evidence}\label{sec:exp}
+
+\paragraph{Validation of the theorem's ingredients} (\texttt{validate\_theorem.py}).
+Exact enumeration over all $3^4$ retention/sign patterns of a Pasch piece, for five values
+of $\rho$, confirms $\mathbb EX_P=0$, $\mathbb EX_P^2=\rho^2I$ and $\|X_P\|\le2$; exact
+enumeration over the eight sign patterns confirms $\mathbb EJ_\ell^2=2I$ and
+$\|J_\ell\|=2$. On $236$ random partial $\mathrm{PG}$ formulas with $n\in\{7,15\}$, the
+value of~\eqref{eq:crit} never exceeded the true minimum of $U$, found by exhaustive search
+over all assignments (smallest gap $0.88$). In $12$ retention-model samples with
+$n\in\{255,511,1023\}$ and $\delta=0.01$, every quantity in (a)--(c) was within its bound.
 
 \input{sparse-results.tex}
 
-\section{Summary and open problems}
+\section{Comparison with prior work}\label{sec:prior}
 
-For random signed subsets of the lines of $\mathrm{PG}(t-1,2)$ there are three regimes:
-\begin{itemize}
-\item $m\lesssim4.2n$: satisfiable with substantial probability (empirically);
-\item $6n\le m\ll n^{3/2}$: unsatisfiable with high probability; exponentially hard for
-  resolution and CDCL at constant density (Theorem~\ref{thm:res}); the spectral criterion
-  fails (experiments);
-\item $m\gtrsim c\,n^{3/2}$: the spectral criterion certifies unsatisfiability in
-  polynomial time.
-\end{itemize}
-This is the same picture as for uniform random 3-SAT. Whether \emph{any} polynomial-time
-algorithm refutes such formulas for $n\ll m\ll n^{3/2}$ is the Steiner-line analogue of
-Feige's random 3-SAT hypothesis~\cite{feige}, and is open. Natural next steps:
-(i) extend Theorem~\ref{thm:res} to growing $\Delta=n^{\delta}$, for which the local
-Pasch-type configurations must be handled more carefully;
-(ii) sum-of-squares or Sherali--Adams lower bounds for this family, which would show that
-the spectral threshold $n^{3/2}$ cannot be lowered by those stronger methods;
-(iii) an exact-certificate version of the sparse criterion.
+\noindent\emph{Caveat.} The network policy of the environment in which this draft was
+prepared blocked arxiv.org, dagstuhl.de and the conference site, so items marked
+``not read'' were \emph{not} read by us. Their existence and bibliographic details were
+reported by an independent collaborator. No novelty is claimed on the basis of failing to
+find a match.
 
-\begin{thebibliography}{9}
-\bibitem{bsw}
-E.~Ben-Sasson and A.~Wigderson.
-\newblock Short proofs are narrow---resolution made simple.
-\newblock \emph{Journal of the ACM}, 48(2):149--169, 2001.
+\medskip
+\noindent\begin{tabular}{p{0.27\textwidth}p{0.68\textwidth}}
+\toprule
+Work & Relation to this note\\\midrule
+Chv\'atal--Szemer\'edi~\cite{cs}; Ben-Sasson--Wigderson~\cite{bsw} &
+Exponential resolution lower bounds for uniform random 3-SAT at constant density, via
+expansion. Theorem~\ref{thm:res} is the same method for random sub-families of an
+arbitrary STS; the only change is the counting in Lemma~\ref{lem:exp}, which must cope with
+the fact that two points determine a line. Our density exponent is worse.\\
+Goerdt--Krivelevich~\cite{gk}; Coja-Oghlan--Goerdt--Lanka~\cite{cgl}; Feige--Ofek~\cite{fo};
+Allen--O'Donnell--Witmer~\cite{aow} &
+Spectral (strong) refutation of uniform random 3-SAT once $m\gtrsim n^{3/2}$ up to
+logarithmic factors. Theorem~\ref{thm:spec} is a specialization of this approach to random
+$\mathrm{PG}$ sub-supports. Possible differences, \emph{subject to checking these papers}:
+the flattened matrix is block diagonal with $d\times d$ blocks, its summands are explicit
+independent Pasch pieces, and the result is non-asymptotic with explicit constants and only
+a $\sqrt{\log n}$ factor in the threshold.\\
+d'Orsi--Trevisan~\cite{dt} & Refutation of random CSPs via Ihara--Bass-type identities, removing
+logarithmic factors for uniform models. Likely stronger than Theorem~\ref{thm:spec} in its
+own model; its applicability to structured STS supports is unknown to us.\\
+Chan--d'Orsi--Xu, arXiv:2604.27336 (2026; not read) & Strong refutation of random CSPs
+without literals. Our model has random literals, so the settings differ, but the
+techniques may overlap. Must be read before any claim.\\
+Olson--Soundy--Schroeder, arXiv:2611.14738 (2026; not read) & 3-CNF formulas generated from
+\emph{partial} Steiner triple systems, presented at Pragmatics of SAT 2026. This is the
+closest work by subject. We do not know whether it contains results overlapping
+Theorems~\ref{thm:res} or~\ref{thm:spec}; this must be checked first.\\
+Scheder~\cite{scheder} (not re-read) & Unsatisfiable \emph{linear} CNF formulas must be large
+and complex, as functions of the clause width $k$. Our formulas are linear 3-CNFs; our
+results concern random sub-families at fixed $k=3$, not worst-case size as a function of
+$k$.\\
+\bottomrule
+\end{tabular}
 
-\bibitem{cs}
-V.~Chv\'atal and E.~Szemer\'edi.
-\newblock Many hard examples for resolution.
-\newblock \emph{Journal of the ACM}, 35(4):759--768, 1988.
+\medskip
+\noindent\emph{Novelty status.} Unknown. Theorem~\ref{thm:res} is very likely a routine
+adaptation. Theorem~\ref{thm:spec} with the Pasch-piece proof and its explicit constant
+$\kappa_0$ is the most plausible candidate for a small new contribution, \emph{if} the
+items above do not already contain it.
 
-\bibitem{feige}
-U.~Feige.
-\newblock Relations between average case complexity and approximation complexity.
-\newblock In \emph{Proc.\ 34th ACM STOC}, pages 534--543, 2002.
+\section{Open problems}
+(i) Transfer Theorem~\ref{thm:spec} to the fixed-$m$ model, and to balanced literal
+signings, which need a martingale replacement for independence.
+(ii) Improve the exponent of $\Delta$ in Theorem~\ref{thm:res}, or prove a growing-density
+version that handles Pasch configurations at $\Delta\asymp n^{1/4}$.
+(iii) Prove a matching limitation, for example sum-of-squares lower bounds for this family
+below $n^{3/2}$.
+
+\begin{thebibliography}{99}
+\bibitem{aow} S.~R. Allen, R.~O'Donnell, D.~Witmer. How to refute a random CSP.
+\emph{Proc.\ FOCS}, 2015.
+\bibitem{bsw} E.~Ben-Sasson, A.~Wigderson. Short proofs are narrow---resolution made simple.
+\emph{J.\ ACM} 48(2):149--169, 2001.
+\bibitem{cs} V.~Chv\'atal, E.~Szemer\'edi. Many hard examples for resolution.
+\emph{J.\ ACM} 35(4):759--768, 1988.
+\bibitem{cgl} A.~Coja-Oghlan, A.~Goerdt, A.~Lanka. Strong refutation heuristics for random
+$k$-SAT. \emph{Combin.\ Probab.\ Comput.} 16(1):5--28, 2007.
+\bibitem{dt} T.~d'Orsi, L.~Trevisan. A Ihara--Bass formula for non-Boolean matrices and
+strong refutations of random CSPs. \emph{Proc.\ CCC}, 2023.
+\bibitem{fo} U.~Feige, E.~Ofek. Easily refutable subformulas of large random 3CNF formulas.
+\emph{Theory of Computing} 3:25--43, 2007.
+\bibitem{gk} A.~Goerdt, M.~Krivelevich. Efficient recognition of random unsatisfiable
+$k$-SAT instances by spectral methods. \emph{Proc.\ STACS}, 2001.
+\bibitem{scheder} D.~Scheder. Unsatisfiable linear CNF formulas are large and complex.
+\emph{Proc.\ STACS}, 2010.
+\bibitem{tropp} J.~A. Tropp. User-friendly tail bounds for sums of random matrices.
+\emph{Found.\ Comput.\ Math.} 12(4):389--434, 2012.
 \end{thebibliography}
 \end{document}

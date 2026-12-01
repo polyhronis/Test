@@ -1,54 +1,67 @@
 \paragraph{Spectral threshold.}
 For each $n$ and each $c$ we drew three formulas $\mathcal F(t,\lfloor c\,n^{3/2}\rceil)$ and
-evaluated the right side of~\eqref{eq:sparse} with exact (floating-point) eigenvalues.
-These numbers locate the threshold; they are not certificates, but certificates can be
-produced exactly as in the companion note when the margin is positive.
+evaluated the right side of~\eqref{eq:crit} with floating-point eigenvalues
+(\texttt{numpy.linalg.eigvalsh}). A positive value is reported as \emph{numerically
+positive}: it is not a certificate, since no rounding-error bound was checked. A nonpositive
+value means only that the criterion is inconclusive (UNKNOWN), not that the formula is
+satisfiable.
 \begin{table}[h]\centering
 \begin{tabular}{rrrrl}\toprule
 $n$ & $c$ & $m$ & $m/n$ & lower bound on $\min_x U(x)$ (3 seeds)\\\midrule
-127 & 0.25 & 358 & 2.8 & -112, -102, -115 \quad ---\\
-127 & 0.50 & 716 & 5.6 & -126, -125, -125 \quad ---\\
-127 & 0.75 & 1073 & 8.4 & -130, -132, -136 \quad ---\\
-127 & 1.00 & 1431 & 11.3 & -130, -123, -121 \quad ---\\
-127 & 1.25 & 1789 & 14.1 & -108, -105, -106 \quad ---\\
-127 & 1.50 & 2147 & 16.9 & -114, -98, -98 \quad ---\\
-255 & 0.25 & 1018 & 4.0 & -272, -270, -268 \quad ---\\
-255 & 0.50 & 2036 & 8.0 & -306, -292, -287 \quad ---\\
-255 & 0.75 & 3054 & 12.0 & -293, -308, -310 \quad ---\\
-255 & 1.00 & 4072 & 16.0 & -253, -264, -270 \quad ---\\
-255 & 1.25 & 5090 & 20.0 & -240, -229, -227 \quad ---\\
-255 & 1.50 & 6108 & 24.0 & -188, -181, -175 \quad ---\\
-255 & 2.00 & 8144 & 31.9 & -86, -84, -70 \quad ---\\
-255 & 2.50 & 10180 & 39.9 & 41, 62, 68 \quad \textbf{certified}\\
-511 & 0.25 & 2888 & 5.7 & -658, -675, -668 \quad ---\\
-511 & 0.50 & 5776 & 11.3 & -690, -693, -692 \quad ---\\
-511 & 0.75 & 8663 & 17.0 & -642, -639, -643 \quad ---\\
-511 & 1.00 & 11551 & 22.6 & -527, -534, -538 \quad ---\\
-511 & 1.25 & 14439 & 28.3 & -445, -460, -420 \quad ---\\
-511 & 1.50 & 17327 & 33.9 & -262, -270, -265 \quad ---\\
-511 & 2.00 & 23103 & 45.2 & 100, 50, 56 \quad \textbf{certified}\\
-511 & 2.50 & 28878 & 56.5 & 442, 440, 466 \quad \textbf{certified}\\
-511 & 3.00 & 34654 & 67.8 & 915, 877, 898 \quad \textbf{certified}\\
-1023 & 0.25 & 8180 & 8.0 & -1657, -1642, -1658 \quad ---\\
-1023 & 0.50 & 16360 & 16.0 & -1624, -1652, -1665 \quad ---\\
-1023 & 0.75 & 24540 & 24.0 & -1416, -1356, -1421 \quad ---\\
-1023 & 1.00 & 32720 & 32.0 & -1076, -1054, -1061 \quad ---\\
-1023 & 1.25 & 40900 & 40.0 & -653, -647, -660 \quad ---\\
-1023 & 1.50 & 49080 & 48.0 & -180, -148, -143 \quad ---\\
-1023 & 2.00 & 65440 & 64.0 & 919, 935, 941 \quad \textbf{certified}\\
-1023 & 2.50 & 81800 & 80.0 & 2139, 2162, 2171 \quad \textbf{certified}\\
-1023 & 3.00 & 98160 & 96.0 & 3350, 3363, 3420 \quad \textbf{certified}\\
-\bottomrule\end{tabular}\caption{Spectral criterion on random partial Steiner-line formulas, $m=c\,n^{3/2}$.}\label{tab:spec}\end{table}
-The threshold constant $c^*$ (all three seeds certified) is: $n=127$: not reached for $c\le1.50$; $n=255$: $2.00<c^*\le2.50$ ($m^*/n\approx32$--$40$); $n=511$: $1.50<c^*\le2.00$ ($m^*/n\approx34$--$45$); $n=1023$: $1.50<c^*\le2.00$ ($m^*/n\approx48$--$64$). In units of clause density the threshold keeps growing with $n$, consistent with the $n^{3/2}$ scaling.
+127 & 0.25 & 358 & 2.8 & -112, -102, -115 \quad nonpositive\\
+127 & 0.50 & 716 & 5.6 & -126, -125, -125 \quad nonpositive\\
+127 & 0.75 & 1073 & 8.4 & -130, -132, -136 \quad nonpositive\\
+127 & 1.00 & 1431 & 11.3 & -130, -123, -121 \quad nonpositive\\
+127 & 1.25 & 1789 & 14.1 & -108, -105, -106 \quad nonpositive\\
+127 & 1.50 & 2147 & 16.9 & -114, -98, -98 \quad nonpositive\\
+255 & 0.25 & 1018 & 4.0 & -272, -270, -268 \quad nonpositive\\
+255 & 0.50 & 2036 & 8.0 & -306, -292, -287 \quad nonpositive\\
+255 & 0.75 & 3054 & 12.0 & -293, -308, -310 \quad nonpositive\\
+255 & 1.00 & 4072 & 16.0 & -253, -264, -270 \quad nonpositive\\
+255 & 1.25 & 5090 & 20.0 & -240, -229, -227 \quad nonpositive\\
+255 & 1.50 & 6108 & 24.0 & -188, -181, -175 \quad nonpositive\\
+255 & 2.00 & 8144 & 31.9 & -86, -84, -70 \quad nonpositive\\
+255 & 2.50 & 10180 & 39.9 & 41, 62, 68 \quad \textbf{num.\ positive}\\
+511 & 0.25 & 2888 & 5.7 & -658, -675, -668 \quad nonpositive\\
+511 & 0.50 & 5776 & 11.3 & -690, -693, -692 \quad nonpositive\\
+511 & 0.75 & 8663 & 17.0 & -642, -639, -643 \quad nonpositive\\
+511 & 1.00 & 11551 & 22.6 & -527, -534, -538 \quad nonpositive\\
+511 & 1.25 & 14439 & 28.3 & -445, -460, -420 \quad nonpositive\\
+511 & 1.50 & 17327 & 33.9 & -262, -270, -265 \quad nonpositive\\
+511 & 2.00 & 23103 & 45.2 & 100, 50, 56 \quad \textbf{num.\ positive}\\
+511 & 2.50 & 28878 & 56.5 & 442, 440, 466 \quad \textbf{num.\ positive}\\
+511 & 3.00 & 34654 & 67.8 & 915, 877, 898 \quad \textbf{num.\ positive}\\
+1023 & 0.25 & 8180 & 8.0 & -1657, -1642, -1658 \quad nonpositive\\
+1023 & 0.50 & 16360 & 16.0 & -1624, -1652, -1665 \quad nonpositive\\
+1023 & 0.75 & 24540 & 24.0 & -1416, -1356, -1421 \quad nonpositive\\
+1023 & 1.00 & 32720 & 32.0 & -1076, -1054, -1061 \quad nonpositive\\
+1023 & 1.25 & 40900 & 40.0 & -653, -647, -660 \quad nonpositive\\
+1023 & 1.50 & 49080 & 48.0 & -180, -148, -143 \quad nonpositive\\
+1023 & 2.00 & 65440 & 64.0 & 919, 935, 941 \quad \textbf{num.\ positive}\\
+1023 & 2.50 & 81800 & 80.0 & 2139, 2162, 2171 \quad \textbf{num.\ positive}\\
+1023 & 3.00 & 98160 & 96.0 & 3350, 3363, 3420 \quad \textbf{num.\ positive}\\
+\bottomrule\end{tabular}\caption{Numerical value of the criterion~\eqref{eq:crit} (lower bound on violated clauses if exact) on fixed-$m$ random PG sub-families, $m=\mathrm{round}(c\,n^{3/2})$.}\label{tab:spec}\end{table}
+Smallest grid value $c$ with all three seeds numerically positive: $n=127$: not reached for $c\le1.50$; $n=255$: $2.00<c^*\le2.50$ ($m^*/n\approx32$--$40$); $n=511$: $1.50<c^*\le2.00$ ($m^*/n\approx34$--$45$); $n=1023$: $1.50<c^*\le2.00$ ($m^*/n\approx48$--$64$). These are observations on a coarse grid with three seeds, not estimates of an asymptotic constant; for $n=127$ the grid stops at the complete system ($c\approx1.86$).
 
 \paragraph{CDCL effort.}
 CaDiCaL 1.5.3 (via PySAT), timeout 300\,s, three seeds per cell; satisfying models were
-checked against the clauses. Entries are the median number of conflicts (TO = timeout).
+checked against the clauses. Entries are the median number of conflicts; TO means the
+solver hit the time limit, which is neither SAT nor UNSAT. These are observations at four
+sizes and three seeds; they do not establish an asymptotic growth rate.
 \begin{table}[h]\centering
 \begin{tabular}{rrlll}\toprule
 $m/n$ & $n$ & partial Steiner & uniform 3-SAT & results\\\midrule
 6 & 63 & 129 & 51 & UNSAT\\
 6 & 127 & 836 & 382 & UNSAT\\
 6 & 255 & 13000 & 8800 & UNSAT\\
-6 & 511 & TO (1/1) & 2542405 & TIMEOUT/UNSAT\\
+6 & 511 & TO (3/3) & 1743600 & TIMEOUT/UNSAT\\
+10 & 63 & 53 & 29 & UNSAT\\
+10 & 127 & 208 & 74 & UNSAT\\
+10 & 255 & 1881 & 581 & UNSAT\\
+10 & 511 & 45846 & 19040 & UNSAT\\
+20 & 127 & 51 & 18 & UNSAT\\
+20 & 255 & 175 & 93 & UNSAT\\
+20 & 511 & 2095 & 542 & UNSAT\\
+40 & 255 & 62 & 24 & UNSAT\\
+40 & 511 & 192 & 118 & UNSAT\\
 \bottomrule\end{tabular}\caption{CDCL conflicts on partial Steiner-line formulas vs.\ uniform random 3-SAT with the same $n,m$.}\label{tab:cdcl}\end{table}
