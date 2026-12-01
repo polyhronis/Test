@@ -190,6 +190,16 @@
    "result": "TIMEOUT",
    "seconds": 300.0,
    "conflicts": null
+  },
+  {
+   "family": "uniform",
+   "n": 511,
+   "m": 3066,
+   "density": 6,
+   "seed": 1,
+   "result": "UNSAT",
+   "seconds": 212.702163784,
+   "conflicts": 2542405
   }
  ]
 }
