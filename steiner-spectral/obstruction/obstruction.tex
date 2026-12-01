@@ -47,10 +47,11 @@ of a 3-CNF formula, with independent uniform literal signs. A companion note giv
 explicit spectral criterion certifying unsatisfiability of such formulas. It is built
 from $n$ block matrices $K_s$ of size $(n-1)/2$, one per point, each an edge-disjoint sum
 of signed triangles indexed by the lines of a quotient geometry. We prove that, with high probability over the random \emph{support} alone, this
-criterion fails \emph{for every choice of literal signs} whenever
-$m\le(\frac1{12}-\varepsilon)\,n^{3/2}(\log n/\log\log n)^{1/4}$, in particular for every
-$m=\Theta(n^{3/2})$. With independent uniform signs the formulas are, moreover,
-unsatisfiable with high probability. The
+criterion fails \emph{for every choice of literal signs}, for any fixed $\alpha_0>0$ and
+$\varepsilon\in(0,\frac1{12})$, throughout the range
+$\alpha_0n^{3/2}\le m\le(\frac1{12}-\varepsilon)\,n^{3/2}(\log n/\log\log n)^{1/4}$; in
+particular for every $m=\Theta(n^{3/2})$. In this range, with independent uniform signs,
+the formulas are moreover unsatisfiable with high probability. The
 cause is local: in almost every block, a quotient-subspace
 argument finds an induced signed star with $\Theta(\log n/\log\log n)$ edges, which
 forces $\lmax(K_s)\gtrsim\frac18\sqrt{\log n/\log\log n}$ for every signing. Conversely,
@@ -127,7 +128,7 @@ The criterion \emph{succeeds} if $\Phi>0$; it then certifies unsatisfiability.
 \end{proposition}
 
 \begin{proof}
-Expanding $\prod_{v\in\ell}(1-\alpha_{\ell v}x_v)/2$ gives
+Expanding $\prod_{v\in\ell}\frac{1-\alpha_{\ell v}x_v}2$ for each clause and summing gives
 $8U=m-h\cdot x+\frac12x^{\mathsf T}Jx-T$, where $T=\sum_\ell\tau_\ell\prod_{v\in\ell}x_v$.
 Here $h\cdot x\le H$ and $x^{\mathsf T}Jx\ge-nu$. With
 $L_s=\sum_{\{a,b\}\in P_s}\tau(a,b)x_ax_b$ we have $3T=\sum_sx_sL_s$, hence
@@ -176,8 +177,8 @@ $\{0,3\},\{1,2\}$ for $K_{[a][b]}$, $\{0,2\},\{1,3\}$ for $K_{[a][c]}$ and $\{0,
 for $K_{[b][c]}$.
 \begin{enumerate}
 \item[(i)] \emph{(Deterministic, every signing.)} If exactly two lifts are present and they
-form a lift pair, then $X_P$ has exactly one nonzero entry: the one belonging to that pair,
-equal to $\pm\frac12$. Its position depends only on which lifts are present. If neither lift
+form a lift pair, then $X_P$ has exactly one nonzero unordered edge (a symmetric pair of
+entries): the one belonging to that pair, with weight $\pm\frac12$. Its position depends only on which lifts are present. If neither lift
 pair of an entry is fully present, that entry is $0$ for every signing.
 \item[(ii)] \emph{(Bernoulli model, support only.)} In $\mathcal R_\rho$ the retention
 indicators of distinct lines are independent, so for fixed $s$ the retention patterns of
@@ -296,7 +297,7 @@ single coset $a+W_0$, and each coset outside $W_0$ contains exactly $h/2$ trials
 successes. On $G_1$, let $i$ be the first such center in a fixed order, and select
 uniformly at random (with independent auxiliary randomness) $k$ of its successful trials.
 Let $N$ be the set of the $k$ neighbors of $i$ through the selected successes: the
-endpoint, determined by the support, of the unique nonzero entry of each selected piece.
+endpoint, determined by the support, of the unique nonzero edge of each selected piece.
 Let $G_2$ be the event that the selected trials lie in distinct cosets of $W_0$. Let $G_3$
 be the support event that, for every two vertices of $N$, neither lift pair of the
 corresponding entry is fully present. On $G_1\cap G_2\cap G_3$, for \emph{every} signing,
@@ -369,9 +370,11 @@ from the first-moment bound in Section~\ref{sec:setting}.
 (i) The obstruction is specific to the \emph{untrimmed} criterion: it is driven by
 $O(\log n/\log\log n)$-degree vertices of sparse blocks, exactly the vertices that trimming
 or regularization~\cite{fo,llv} would remove. Whether a trimmed version of~\eqref{eq:crit}
-succeeds at $m=\Theta(n^{3/2})$ is open.
-(ii) The constant $\frac1{12}$ and the exponent $\frac14$ come from the choices $k\approx
-g/16$ and $h\approx d^{1/8}$. We have not tried to optimize them.
+succeeds at $m=\Theta(n^{3/2})$ is not resolved here.
+(ii) The constant $\frac1{12}$ comes from the conservative choices $k\approx g/16$ and
+$h\approx d^{1/8}$, which we have not tried to optimize. The exponent $\frac14$ of $g$
+comes from taking two square roots: the star gives $\lmax(K_s)\approx\sqrt k$, and the
+cubic penalty in~\eqref{eq:crit} is the square root of $\sum_s\lmax(K_s)$.
 \end{remark}
 
 \section{A sufficient condition}
@@ -400,15 +403,16 @@ The total is at most $(3n+n^2/2)e^{-L}\le n^2e^{-L}=\delta$ for $n\ge7$.
 \end{proof}
 
 \begin{corollary}[Fixed-$m$ sufficient condition]\label{cor:suff}
-Let $F\sim\mathcal F_m$, $\rho=m/M$, $\delta\in(0,1)$ and $L=\log(3n^2\sqrt m/\delta)$.
+Let $n\ge7$, $1\le m\le M-1$, $F\sim\mathcal F_m$, $\rho=m/M$, $\delta\in(0,1)$ and
+$L=\log(3n^2\sqrt m/\delta)$.
 With probability at least $1-\delta$, the criterion with exact eigenvalues gives, for every
 assignment,
 \[
 8U(x)\ \ge\ m-(1+\sqrt2)\,n\sqrt{\rho dL}-\tfrac43nL
 -\sqrt{\tfrac{nm}3+\tfrac{n^2d}9\bigl(\rho\sqrt{(d-1)L}+\tfrac43L\bigr)} .
 \]
-If $\delta=1/n$ and $\rho\sqrt{n/L}\ge\kappa>\kappa_0:=\frac12(\sqrt2+\sqrt{2+32/3})\approx
-2.487$, the right side is at least
+Fix $\kappa>\kappa_0:=\frac12(\sqrt2+\sqrt{2+32/3})\approx2.486619823$ independent of $n$.
+If $\delta=1/n$ and $\rho\sqrt{n/L}\ge\kappa$, the right side is at least
 $(1-\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}-o(1))\,m$. So the criterion succeeds and certifies
 that every assignment violates at least $(1-\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}-o(1))\,m/8$
 clauses (strong refutation). Here $L\le\log(3n^4)$, so it suffices that
@@ -419,20 +423,26 @@ $m\ge\frac{\kappa}{6}n^{1/2}(n-1)\sqrt{\log(3n^4)}$.
 Apply Theorem~\ref{thm:suff} with $\delta'=\delta/(3\sqrt m)$ and use
 Lemma~\ref{lem:binom}. Substitute the bounds into~\eqref{eq:crit}: $H\le n\sqrt{2\rho dL}+
 \frac23nL$ and $\frac n2\lmax(-J)\le n\sqrt{\rho dL}+\frac23nL$. For the asymptotic claim,
-with $m=\rho M$ and $\kappa_n=\rho\sqrt{n/L}\ge\kappa$, the terms
-$(1+\sqrt2)n\sqrt{\rho dL}/m$, $nL/m$ and $\sqrt{nm/3}/m$ are $o(1)$, while
-$\frac{n^2d\rho\sqrt{(d-1)L}/9}{m^2}\to\sqrt2/\kappa_n$ and
-$\frac{n^2d\cdot\frac43L/9}{m^2}\to\frac8{3\kappa_n^2}$. Both are decreasing in $\kappa_n$, and
-$1-\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}>0$ iff $\kappa^2-\sqrt2\kappa-\frac83>0$.
+with $m=\rho M$ and $\kappa_n:=\rho\sqrt{n/L}\ge\kappa$, the terms
+$(1+\sqrt2)n\sqrt{\rho dL}/m$, $nL/m$ and $\sqrt{nm/3}/m$ are $o(1)$ (each is at most a
+constant depending only on $\kappa$ times a negative power of $n/L$), while
+\[
+\frac{n^2d\rho\sqrt{(d-1)L}/9}{m^2}=(1+o(1))\frac{\sqrt2}{\kappa_n}\le(1+o(1))\frac{\sqrt2}{\kappa},
+\qquad
+\frac{n^2d\cdot\frac43L/9}{m^2}=(1+o(1))\frac8{3\kappa_n^2}\le(1+o(1))\frac8{3\kappa^2}.
+\]
+Finally, $1-\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}>0$ iff $\kappa^2-\sqrt2\kappa-\frac83>0$, i.e.\
+iff $\kappa>\kappa_0$.
 \end{proof}
 
 \paragraph{The gap.} Theorem~\ref{thm:main} and Corollary~\ref{cor:suff} show that the
-criterion fails (for every signing) when
-\[m\le(\tfrac1{12}-\varepsilon)\,n^{3/2}(\log n/\log\log n)^{1/4},\]
-and succeeds (for random signs) when
+criterion fails with high probability, for every signing, for any fixed $\alpha_0>0$ and
+$\varepsilon\in(0,\frac1{12})$, throughout
+\[\alpha_0n^{3/2}\le m\le(\tfrac1{12}-\varepsilon)\,n^{3/2}(\log n/\log\log n)^{1/4},\]
+and succeeds with high probability (for random signs) when
 \[m\ge(\tfrac{\kappa_0}6+\varepsilon)\,n^{3/2}\sqrt{\log(3n^4)}.\]
-Closing this
-gap between $(\log n/\log\log n)^{1/4}$ and $(\log n)^{1/2}$ is open.
+Closing the gap between $(\log n/\log\log n)^{1/4}$ and $(\log n)^{1/2}$ is not resolved
+here.
 
 \section{Finite-sample data (illustrative)}\label{sec:data}
 
@@ -491,16 +501,21 @@ them. Novelty remains provisional pending expert and literature review.
 \section{Reproducibility and exact checks}\label{app:repro}
 Directory \texttt{steiner-spectral/obstruction/}:
 \begin{itemize}
-\item \texttt{check\_obstruction.py} $\to$ \texttt{check\_obstruction.json}. Exact checks of:
-the quotient partition and lifts for all pivots, $t=3,\dots,7$
-(Lemma~\ref{lem:quot}); the piece decomposition $K_s=\sum_PX_P$ in exact rational
-arithmetic on $696$ blocks of random sparse instances; the local probabilities
-$4\rho^2(1-\rho)^2$ and $2\rho^2-\frac32\rho^4$ and the moments $\mathbb EX_P=0$,
-$\mathbb EX_P^2=\rho^2I$ for several $\rho$ (Fractions, all $3^4$ patterns); the support-only versions of these facts for all $16$ sign patterns
-(Lemma~\ref{lem:pieces}(i),(ii)); the subspace and
-coset facts used in Proposition~\ref{prop:one}, for quotients $\F^3,\dots,\F^8$; the signed
-star eigenvalue $\sqrt k/2$; and the binomial bound of Lemma~\ref{lem:binom} (exact for
-$M<120$, log-gamma for $M$ up to $10^8$).
+\item \texttt{check\_obstruction.py} $\to$ \texttt{check\_obstruction.json}.
+\emph{Exact} checks (integer, combinatorial and \texttt{Fraction} arithmetic):
+the quotient partition and lifts for all pivots, $t=3,\dots,7$ (Lemma~\ref{lem:quot}); the
+piece decomposition $K_s=\sum_PX_P$ on $696$ blocks of random sparse instances; the local
+probabilities $4\rho^2(1-\rho)^2$ and $2\rho^2-\frac32\rho^4$ and the moments
+$\mathbb EX_P=0$, $\mathbb EX_P^2=\rho^2I$ for several $\rho$ (all $3^4$ patterns); the
+support-only facts of Lemma~\ref{lem:pieces}(i),(ii) for all retention patterns and all
+$16$ sign patterns; the subspace and coset facts of Proposition~\ref{prop:one} for
+quotients $\F^3,\dots,\F^8$; and the binomial bound of Lemma~\ref{lem:binom} for all
+$1\le m<M<120$.
+\emph{Numerical} checks (floating point): the binomial bound for $M\in\{10^4,10^6,10^8\}$
+via log-gamma, with a positive margin; and the signed-star eigenvalue $\sqrt k/2$ via
+\texttt{numpy.linalg.eigvalsh} (tolerance $10^{-12}$, one seeded signing for each
+$k=1,\dots,39$). The star identity for all signings is proved analytically by diagonal
+sign switching.
 \item \texttt{finite\_sample.py} $\to$ \texttt{finite\_sample.json}: Table~\ref{tab:fs}.
 \end{itemize}
 

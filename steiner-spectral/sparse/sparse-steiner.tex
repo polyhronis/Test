@@ -243,7 +243,7 @@ The inequality remains true when each eigenvalue is replaced by any upper bound 
 \end{proposition}
 
 \begin{proof}
-Expanding $\prod_{v\in\ell}(1-\alpha_{\ell v}x_v)/2$ over present lines gives
+Expanding $\prod_{v\in\ell}\frac{1-\alpha_{\ell v}x_v}2$ over present lines gives
 $8U=m-h\cdot x+\frac12x^{\mathsf T}Jx-T$ with $T=\sum_\ell\tau_\ell\prod_{v\in\ell}x_v$, and
 $h\cdot x\le H$, $x^{\mathsf T}Jx\ge-n\lmax(-J)$. With
 $L_s=\sum_{\{a,b\}\in P_s}\tau(a,b)x_ax_b$, each present line is counted at each of its
@@ -422,11 +422,13 @@ certifies unsatisfiability once $m$ is of order $n^{3/2}\sqrt{\log n}$, with the
 constant of Corollary~\ref{cor:spec}. The complementary \emph{failure} statement, which an
 earlier version of this note listed as a heuristic, is now a theorem in the separate paper
 \emph{A Spectral Obstruction in Random Projective-Steiner 3-SAT}
-(\texttt{steiner-spectral/obstruction/obstruction.pdf}). For fixed-$m$ supports with
-$m\le(\frac1{12}-\varepsilon)n^{3/2}(\log n/\log\log n)^{1/4}$, the criterion fails with
+(\texttt{steiner-spectral/obstruction/obstruction.pdf}). For fixed-$m$ supports, for any
+fixed $\alpha_0>0$ and $\varepsilon\in(0,\frac1{12})$, throughout
+$\alpha_0n^{3/2}\le m\le(\frac1{12}-\varepsilon)n^{3/2}(\log n/\log\log n)^{1/4}$, the
+criterion fails with
 high probability, simultaneously for every literal signing, because almost every block
 $K_s$ contains an induced signed star with about $\frac1{16}\log n/\log\log n$ edges. The
-gap between $(\log n/\log\log n)^{1/4}$ and $\sqrt{\log n}$ is open. We did not test the
+gap between $(\log n/\log\log n)^{1/4}$ and $\sqrt{\log n}$ is not resolved here. We did not test the
 satisfiable regime $\Delta<\Delta_0$.
 
 \section{Numerical evidence}\label{sec:exp}
