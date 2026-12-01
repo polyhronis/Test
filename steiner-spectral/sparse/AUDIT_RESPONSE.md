@@ -34,3 +34,7 @@ Points I would most like challenged: (i) the use of λ_max(Y) ≤ R = 2 for −�
 pieces; (ii) the claim that the four lifted lines of distinct quotient lines are disjoint (independence);
 (iii) the limit constants in Corollary 7; (iv) whether AOW / d'Orsi–Trevisan / Chan–d'Orsi–Xu already
 cover random sub-supports of PG with comparable constants.
+
+## Addendum
+
+Corollary 8 (fixed-m model): by conditioning the retention model on its mode m (probability >= 1/(M+1)), Theorem 6 (a)-(c) and the bound (5) hold for F(PG, m) with rho = m/(M+1) and L replaced by log(n^4/delta). This closes the fixed-m half of the former open problem (i).

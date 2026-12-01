@@ -31,7 +31,8 @@ of an earlier version is reflected here. Not peer reviewed.}}
 \emph{Proved here} (proofs not yet externally refereed): Proposition~\ref{prop:fm},
 Lemma~\ref{lem:exp}, Theorem~\ref{thm:res} (for random sub-families of \emph{any} Steiner
 triple system), Proposition~\ref{prop:crit}, Theorem~\ref{thm:spec} and
-Corollary~\ref{cor:spec} (for the projective geometry, retention model).
+Corollaries~\ref{cor:spec} and~\ref{cor:fixed} (for the projective geometry; retention and
+fixed-$m$ models).
 \emph{Numerical evidence only}: Section~\ref{sec:exp}.
 \emph{Heuristic}: the location of the spectral threshold for fixed-$m$ sub-families
 (Section~\ref{sec:heur}).
@@ -367,6 +368,31 @@ so the square-root term divided by $m$ tends to $\sqrt{\sqrt2/\kappa+8/(3\kappa^
 quantity is below $1$ iff $\kappa^2-\sqrt2\kappa-\frac83>0$, i.e.\ $\kappa>\kappa_0$.
 \end{proof}
 
+\begin{corollary}[Fixed-$m$ model]\label{cor:fixed}
+Let $F\sim\mathcal F(\mathrm{PG}(t-1,2),m)$ with $n\ge7$, put $\rho=m/(M+1)$, and let
+$L'=\log(n^4/\delta)$. With probability at least $1-\delta$, bounds (a)--(c) of
+Theorem~\ref{thm:spec} hold with $L$ replaced by $L'$, and hence~\eqref{eq:thm} holds with
+$L'$ in place of $L$ and the given $m$.
+\end{corollary}
+
+\begin{proof}
+In $\mathcal R(t,\rho)$, conditioned on $m$ lines being retained, the retained set is a
+uniform $m$-subset and the signs remain independent and uniform, so the conditional law is
+exactly $\mathcal F(\mathrm{PG}(t-1,2),m)$. With $\rho=m/(M+1)$, $m$ is a mode of
+$\mathrm{Bin}(M,\rho)$, since every mode lies in $\{\lceil(M+1)\rho\rceil-1,\lfloor(M+1)\rho\rfloor\}$.
+The largest of $M+1$ probabilities summing to $1$ is at least $1/(M+1)$, so
+$\Pr[m\text{ retained}]\ge1/(M+1)$. Run the proof of Theorem~\ref{thm:spec} for (a)--(c) with
+failure parameter $\delta'=\delta/(M+1)$; its $L$ becomes
+$\log(6n^2(M+1)/\delta)\le\log(n^4/\delta)$, because $6n^2(M+1)=n^4-n^3+6n^2\le n^4$ for
+$n\ge6$, and the Bernstein thresholds increase with $L$. Then
+$\Pr_{\mathcal F}[\text{failure}]\le\Pr_{\mathcal R}[\text{failure}]/\Pr[m\text{ retained}]
+\le\delta'(M+1)=\delta$.
+\end{proof}
+
+In particular, the conclusion of Corollary~\ref{cor:spec} holds in the fixed-$m$ model for
+$m=\lceil\frac\kappa6n^{3/2}\sqrt{\log n^5}\rceil$ with $\kappa>\kappa_0$; the only change
+is that $L$ becomes $\log(n^5)$ instead of $\log(6n^3)$.
+
 \begin{remark}
 (i) The bounds are conservative: in our Monte Carlo runs the observed values of
 $\max|h_v|$, $\lmax(-J)$ and the mean $\lmax(K_s)$ were $30$--$55\%$, $16$--$22\%$ and
@@ -378,8 +404,8 @@ which $rI-M$ is verified positive semidefinite by exact arithmetic (for example 
 $LDL^{\mathsf T}$ factorization, or by the residual test of the companion note) keeps the
 criterion valid, so the refutation can be checked with exact arithmetic. We do not analyse
 the bit complexity here.
-(iii) The theorem concerns the retention model. We have not transferred it to the fixed-$m$
-model, although the two models are expected to behave alike for $m=\Theta(\rho M)$.
+(iii) Corollary~\ref{cor:fixed} transfers the theorem to the fixed-$m$ model at the cost of
+replacing $\log(6n^2/\delta)$ by $\log(n^4/\delta)$.
 \end{remark}
 
 \section{Heuristic picture for fixed density}\label{sec:heur}
@@ -456,8 +482,8 @@ $\kappa_0$ is the most plausible candidate for a small new contribution, \emph{i
 items above do not already contain it.
 
 \section{Open problems}
-(i) Transfer Theorem~\ref{thm:spec} to the fixed-$m$ model, and to balanced literal
-signings, which need a martingale replacement for independence.
+(i) Transfer Theorem~\ref{thm:spec} to balanced literal signings, which need a martingale
+replacement for independence. (The fixed-$m$ transfer is Corollary~\ref{cor:fixed}.)
 (ii) Improve the exponent of $\Delta$ in Theorem~\ref{thm:res}, or prove a growing-density
 version that handles Pasch configurations at $\Delta\asymp n^{1/4}$.
 (iii) Prove a matching limitation, for example sum-of-squares lower bounds for this family
