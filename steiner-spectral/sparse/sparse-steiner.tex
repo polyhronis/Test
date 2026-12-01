@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}_2}
+
+\title{Sparse Random Steiner-Line 3-SAT:\\ Resolution Hardness and the Spectral Threshold}
+\author{Paul Apostolakis\thanks{Working draft, December 2026, companion to
+\emph{Exact Spectral Refutation Certificates for Signed Steiner-Triple 3-SAT Formulas}.
+Computations and drafting assisted by AI tools. Not peer reviewed; the proofs below have not
+been independently checked.}}
+\date{WORKING DRAFT}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The complete signed Steiner-line formulas of the companion note turned out to be easy for
+CDCL solvers. Here we study \emph{sparse} sub-families: $m$ lines of $\mathrm{PG}(t-1,2)$
+chosen at random, with random literal signs. We prove that for every constant clause density
+$\Delta\ge 6$ these formulas are unsatisfiable with high probability and require
+resolution refutations of size $\exp(\Omega(n/\Delta^{10}))$, by an expansion argument
+adapted to the additive structure of $\F^t$. Experimentally, CDCL effort grows
+exponentially in $n$ at fixed density, somewhat faster than for uniform random 3-SAT, while
+the spectral criterion of the companion note starts to succeed only once $m$ is of order
+$n^{3/2}$. The family thus reproduces the usual picture for random 3-SAT: an intermediate
+range of densities where the formulas are unsatisfiable but no known efficient method
+certifies it. Nothing here bears on P versus NP.
+\end{abstract}
+
+\section{The family}
+
+Let $n=2^t-1$, identify the variables with $V=\F^t\setminus\{0\}$, and let $\mathcal L$ be
+the set of $M=n(n-1)/6$ lines $\{a,b,a\oplus b\}$. For $m\le M$, let $\mathcal F(t,m)$ be
+the random formula obtained by choosing $m$ lines uniformly without replacement and giving
+each literal an independent uniform sign. Every pair of variables lies in at most one
+clause. We write $\Delta=m/n$ for the clause density. As a control we use uniform random
+3-SAT $\mathcal U(n,m)$: $m$ clauses on independent uniform triples of distinct variables,
+with independent signs.
+
+\section{Unsatisfiability}
+
+\begin{proposition}\label{prop:fm}
+For any fixed list of $m$ three-variable supports on $n$ variables with independent uniform
+signs, $\Pr[\text{satisfiable}]\le 2^n(7/8)^m$. In particular $\mathcal F(t,\Delta n)$ is
+unsatisfiable with probability $1-e^{-\Omega(n)}$ whenever $\Delta\ge6$.
+\end{proposition}
+
+\begin{proof}
+A fixed assignment satisfies each clause independently with probability $7/8$; take a union
+bound over the $2^n$ assignments. For $\Delta=6$, $2(7/8)^6<0.9$.
+\end{proof}
+
+\section{Expansion of random line sets}
+
+For a set $S$ of lines, let $N(S)$ be the set of points covered by $S$ and $\partial S$ the
+set of points covered by exactly one line of $S$. Counting incidences,
+$3|S|\ge|\partial S|+2(|N(S)|-|\partial S|)$, so
+\begin{equation}\label{eq:bd}
+|\partial S|\ \ge\ 2|N(S)|-3|S| .
+\end{equation}
+
+\begin{lemma}\label{lem:exp}
+Fix $\Delta>0$ and $\varepsilon\in(0,1/10]$, and let $r=n/(3(504\Delta)^5)$. With
+probability $1-O(1/n)$, every set $S$ of at most $r$ lines of $\mathcal F(t,\Delta n)$
+satisfies $|N(S)|>(3/2+\varepsilon)|S|$, and hence $|\partial S|>2\varepsilon|S|$.
+\end{lemma}
+
+\begin{proof}
+Put $\beta=3/2+\varepsilon$ and call $S$ \emph{bad} if $|N(S)|\le\beta|S|$. Lines meeting in
+a point are \emph{adjacent}; $N$ and $|S|$ are additive over the connected components of
+$S$, so if $S$ is bad then so is one of its components. It suffices to rule out bad
+\emph{connected} sets of size $2\le s\le r$. (Singletons have $3>\beta$ points.)
+
+\emph{Probability.} A given set of $s$ lines is entirely chosen with probability
+$\binom{M-s}{m-s}/\binom Mm\le(m/M)^s\le(7\Delta/n)^s$ for $n\ge7$.
+
+\emph{Counting.} Order the lines of a connected $S$ along a breadth-first traversal of a
+spanning tree of its adjacency graph: $L_1,\dots,L_s$, where each $L_i$ ($i\ge2$) passes
+through a point $p_i$ of its parent. Let $a_j$ be the number of $i\ge2$ for which $L_i$
+contributes exactly $j$ new points, $j\in\{0,1,2\}$, and put $A=a_0+a_1$. Then
+$|N(S)|=3+2a_2+a_1$ and $s=1+a_0+a_1+a_2$. The data determining $S$ are: the shape of the
+rooted plane tree ($\le4^s$ choices), the attachment point $p_i$ in the parent ($3$ each),
+the type $j$ ($3$ each), $L_1$ ($\le n^2$), each type-2 line (determined by $p_i$ and one
+new point: $\le n$), and each type-0 or type-1 line (determined by $p_i$ and one previously
+covered point, since in $\mathrm{PG}(t-1,2)$ two points determine a line: $\le3s$). Hence
+at most $36^s\,n^{2+a_2}(3s)^{A}$ connected sets have a given profile.
+
+\emph{Bad profiles have large $A$.} If $3+2a_2+a_1\le\beta s$, then using $a_1\le A$,
+$a_2=s-1-A$, we get $\beta A\ge(\beta-1)a_1+\beta a_0\ge(2-\beta)a_2+3-\beta$, which
+rearranges to
+\begin{equation}\label{eq:A}
+A\ \ge\ A_0(s):=\Bigl\lceil\tfrac{(1/2-\varepsilon)s+1}{2}\Bigr\rceil .
+\end{equation}
+For $s=2$ no bad set exists (two lines cover at least $5>2\beta$ points). For $s\ge3$,
+$A_0(s)\ge2$ and $A_0(s)\ge s/5$.
+
+\emph{Union bound.} Summing over the at most $s^2$ profiles, and using $n^{2+a_2-s}=n^{1-A}$
+and $3s\le n$,
+\[
+\mathbb E[\#\text{bad connected sets of size } s]\ \le\ s^2\,n\,(252\Delta)^s
+\Bigl(\frac{3s}{n}\Bigr)^{A_0(s)} .
+\]
+For $3\le s\le20$ this is $O_\Delta(n^{-1})$ since $A_0\ge2$. For $20<s\le\sqrt n$, using
+$A_0\ge s/5$, it is at most $s^2(C\Delta)^s n^{1-s/10}=O_\Delta(n^{-1-(s-20)/10})$, which sums
+to $O(n^{-1})$. For $\sqrt n<s\le r$ the choice of $r$ gives
+$252\Delta(3s/n)^{1/5}\le1/2$, so the term is at most $s^2n2^{-s}$, and these sum to
+$n^{4}2^{-\sqrt n}=o(n^{-1})$. Finally \eqref{eq:bd} gives
+$|\partial S|\ge2|N(S)|-3|S|>(2\beta-3)|S|=2\varepsilon|S|$.
+\end{proof}
+
+\begin{remark}
+The analogous lemma for uniform random 3-SAT has $n^{-A}$ replaced by roughly
+$n^{-2a_0-a_1}$, because a clause inside already-covered variables costs a factor $1/n$
+more there. In $\mathrm{PG}(t-1,2)$ two points determine the third, so dense local
+configurations are much more common: for example the expected number of Pasch
+configurations (four lines on six points) in $\mathcal F(t,\Delta n)$ is about
+$54\Delta^4/n$, against $O(\Delta^4/n^2)$ for uniform 3-SAT. This is why our exponent of
+$\Delta$ is weak and why ``with high probability'' only applies for $n\gg54\Delta^4$.
+\end{remark}
+
+\section{Resolution lower bound}
+
+\begin{theorem}\label{thm:res}
+Fix $\Delta\ge6$. With probability $1-o(1)$, $\mathcal F(t,\Delta n)$ is unsatisfiable,
+every resolution refutation of it has width at least $r/10=\Omega(n/\Delta^5)$, and every
+resolution refutation has size $\exp\bigl(\Omega(n/\Delta^{10})\bigr)$.
+\end{theorem}
+
+\begin{proof}
+Unsatisfiability is Proposition~\ref{prop:fm}. Assume the conclusion of
+Lemma~\ref{lem:exp} with $\varepsilon=1/10$.
+
+(i) \emph{Every set of at most $r$ clauses is satisfiable.} Each nonempty $S'\subseteq S$
+has a boundary variable. Remove a clause $D$ containing a boundary variable $x$, satisfy
+the rest by induction, then set $x$ to satisfy $D$; no other clause of $S$ contains $x$.
+
+(ii) \emph{Width.} Following Ben-Sasson and Wigderson~\cite{bsw}, let $\mu(C)$ be the least
+number of input clauses that imply $C$. Then $\mu=1$ on input clauses, $\mu$ is
+subadditive under resolution, and $\mu(\bot)>r$ by (i). Hence some clause $C$ of any
+refutation has $r/2<\mu(C)\le r$. Let $S$ be a minimum set of input clauses implying $C$.
+If a boundary variable $x$ of $S$ did not occur in $C$, take an assignment satisfying
+$S\setminus\{D\}$ but falsifying $C$, where $D$ is the clause containing $x$; it exists by
+minimality. Flipping $x$ if needed satisfies $D$ without affecting $C$ or the other
+clauses, a contradiction. So $|C|\ge|\partial S|>2\varepsilon|S|\ge r/10$.
+
+(iii) \emph{Size.} By the size--width relation of~\cite{bsw}, the size of a refutation is
+at least $\exp\bigl(\Omega((w-3)^2/n)\bigr)$, where $w$ is the minimum refutation width.
+\end{proof}
+
+Since CDCL solvers without preprocessing extensions produce resolution proofs, their running
+time on these formulas is exponential in $n$ for every fixed density $\Delta\ge6$, with high
+probability. This is the analogue, for the Steiner-line family, of the classical results of
+Chv\'atal and Szemer\'edi~\cite{cs} and Ben-Sasson and Wigderson~\cite{bsw} for random
+3-SAT. We do not claim the expansion lemma is new in spirit; we did not find this specific
+statement for random subsets of projective-geometry lines.
+
+\section{The spectral criterion on sparse sub-families}
+
+The identity and block construction of the companion note hold verbatim for partial
+systems, with $\tau(a,b)=0$ when the line $\{a,b,a\oplus b\}$ is absent. The quartic
+identity's constant becomes $\sum_s|\{\text{present lines through } s\}|=3m$, the vectors
+$z^{(s)}$ still have $\|z^{(s)}\|^2=d$, and the criterion reads
+\begin{equation}\label{eq:sparse}
+8U(x)\ \ge\ m-H-\frac{nu}2-\sqrt{\frac n9\bigl(3m+dW\bigr)} .
+\end{equation}
+If the matrices behave like random sparse matrices, $\lambda_{\max}(K_s)\approx
+2\sqrt{d\rho^2/2}$ with $\rho=m/M$, so $dW\approx n d\sqrt{2d}\,\rho$, and the square root
+in~\eqref{eq:sparse} is of order $\sqrt{m}\,n^{3/4}$. The criterion can therefore succeed
+only when $m\gtrsim c\,n^{3/2}$. Section~\ref{sec:exp} locates $c$ empirically.
+
+\section{Experiments}\label{sec:exp}
+
+\input{sparse-results.tex}
+
+\section{Summary and open problems}
+
+For random signed subsets of the lines of $\mathrm{PG}(t-1,2)$ there are three regimes:
+\begin{itemize}
+\item $m\lesssim4.2n$: satisfiable with substantial probability (empirically);
+\item $6n\le m\ll n^{3/2}$: unsatisfiable with high probability; exponentially hard for
+  resolution and CDCL at constant density (Theorem~\ref{thm:res}); the spectral criterion
+  fails (experiments);
+\item $m\gtrsim c\,n^{3/2}$: the spectral criterion certifies unsatisfiability in
+  polynomial time.
+\end{itemize}
+This is the same picture as for uniform random 3-SAT. Whether \emph{any} polynomial-time
+algorithm refutes such formulas for $n\ll m\ll n^{3/2}$ is the Steiner-line analogue of
+Feige's random 3-SAT hypothesis~\cite{feige}, and is open. Natural next steps:
+(i) extend Theorem~\ref{thm:res} to growing $\Delta=n^{\delta}$, for which the local
+Pasch-type configurations must be handled more carefully;
+(ii) sum-of-squares or Sherali--Adams lower bounds for this family, which would show that
+the spectral threshold $n^{3/2}$ cannot be lowered by those stronger methods;
+(iii) an exact-certificate version of the sparse criterion.
+
+\begin{thebibliography}{9}
+\bibitem{bsw}
+E.~Ben-Sasson and A.~Wigderson.
+\newblock Short proofs are narrow---resolution made simple.
+\newblock \emph{Journal of the ACM}, 48(2):149--169, 2001.
+
+\bibitem{cs}
+V.~Chv\'atal and E.~Szemer\'edi.
+\newblock Many hard examples for resolution.
+\newblock \emph{Journal of the ACM}, 35(4):759--768, 1988.
+
+\bibitem{feige}
+U.~Feige.
+\newblock Relations between average case complexity and approximation complexity.
+\newblock In \emph{Proc.\ 34th ACM STOC}, pages 534--543, 2002.
+\end{thebibliography}
+\end{document}
