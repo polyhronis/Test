@@ -34,8 +34,9 @@ triple system), Proposition~\ref{prop:crit}, Theorem~\ref{thm:spec} and
 Corollaries~\ref{cor:spec} and~\ref{cor:fixed} (for the projective geometry; retention and
 fixed-$m$ models).
 \emph{Numerical evidence only}: Section~\ref{sec:exp}.
-\emph{Heuristic}: the location of the spectral threshold for fixed-$m$ sub-families
-(Section~\ref{sec:heur}).
+\emph{Failure regime of the spectral criterion}: proved in the separate paper
+\emph{A Spectral Obstruction in Random Projective-Steiner 3-SAT}
+(\texttt{steiner-spectral/obstruction/}); see Section~\ref{sec:heur}.
 \emph{Novelty}: not established; see the comparison in Section~\ref{sec:prior}.
 Nothing here bears on P versus NP.}}
 
@@ -343,8 +344,8 @@ $d\sum_s\lmax(K_s)\le nd(\rho\sqrt{(d-1)L}+\frac43L)$. Substituting these into
 \end{proof}
 
 \begin{corollary}\label{cor:spec}
-Let $\kappa>\kappa_0:=\frac12\bigl(\sqrt2+\sqrt{2+32/3}\bigr)\approx2.487$, let
-$\delta=1/n$, and let $\rho=\kappa\sqrt{L/n}$ (so that $\mathbb Em=\rho M\approx
+Fix $\kappa>\kappa_0:=\frac12\bigl(\sqrt2+\sqrt{2+32/3}\bigr)\approx2.486619823$, let
+$\delta=1/n$, and let $\rho=\kappa\sqrt{L/n}$, where $n$ is large enough that $\rho\le1$ (so that $\mathbb Em=\rho M\approx
 \frac\kappa6n^{3/2}\sqrt{L}$ with $L=\log(6n^3)$). Then, with probability at least
 $1-1/n$, the criterion~\eqref{eq:crit} certifies that every assignment violates at least
 \[
@@ -355,16 +356,20 @@ when $\kappa>\kappa_0$.
 \end{corollary}
 
 \begin{proof}
-On the event of Theorem~\ref{thm:spec}, divide~\eqref{eq:thm} by $m$, using (d), which
-gives $m=(1-o(1))\rho M$ with $\rho M=\Theta(n^{3/2}\sqrt L)$. The terms
+On the event of Theorem~\ref{thm:spec}, divide~\eqref{eq:thm} by $m$. Each penalty term
+in~\eqref{eq:thm} either does not depend on $m$ or grows like $\sqrt m$, so each
+penalty divided by $m$ is decreasing in $m$. It therefore suffices to use the lower bound
+$m\ge\rho M-\sqrt{2\rho ML}=(1-o(1))\rho M$ from (d), with $\rho M=\Theta(n^{3/2}\sqrt L)$.
+The terms
 $(1+\sqrt2)n\sqrt{\rho dL}/m=O((L/n)^{1/4})$, $nL/m=O(\sqrt{L/n})$ and
 $\sqrt{nm/3}/m=O(n^{-1/4})$ are $o(1)$. For the remaining terms, using $d=(n-1)/2$,
 $M=n(n-1)/6$ and $\rho=\kappa\sqrt{L/n}$,
 \[
-\frac{n^2d\,\rho\sqrt{(d-1)L}/9}{m^2}\to\frac{\sqrt2}{\kappa},\qquad
-\frac{n^2d\cdot\frac43L/9}{m^2}\to\frac{8}{3\kappa^2},
+\limsup\frac{n^2d\,\rho\sqrt{(d-1)L}/9}{m^2}\le\frac{\sqrt2}{\kappa},\qquad
+\limsup\frac{n^2d\cdot\frac43L/9}{m^2}\le\frac{8}{3\kappa^2},
 \]
-so the square-root term divided by $m$ tends to $\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}$. This
+so the $\limsup$ of the square-root term divided by $m$ is at most
+$\sqrt{\sqrt2/\kappa+8/(3\kappa^2)}$. This
 quantity is below $1$ iff $\kappa^2-\sqrt2\kappa-\frac83>0$, i.e.\ $\kappa>\kappa_0$.
 \end{proof}
 
@@ -408,17 +413,21 @@ the bit complexity here.
 replacing $\log(6n^2/\delta)$ by $\log(n^4/\delta)$.
 \end{remark}
 
-\section{Heuristic picture for fixed density}\label{sec:heur}
+\section{Where the spectral criterion fails}\label{sec:heur}
 
-Combining Proposition~\ref{prop:fm}, Theorem~\ref{thm:res} and Corollary~\ref{cor:spec}
-gives the following picture. It is \emph{proved} only in the regimes those results cover:
-unsatisfiable and resolution-hard at constant density $\Delta>\Delta_0$, and spectrally
-refutable once $\mathbb Em\ge\frac{\kappa}{6}n^{3/2}\sqrt{\log(6n^3)}$ with
-$\kappa>\kappa_0$. That the spectral criterion \emph{fails} below order $n^{3/2}$ is a
-heuristic. It is supported by the observation that $\lmax(K_s)$ is then dominated by
-order-one fluctuations of sparse rows, by the numerical sweep, and by what is known for
-uniform random 3-SAT. We have not proved it. We also did not test the satisfiable regime
-$\Delta<\Delta_0$.
+Proposition~\ref{prop:fm}, Theorem~\ref{thm:res} and Corollaries~\ref{cor:spec}
+and~\ref{cor:fixed} give the following. At constant density $\Delta>\Delta_0$ the formulas
+are unsatisfiable and resolution-hard. With random signs, the spectral criterion
+certifies unsatisfiability once $m$ is of order $n^{3/2}\sqrt{\log n}$, with the explicit
+constant of Corollary~\ref{cor:spec}. The complementary \emph{failure} statement, which an
+earlier version of this note listed as a heuristic, is now a theorem in the separate paper
+\emph{A Spectral Obstruction in Random Projective-Steiner 3-SAT}
+(\texttt{steiner-spectral/obstruction/obstruction.pdf}). For fixed-$m$ supports with
+$m\le(\frac1{12}-\varepsilon)n^{3/2}(\log n/\log\log n)^{1/4}$, the criterion fails with
+high probability, simultaneously for every literal signing, because almost every block
+$K_s$ contains an induced signed star with about $\frac1{16}\log n/\log\log n$ edges. The
+gap between $(\log n/\log\log n)^{1/4}$ and $\sqrt{\log n}$ is open. We did not test the
+satisfiable regime $\Delta<\Delta_0$.
 
 \section{Numerical evidence}\label{sec:exp}
 
@@ -486,8 +495,10 @@ items above do not already contain it.
 replacement for independence. (The fixed-$m$ transfer is Corollary~\ref{cor:fixed}.)
 (ii) Improve the exponent of $\Delta$ in Theorem~\ref{thm:res}, or prove a growing-density
 version that handles Pasch configurations at $\Delta\asymp n^{1/4}$.
-(iii) Prove a matching limitation, for example sum-of-squares lower bounds for this family
-below $n^{3/2}$.
+(iii) Close the gap between the failure regime of the obstruction paper and
+Corollary~\ref{cor:spec}, and decide whether a trimmed criterion succeeds at
+$m=\Theta(n^{3/2})$. Separately, lower bounds for stronger methods (for example
+sum-of-squares) for this family are open.
 
 \begin{thebibliography}{99}
 \bibitem{aow} S.~R. Allen, R.~O'Donnell, D.~Witmer. How to refute a random CSP.

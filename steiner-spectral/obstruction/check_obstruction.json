@@ -1,0 +1,11 @@
+{
+ "1_quotient_partition_t3_to_7": true,
+ "2_triangle_decomposition_exact": true,
+ "2_blocks_checked": 696,
+ "3_local_probabilities_exact": true,
+ "3b_support_only_success_and_zero_entry_all_signings": true,
+ "4_subspace_coset_structure": true,
+ "5_signed_star_top_eigenvalue": true,
+ "6_binomial_mode_bound": true,
+ "6_min_log_margin_large_M": 0.09861231105302282
+}
